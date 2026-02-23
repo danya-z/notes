@@ -1,0 +1,952 @@
+\documentclass{problemset}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage{pifont}
+\newcommand{\cmark}{\mathord{\text{\ding{51}}}}% checkmark
+\newcommand{\xmark}{\mathord{\text{\ding{55}}}}% xmark
+
+\title{PHYS344. Homework 5}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{Review of H/w, not Exam}
+\subsection{Homework 1. Rotating Stern-Gerlach Experiment.}
+A rotating Stern-Gerlach analyser is mounted so that it can point in any
+of three directions that are separated by $120^{\circ}$ from each other: A, B, or C. 
+The analyser is switched randomly between these three orientations, 
+with each orientation having a probability of 1/3. 
+Atoms with a set spin are injected into the rotating analyser.\par
+Suppose the analyser breaks, so it no longer stops at C, 
+but still stops at random at A and B (each with probability 1/2). 
+Calculate the probability the atoms will emerge from the + and - exits now.
+
+\textbf{Misguided Solution}
+Assuming the analyser is oriented in the direction A, 
+we know that the probability of atoms emerging from the + exit is 
+\begin{equation}
+  P[\ket{+}_A] = \cos^2{\theta/2} = \cos^2{0} = 1
+\end{equation}
+Similarly, for directions B and C
+\begin{equation}
+  \begin{aligned}
+    P[\ket{+}_B] &= \cos^2{\theta/2} = \cos^2{60^\circ} = 0.25 \\
+    P[\ket{+}_C] &= \cos^2{\theta/2} = \cos^2{60^\circ} = 0.25
+  \end{aligned}
+\end{equation}
+Now, the total probabilities can be calculated as
+\begin{equation}
+  P[\ket{+}] = 
+  P^*[A] P[\ket{+}_A] +
+  P^*[B] P[\ket{+}_B] +
+  P^*[C] P[\ket{+}_C] =
+  0 + \frac{0.25+0.25}{2}
+  = \boxed{0.25}
+\end{equation}
+The same applies to the - exit:
+\begin{equation}
+  P[\ket{-}] = 
+  P^*[A] P[\ket{-}_A] +
+  P^*[B] P[\ket{-}_B] +
+  P^*[C] P[\ket{-}_C] =
+  0 + \frac{0.75+0.75}{2} = \boxed{0.75}
+\end{equation}
+
+\textbf{Correction.} 
+Here, I plugged in wrong probabilities for the different positions of the analyser.
+Instead of "breaking" position C, I accidentally "broke" A.
+With correct probabilities, we obtain
+\begin{equation}
+  \begin{aligned}
+  P[\ket{+}] 
+  &= 
+  P^*[A] P[\ket{+}_A] 
+    + P^*[B] P[\ket{+}_B] 
+    + P^*[C] P[\ket{+}_C] 
+  = \frac{1}{2} + \frac{0.25}{2} + 0 
+  = \boxed{0.625}
+  \\
+  P[\ket{-}] 
+  &= 
+  P^*[A] P[\ket{-}_A] 
+    + P^*[B] P[\ket{-}_B] 
+    + P^*[C] P[\ket{-}_C] 
+  = \frac{0}{2} + \frac{0.75}{2} + 0 
+  = \boxed{0.375}
+  \end{aligned}
+\end{equation}
+
+\newpage
+\subsection{Homework 2. Bell Test With Entangled Photons.}
+Consider a source that generates pairs of polarization-entangled photons.
+The two photons travel in opposite directions towards Alice and Bob.
+Alice and Bob are each equipped with a linear polarizer and a single photon detector. 
+Here are the experimental observations for these entangled photon pairs
+\footnote{
+  We will use $\ket{\cmark_\theta}$ to denote the state of a photon 
+  being transmitted through a polariser at angle $\theta$, 
+  and $\ket{\xmark_\theta}$ when the photon is blocked.
+  To describe the state of the photon \textit{pair}, 
+  we write for example $\ket{\cmark_\alpha,\xmark_\beta}$ to denote that 
+  Alice's photon measured to have transmitted at angle $\alpha$ \textit{and}
+  Bob's photon measured to have been blocked at angle $\beta$.
+}:
+
+\begin{enumerate}
+  \item For both Alice and Bob individually 
+    $\ket{\cmark_\theta} = \ket{\xmark_\theta} = 0.5$ for all $\theta$.
+  \item Alice detects a transmitted photon $\Leftrightarrow$ Bob detects a transmitted photon.
+    \item Alice detects a blocked photon $\Leftrightarrow$ Bob detects a blocked photon.
+\end{enumerate}
+Alice and Bob are now going to perform three experiments, 
+with different angle settings for their polarisers:
+\begin{itemize}
+  \item Alice's polariser at 0, Bob's polariser at $\theta$;
+  \item Alice's polariser at $\theta$, Bob's polariser at 0;
+  \item Alice's polariser at 0, Bob's polariser at $2\theta$.
+\end{itemize}
+
+Answer the following questions:
+\begin{alphabetize}
+\item \textbf{Warm up.} What is $P(\ket{\cmark_0, \xmark_\theta})$?
+  $\boxed{ P(\ket{\cmark_0,\xmark_\theta}) = \frac{1}{2}\sin^2\theta }$
+
+\item \textbf{Predictions of a local-realist.}
+  Show that under the assumptions of local realism the following Bell’s inequality should hold true 
+  for the results of the three experiments listed above:
+  \begin{equation}
+    P(\ket{\cmark_0, \xmark_\theta}) 
+    + P(\ket{\cmark_\theta, \xmark_{2\theta}}) 
+    \geq P(\ket{\cmark_0, \xmark_{2\theta}}) 
+  \end{equation}
+
+  \textbf{Misguided Solution.} Under the assumptions of local realism, each photon $i$ 
+  must be encoded with some hidden state $s_i(\alpha)$ that determines 
+  if said photon is transmitted through a polariser at the given angle $\alpha$ or not: 
+
+  \begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+      State \# & Probability of State & $s(0)$ & $s(\theta)$ & $s(2\theta)$ \\
+      \hline
+      1  & $p_1$ & $\cmark$ & $\cmark$ & $\cmark$ \\
+      2  & $p_2$ & $\cmark$ & $\cmark$ & $\xmark$ \\
+      $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ & $\cdots$ \\
+      7  & $p_7$ & $\xmark$ & $\xmark$ & $\cmark$ \\
+      8  & $p_8$ & $\xmark$ & $\xmark$ & $\xmark$
+    \end{tabular}
+  \end{table}
+
+  Assuming that every state is equally likely, we obtain
+  \begin{equation}
+    P(\ket{\cmark_0, \xmark_\theta}) 
+    + P(\ket{\cmark_\theta, \xmark_{2\theta}}) = 
+    2/8 + 2/8
+    \geq
+    2/8 = 
+    P(\ket{\cmark_0, \xmark_{2\theta}}) 
+  \end{equation}
+
+  \textbf{Correction.}
+  Assuming that each state is equally likely only weakens our argument. 
+  If we instead assume that each state has some set probability (reasonable assumption),
+  we can easily see that the Bell's inequality holds because
+  \begin{equation}
+    \begin{aligned}
+      P(\ket{\cmark_0, \xmark_\theta}) + P(\ket{\cmark_\theta, \xmark_{2\theta}})
+      &\geq
+      P(\ket{\cmark_0, \xmark_{2\theta}}) 
+      \\
+      (p_3 + p_4) + (p_2 + p_6)
+      &\geq
+      (p_2 + p_4)
+      \\
+      p_3 + p_6
+      &\geq
+      0
+    \end{aligned}
+  \end{equation}
+
+\item \textbf{Quantum predictions.} Now calculate the quantum probabilities
+  $P(\ket{\cmark_0, \xmark_\theta})$,
+  $P(\ket{\cmark_\theta, \xmark_{2\theta}})$, and
+  $P(\ket{\cmark_0, \xmark_{2\theta}})$.\par
+  Is the Bell's inequality consistent with the quantum prediction?
+  What does that imply about local realism? 
+  In particular, what can you conclude if Alice and Bob perform 
+  the experiments with $\theta=0$? What if $\theta =\pi/4$ or $\theta=\pi/8$?
+
+  \textbf{Misguided Solution.} 
+  The logical process we presented in (a) applies to any two polarisers 
+  with a given angle difference $\theta$. Hence, 
+  \begin{equation}
+    \begin{gathered}
+      P(\ket{\cmark_0,\xmark_\theta}) =
+      P(\ket{\cmark_\theta,\xmark_{2\theta}}) = \frac{1}{2}\sin^2\theta \\
+      P(\ket{\cmark_0,\xmark_{2\theta}}) = \frac{1}{2}\sin^2(2\theta)
+    \end{gathered}
+  \end{equation}
+  Plugging this into Bell's inequality:
+  \begin{equation}
+    \begin{gathered}
+      P(\ket{\cmark_0,\xmark_\theta}) 
+      + P(\ket{\cmark_\theta,\xmark_{2\theta}}) 
+      \geq P(\ket{\cmark_0,\xmark_{2\theta}}) 
+      \\
+      \frac{1}{2}\sin^2\theta + \frac{1}{2}\sin^2\theta 
+      \geq \frac{1}{2}\sin^2(2\theta)
+      \\
+      1/2 \geq \cos^2\theta
+      \\
+      \theta \in \left[\frac{\pi}{4},\frac{3\pi}{4}\right]
+      \cup \left[\frac{5\pi}{4},\frac{7\pi}{4}\right]
+    \end{gathered}
+    \label{eq:wrong-inequality}
+  \end{equation}
+For angles $0$ and $\pi/8$ we will observe a violation of 
+Bell's inequality, contradicting the local realism model. 
+For the angle of $\pi/4$, however, our experiment would not be conclusive 
+(doesn't contradict the Bell's inequality).
+
+\textbf{Correction.} 
+When solving the inequality (\ref{eq:wrong-inequality}) I divided both sides by 
+$\sin^2(\theta)$, omitting $\theta = 0$ as a valid solution to the system and 
+coming to incorrect conclusions.
+\end{alphabetize}
+
+\newpage
+\problem{Particle in 3D Box}
+A particle is confined to a three-dimensional box that has sides 
+$L_1$, $L_2 = 2L_1$, and $L_3 = 2L_1$. The potential energy outside the box is infinite.
+
+\begin{alphabetize}
+\item Tabulate the sets of quantum numbers $(n_1,n_2,n_3)$ that correspond to the lowest
+  10 energy eigenstates of this box. What are the energies of these 10 levels and what 
+  is their degeneracy?\par
+  \textbf{Solution.}
+  Inside of our three-dimensional potential well $V = 0$,
+  we can write down Schrödinger Equation as follows:
+  \begin{equation}
+    \frac{\partial^2 \Psi(x,y,z)}{\partial x^2}
+    + \frac{\partial^2 \Psi(x,y,z)}{\partial y^2}
+    + \frac{\partial^2 \Psi(x,y,z)}{\partial z^2}
+    = -\frac{2m}{\hbar} E \Psi(x,y,z)
+  \end{equation}
+  By splitting the wavefunction $\Psi(x,y,z) = X(x)Y(y)Z(z)$, we can 
+  further simplify the expression:
+  \begin{equation}
+    \begin{gathered}
+    Y(y)Z(z)\frac{d^2 X(x)}{d x^2}
+    + Z(z)X(x)\frac{d^2 Y(y)}{d y^2}
+    + X(x)Y(y)\frac{d^2 Z(z)}{d z^2}
+    = -\frac{2m}{\hbar} E \bigl[X(x)Y(y)Z(z)\bigr]
+    \\
+    \frac{1}{X} \frac{d^2 X}{d x^2}
+    + \frac{1}{Y} \frac{d^2 Y}{d y^2}
+    + \frac{1}{Z} \frac{d^2 Z}{d z^2}
+    = -\frac{2m}{\hbar} E
+    \label{eq:xyz-energy}
+    \end{gathered}
+  \end{equation}
+  Since the equation takes form $f(x) + g(y) + h(z) = \mt{const}$,
+  it follows that $f(x),g(y),h(z) = \mt{const}$, and therefore
+  \begin{equation}
+    \frac{d^2 X(x)}{dx^2} = -k_x X(x) 
+    \qquad
+    \frac{d^2 Y(y)}{dy^2} = -k_y Y(y) 
+    \qquad
+    \frac{d^2 Z(z)}{dz^2} = -k_z Z(z)
+  \end{equation}
+  Solving and applying the boundary conditions we obtain
+  \begin{equation}
+    X(x) = A_x\sin(\frac{n_1\pi}{L_1}x) \qquad
+    Y(y) = A_y\sin(\frac{n_2\pi}{L_2}y) \qquad
+    Z(z) = A_z\sin(\frac{n_3\pi}{L_3}z)
+  \end{equation}
+  The allowed energies are then derived by plugging these 
+  function in (\ref{eq:xyz-energy}).
+  \begin{gather}
+    \left(\frac{n_1\pi}{L_1}\right)^2
+    +\left(\frac{n_2\pi}{2L_1}\right)^2
+    +\left(\frac{n_3\pi}{2L_1}\right)^2
+    = -\frac{2m}{\hbar} E
+    \\
+    E = \frac{\hbar^2\pi^2}{8mL_1^2}
+    [ 4n_1^2 + n_2^2 + n_3^2 ]
+    = E_0 [ 4n_1^2 + n_2^2 + n_3^2 ]
+  \end{gather}
+  The lowest energy levels correspond to the smallest values of 
+  $[ 4n_1^2 + n_2^2 + n_3^2 ]$ we can obtain. 
+  Most likely, there are mathematical tricks we could apply, but I just used code to generate 
+  the energies listed in \hyperref[table:energy-levels]{Table \ref*{table:energy-levels}} on the next page.
+  The code goes through all possible configurations of $n_i$-s taking the values from 1 to 10,
+  and picks the smallest values of $N = 4n_1^2 + n_2^2 + n_3^2$;
+  degeneracy checks included.
+  \begin{table}
+    \centering
+    \begin{tabular}{c|c|c|c|c}
+      $\mathbf{n_1} $ & $\mathbf{n_2}$ & $\mathbf{n_3}$ & $\mathbf{N}$ & Deg?\\ 
+      \hline
+      \hline
+      $1$ & $1$ & $1$ & $6$  & $\xmark$ \\ 
+      $1$ & $1$ & $2$ & $9$  & $\cmark$ \\ 
+      $1$ & $2$ & $2$ & $12$ & $\xmark$ \\ 
+      $1$ & $1$ & $3$ & $14$ & $\cmark$ \\ 
+      $1$ & $2$ & $3$ & $17$ & $\cmark$ \\ 
+    \end{tabular} \quad
+    \begin{tabular}{c|c|c|c|c}
+      $\mathbf{n_1} $ & $\mathbf{n_2}$ & $\mathbf{n_3}$ & $\mathbf{N}$ & Deg?\\ 
+      \hline
+      \hline
+      $2$ & $1$ & $1$ & $18$ & $\xmark$ \\ 
+      $2$ & $1$ & $2$ & $21$ & $\cmark$ \\ 
+      $1$ & $3$ & $3$ & $22$ & $\xmark$ \\ 
+      $2$ & $2$ & $2$ & $24$ & $\xmark$ \\ 
+      $2$ & $1$ & $3$ & $26$ & $\cmark$
+    \end{tabular}
+    \caption{Ten lowest energy levels $N$, their sample $n$-values, and their degeneracy 
+    (degenerate cases marked with $\cmark$, non-degenerate with $\xmark$)}
+    \label{table:energy-levels}
+  \end{table}
+
+\item Write down the wavefunctions $\Psi(x,y,z)$ for the 5 lowest energy levels of the 
+  particle. Make sure the wavefunctions are properly normalized, i.e,
+  \[
+    \int_{x=0}^{L_1}
+    \int_{y=0}^{L_2}
+    \int_{z=0}^{L_3}
+    \abs{\Psi(x,y,z)}^2
+    dz\,dy\,dx
+    = 1
+  \]
+
+\textbf{Solution.}
+Given $n_1$, $n_2$, and $n_3$ we can find the wavefunction as
+\begin{equation}
+  \begin{aligned}
+    \Psi(x,y,z) 
+    &= X(x) Y(y) Z(z) 
+    \\&= A_xA_yA_z
+      \sin(\frac{n_1\pi}{L_1}x)
+      \sin(\frac{n_2\pi}{L_2}y)
+      \sin(\frac{n_3\pi}{L_3}z)
+    \\&= A_0
+      \sin(\frac{n_1\pi}{L_1}x)
+      \sin(\frac{n_2\pi}{L_2}y)
+      \sin(\frac{n_3\pi}{L_3}z)
+  \end{aligned}
+\end{equation}
+Normalizing the wavefunction we obtain
+\begin{equation}
+  \begin{gathered}
+    \int_{x=0}^{L_1}
+    \int_{y=0}^{L_2}
+    \int_{z=0}^{L_3}
+    \abs{\Psi(x,y,z)}^2
+    dz\,dy\,dx
+    =\\=
+    A_0^2
+    \int_{x=0}^{L_1}
+    \sin^2\left(\frac{n_1\pi}{L_1}x\right)dx
+    \int_{y=0}^{L_2}
+    \sin^2\left(\frac{n_2\pi}{L_2}y\right)dy
+    \int_{z=0}^{L_3}
+    \sin^2\left(\frac{n_3\pi}{L_3}z\right)dz
+    \\=
+    A_0^2
+    \left[
+      \frac{x}{2} - \frac{\sin\left(2\frac{n_1\pi}{L_1}x\right)}
+      {4\frac{n_1\pi}{L_1}}
+    \right]_{x=0}^{L_1}
+    \left[
+      \frac{y}{2} - \frac{\sin\left(2\frac{n_2\pi}{L_2}y\right)}
+      {4\frac{n_2\pi}{L_2}}
+    \right]_{y=0}^{L_2}
+    \left[
+      \frac{z}{2} - \frac{\sin\left(2\frac{n_3\pi}{L_3}z\right)}
+      {4\frac{n_3\pi}{L_3}}
+    \right]_{z=0}^{L_3}
+    \\=
+    A_0^2
+    \left[
+      \frac{L_1}{2} - \frac{L_1\sin\left(2n_1\pi\right)}
+      {4n_1\pi}
+    \right]
+    \left[
+      \frac{L_2}{2} - \frac{L_2\sin\left(2n_2\pi\right)}
+      {4n_2\pi}
+    \right]
+    \left[
+      \frac{L_3}{2} - \frac{L_3\sin\left(2n_3\pi\right)}
+      {4n_3\pi}
+    \right]
+    \\= 
+    A_0^2
+    \Bigl[ \frac{L_1}{2} \Bigr]
+    \Bigl[ \frac{L_2}{2} \Bigr]
+    \Bigl[ \frac{L_3}{2} \Bigr]
+    =
+    A_0^2\frac{L_1L_2L_3}{8} = 1
+    \;\Rightarrow\;
+    A_0 = \frac{2\sqrt{2}}{L_1^{3/2}}
+  \end{gathered}
+\end{equation}
+The wavefunction in general can then be expressed as
+\begin{equation}
+  \Psi(x,y,z) = \frac{2\sqrt{2}}{L_1^{3/2}} 
+  \sin\left(\frac{n_1\pi}{L_1}x\right)
+  \sin\left(\frac{n_2\pi}{2L_1}y\right)
+  \sin\left(\frac{n_3\pi}{2L_1}z\right)
+\end{equation}
+For the 5 lowest energy levels we just plug in the corresponding $n$-values:
+\[
+  \begin{array}{l}
+    \Psi_1(x,y,z) = \frac{2\sqrt{2}}{L_1^{3/2}} 
+    \sin\left(\frac{\pi}{L_1}x\right) \sin\left(\frac{\pi}{2L_1}y\right) \sin\left(\frac{\pi}{2L_1}z\right)
+    \\
+    \Psi_2(x,y,z) = \frac{2\sqrt{2}}{L_1^{3/2}}
+    \sin\left(\frac{\pi}{L_1}x\right) \sin\left(\frac{\pi}{2L_1}y\right) \sin\left(\frac{\pi}{L_1}z\right)
+    \\
+    \Psi_3(x,y,z) = \frac{2\sqrt{2}}{L_1^{3/2}}
+    \sin\left(\frac{\pi}{L_1}x\right) \sin\left(\frac{\pi}{L_1}y\right) \sin\left(\frac{\pi}{L_1}z\right)
+    \\
+    \Psi_4(x,y,z) = \frac{2\sqrt{2}}{L_1^{3/2}}
+    \sin\left(\frac{\pi}{L_1}x\right) \sin\left(\frac{\pi}{2L_1}y\right) \sin\left(\frac{3\pi}{2L_1}z\right)
+    \\
+    \Psi_5(x,y,z) = \frac{2\sqrt{2}}{L_1^{3/2}}
+    \sin\left(\frac{\pi}{L_1}x\right) \sin\left(\frac{\pi}{L_1}y\right) \sin\left(\frac{3\pi}{2L_1}z\right)
+  \end{array}
+\]
+\end{alphabetize}
+
+\newpage
+\problem{Half-harmonic oscillator}
+The harmonic oscillator (HO) potential is given by 
+$V_{\mt{HO}}(x) = \frac{1}{2} m \omega_0^2 x^2$, for all the values of $x$.
+We saw the harmonic oscillator wavefunctions $\psi^{\mt{HO}}_n(x)$ and their corresponding 
+energies in class.\par
+Here we consider the half-harmonic oscillator (HHO), 
+where the potential energy is parabolic only for $x > 0$, and there is an impenetrable
+wall at $x = 0$ of infinite potential:
+\[
+  V_{\mt{HHO}}(x) = 
+  \begin{cases}
+    \frac{1}{2}m\omega_0^2x^2 & (x > 0)\\
+    +\infty & (x \leq 0)
+  \end{cases}
+\]
+What are the wavefunctions of the half-harmonic oscillator $\psi^{\mt{HHO}}_m(x)$
+and their corresponding energies $E_m^{\mt{HHO}}$?
+
+\textbf{Solution.}
+Eigenfunctions for a simple harmonic oscillator are
+\begin{equation}
+  \psi_n(x) = H_n(x)e^{-m\omega_0x^2/2\hbar}
+\end{equation}
+Where $H_n$ is the Hermite polynomial of order $n$, defined as
+\begin{equation*}
+  H_n(x) = (-1)^n e^{x^2} \cdot \frac{d^n e^{-x^2}}{dx^n}
+  \;\Rightarrow\;
+  \begin{cases}
+    H_0(x) 
+    = (-1)^0 e^{x^2} e^{-x^2} 
+    &= 1 \\
+    H_1(x) 
+    = (-1)^1 e^{x^2} (-2x) e^{-x^2} 
+    &= 2x \\
+    H_2(x) 
+    = (-1)^2 e^{x^2} (4x^2 - 2) e^{-x^2} 
+    &= 4x^2 - 2
+  \end{cases}
+\end{equation*}
+Notice that $H_{2n-1}(x)$ is always odd, and $H_{2n}(x)$ is always even
+\textbf{and} is always non-zero at $x=0$ (due to the nature of deriving $e^{-x^2}$).
+This results in the following properties:
+\begin{equation}
+  \begin{cases}
+    \underbrace{\psi_{2n-1}(x) = -\psi_{2n-1}(-x)}_{\text{odd eigenfunction}}
+    \;\Rightarrow\;
+    \psi_{2n-1}(0) = -\psi_{2n-1}(0)
+    \;\Rightarrow\;
+    \psi_{2n-1}(0) = 0
+    \\
+    \underbrace{\psi_{2n}(x) = [2nx^{2n} + \dots + a_0]\exp(\dots)}_{\text{even eigenfunction}}
+    \;\Rightarrow\;
+    \psi_{2n}(0) = a_0\exp(\dots)
+    \;\Rightarrow\;
+    \psi_{2n}(0) \neq 0
+  \end{cases}
+\end{equation}
+\ul{The solutions to HHO must be mathematically the same, 
+but adjusted for boundary conditions.} 
+It is easy to see that $\Psi(0) = 0$ due to the infinite potential jump at $x=0$.
+Luckily, we just found the eigenfunctions that pass this condition: 
+it's the odd eigenfunctions of the HO:
+\begin{equation}
+  \boxed{
+    \psi_{n}^{\mt{HHO}}(x) = H_{2n-1}(x)e^{-m\omega_0x^2/2\hbar},
+    \quad n\in\N
+  }
+\end{equation}
+Drawing from $E_k^{\mt{HO}} = [k+\frac{1}{2}]\hbar\omega_0$,
+the allowed energies of HHO can be expressed as
+\begin{equation}
+  \boxed{
+    E_{n}^{\mt{HHO}} = \left( 2n - \frac{1}{2} \right)\hbar\omega_0,
+    \quad n\in\N
+  }
+\end{equation}
+
+\newpage
+\problem{Quantum Bound States in Multiple Potential Wells}
+Run the PhET simulation called 
+\href {https://phet.colorado.edu/sims/cheerpj/bound-states/latest/bound-states.html?simulation=bound-states}{Quantum Bound States -- Many Wells (Band Structure)}
+and use it to answer the following questions. 
+Note that the numbers in this simulation are calculated for a particle of mass 
+$m_e = 0.511\,\mt{MeV}$, the electron mass.
+\begin{alphabetize}
+\item Set the potential to 1 square well with height $18.2\,\mt{eV}$,
+  and width $0.4\,\mt{nm}$. 
+  Verify that there are 3 bound energy eigenstates,
+  and that their energy eigenvalues are discrete and non-degenerate.
+  Record these values and sketch each eigenstate wavefunction.\par
+  \textbf{Solution.} The simulated output indeed has 
+  three discrete energy eigenstates: 
+  $E_1 = 1.52\,\mt{eV}$, $E_2 = 5.96\,\mt{eV}$, and $E_3 = 12.84\,\mt{eV}$.
+  They are non-degenerate, since the system is one-dimensional.
+  These are the eigenfunctions (real part at $t=0$) for the first three energy levels:
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth]
+      \pgfmathsetmacro{\L}{2.9}
+      \pgfmathsetmacro{\h}{sqrt(2/\L)}
+      \pgfmathsetmacro{\k}{pi / (2 * \L)}
+      % First eigenfunction
+      \begin{scope}
+        % Grid
+        \draw [step = 0.5, gray, very thin] (-\L-0.5,-\h) grid (\L+0.5,\h);
+        \draw[->] (-\L-0.5,0) -- (\L+0.5,0) node[above] {$x$};
+        \draw[->] (0,-\h-0.3) -- (0,\h+0.5) node[right] 
+          {$\Psi_1 = \sqrt{\frac{2}{L}}\cos(k_1x)$};
+        \draw (0,0) node[below left] {$0$};
+        \draw (\L,0.1)  -- (\L,-0.1) node[below] {$L$};
+        \draw (-\L,0.1)  -- (-\L,-0.1) node[below] {$-L$};
+        % Plot
+        \draw[thick, red!50!blue, domain=-\L:\L, samples=100, smooth] plot (\x, {\h*cos(\k * \x r)});
+      \end{scope}
+      % Second eigenfunction
+      \begin{scope}[xshift = 3*\L cm]
+        % Grid
+        \draw [step = 0.5, gray, very thin] (-\L-0.5,-\h) grid (\L+0.5,\h);
+        \draw[->] (-\L-0.5,0) -- (\L+0.5,0) node[above] {$x$};
+        \draw[->] (0,-\h-0.3) -- (0,\h+0.5) node[right] 
+          {$\Psi_2 = \sqrt{\frac{2}{L}}\sin(k_2x)$};
+        \draw (0,0) node[below left] {$0$};
+        \draw (\L,0.1)  -- (\L,-0.1) node[below] {$L$};
+        \draw (-\L,0.1)  -- (-\L,-0.1) node[below] {$-L$};
+        % Plot
+        \draw[thick, red!50!blue, domain=-\L:\L, samples=100, smooth] plot (\x, {\h*sin(2 * \k * \x r)});
+      \end{scope}
+      % Third eigenfunction
+      \begin{scope}[yshift = -3.3*\h cm, xshift = 1.5*\L cm]
+        % Grid
+        \draw [step = 0.5, gray, very thin] (-\L-0.5,-\h) grid (\L+0.5,\h);
+        \draw[->] (-\L-0.5,0) -- (\L+0.5,0) node[above] {$x$};
+        \draw[->] (0,-\h-0.3) -- (0,\h+0.5) node[right] 
+          {$\Psi_3 = \sqrt{\frac{2}{L}}\cos(k_3x)$};
+        \draw (0,0) node[below left] {$0$};
+        \draw (\L,0.1)  -- (\L,-0.1) node[below] {$L$};
+        \draw (-\L,0.1)  -- (-\L,-0.1) node[below] {$-L$};
+        % Plot
+        \draw[thick, red!50!blue, domain=-\L:\L, samples=100, smooth] plot (\x, {\h*cos(3 * \k * \x r)});
+      \end{scope}
+    \end{tikzpicture}
+  \end{figure}
+
+\item Keeping the shape of the potential well fixed,
+  change the number of wells to $N = 2$. 
+  Begin with the separation between wells set to maximum allowed, $0.2\,\mt{nm}$.
+  \begin{alphabetize}
+  \item Verify that the energy eigenvalues are discrete, non-degenerate, 
+    and come in sets, or "bands". How many states lie in each band?
+    How does the mean energy of each band compare 
+    to the eigenstates of the single well?\par
+    \textbf{Solution.}
+    The simulated output indeed has three sets of bands (still non-degenerate), 
+    each having two discrete states, as described by the table below:
+    \begin{table}[h]
+      \centering
+      \begin{tabular}{c|c|c|c|c|c}
+        Band & 
+        $E_\mt{bottom}\,(\mt{eV})$ & 
+        $E_\mt{top}\,(\mt{eV})$ & 
+        $E_\mt{avrg}\,(\mt{eV})$ & 
+        $E_\mt{single}\,(\mt{eV})$ &
+        $\abs{\frac{E_\mt{avrg}-E_\mt{single}}{E_\mt{avrg}}}$ \\
+        \hline
+        \hline
+        1 & $1.54$  & $1.56$  & $1.55$  & $1.52$  & $0.019$\\
+        \hline
+        2 & $6.03$  & $6.14$  & $6.09$  & $5.96$  & $0.021$\\
+        \hline
+        3 & $12.87$ & $13.32$ & $13.10$ & $12.84$ & $0.019$\\
+      \end{tabular}
+    \end{table}\par
+    Here, $E_\mt{bottom}$ and $E_\mt{top}$ are the lower and higher energies in a band 
+    energy pair, $E_\mt{avrg}$ is the average of $E_\mt{bottom}$ and $E_\mt{top}$, 
+    and $E_\mt{single}$ is the corresponding energy level of a single potential well. 
+    While the absolute change between $E_\mt{avrg}$ and $E_\mt{single}$ 
+    grows from band to band, the relative change stays about $0.02$.
+    
+  \item For the wavefunctions of the top state and the bottom state in each band,
+    count how many zeroes lie inside wells and how many lie between wells. 
+    How are these states related to the wavefunctions of the single well?
+    What about the other states in the same band -- 
+    how are they related to the wave functions of the single well?\par
+    \textbf{Solution.}
+    The band wavefunctions are similar to the single-well wavefunctions.
+    For a given band, the shape inside the wells is similar for both the 
+    single and the double-well case:
+    \begin{figure}[h]
+      \centering
+      \begin{tikzpicture}[>=Stealth]
+        \pgfmathsetmacro{\L}{2.1}
+        \pgfmathsetmacro{\h}{sqrt(2/\L)}
+        \pgfmathsetmacro{\k}{pi / (2 * \L)}
+        \begin{scope}
+          % Grid
+          \draw [step = 0.5, gray, very thin] (-\L-0.5,-\h) grid (\L+0.5,\h);
+          \draw[->] (-\L-0.5,0) -- (\L+0.5,0) node[above] {$x$};
+          \draw[->] (0,-\h-0.3) -- (0,\h+0.5) node[right] 
+            {$\Psi_{\mt{single-well},2}$};
+          \draw (0,0) node[below left] {$0$};
+          \draw (\L,0.1)  -- (\L,-0.1) node[below] {$L$};
+          \draw (-\L,0.1)  -- (-\L,-0.1) node[below] {$-L$};
+          % Plot
+          \draw[thick, red!50!blue, domain=-\L:\L, samples=100, smooth] plot (\x, {\h*sin(2 * \k * \x r)});
+        \end{scope}
+
+        \draw[->,thick,black] (1.5*\L,0) -- (2*\L,0);
+
+        \begin{scope}[xshift = 3.5*\L cm]
+          \begin{scope}[yshift = 1.7*\h cm]
+            % Grid
+            \draw [step = 0.5, gray, very thin] (-\L-0.5,-\h) grid (\L+0.5,\h);
+            \draw[->] (-\L-0.5,0) -- (\L+0.5,0) node[above] {$x$};
+            \draw[->] (0,-\h-0.3) -- (0,\h+0.5) node[right] 
+              {$\Psi_{\mt{band\,2},\mt{top}}$};
+            \draw (0,0) node[below left] {$0$};
+            \draw (\L,0.1)  -- (\L,-0.1) node[below] {$L$};
+            \draw (-\L,0.1)  -- (-\L,-0.1) node[below] {$-L$};
+            % Plot
+            \draw[thick, blue, domain=-\L:0, samples=100, smooth] plot (\x, {-\h*sin(4 * \k * \x r)});
+            \draw[thick, red, domain=0:\L, samples=100, smooth] plot (\x, {-\h*sin(4 * \k * \x r)});
+          \end{scope}
+          \begin{scope}[yshift = -1.7*\h cm]
+            % Grid
+            \draw [step = 0.5, gray, very thin] (-\L-0.5,-\h) grid (\L+0.5,\h);
+            \draw[->] (-\L-0.5,0) -- (\L+0.5,0) node[above] {$x$};
+            \draw[->] (0,-\h-0.3) -- (0,\h+0.5) node[right] 
+              {$\Psi_{\mt{band\,2},\mt{bottom}}$};
+            \draw (0,0) node[below left] {$0$};
+            \draw (\L,0.1)  -- (\L,-0.1) node[below] {$L$};
+            \draw (-\L,0.1)  -- (-\L,-0.1) node[below] {$-L$};
+            % Plot
+            \draw[thick, blue, domain=-\L:0, samples=100, smooth] plot (\x, {-\h*sin(4 * \k * \x r)});
+            \draw[thick, red, domain=0:\L, samples=100, smooth] plot (\x, {\h*sin(4 * \k * \x r)});
+          \end{scope}
+        \end{scope}
+      \end{tikzpicture}
+      \caption{Illustration of how a single-well wavefunction is repeated in the 
+        band of double-well wavefunctions. 
+      \textit{Note, the band sketches are somewhat inaccurate, especially near $x=0$}.}
+    \end{figure}\par
+    The sine/cosine of a single-well repeats itself for each of the multiple wells, 
+    with slight alterations due to the tunnelling effects.
+    The top wavefunction in a given band is odd, and the bottom is the even,
+    modifying the sign of the sine/cosine appropriately.\par
+    As a result, in band $n$ there are $2(n-1)$ total zero points inside the wells,
+    and there is an additional zero point between the wells in top wavefunctions.
+    More simply, wavefunction $k$ has $k-1$ zero points.
+
+  \item How does the width (in energy) of each band vary from band to band?\par
+    \textbf{Solution}
+    We observe a gradual increase in both the absolute and relative values 
+    of the band widths (higher bands are wider):
+    \begin{table}[h]
+      \centering
+      \begin{tabular}{c|c|c|c|c|c}
+        Band & 
+        $E_\mt{bottom}\,(\mt{eV})$ & 
+        $E_\mt{top}\,(\mt{eV})$ & 
+        $E_\mt{avrg}\,(\mt{eV})$ & 
+        $E_\mt{width}\,(\mt{eV})$ & 
+        $E_\mt{width}/E_\mt{avrg}$ \\
+        \hline
+        \hline
+        1 & $1.54$  & $1.56$  & $1.55$  & $0.02$ & $0.013$ \\
+        \hline
+        2 & $6.03$  & $6.14$  & $6.09$  & $0.11$ & $0.018$ \\
+        \hline
+        3 & $12.87$ & $13.32$ & $13.10$ & $0.45$ & $0.034$
+      \end{tabular}
+    \end{table}
+  \item Reduce the separation between wells, holding the width and height fixed. 
+    How do the width and mean energy of each band vary as you vary the separation?\par
+    \textbf{Solution.}
+    Going from the largest possible separation of $0.20\,\mt{nm}$ to 
+    the smallest possible separation of $0.05\,\mt{nm}$ we observe 
+    \begin{itemize}
+      \item $E_\mt{bottom}$ decreases and $E_\mt{top}$ increases. 
+      \item $E_\mt{avrg}$ does not shift significantly.
+      \item $E_\mt{width}$ increases. 
+    \end{itemize}
+    All changes are more pronounced with higher bands. 
+    The numerical proof is as follows:
+    \begin{table}[h]
+      \centering
+      \begin{tabular}{c|c|c|c|c}
+        Band & 
+        $\D{E_\mt{bottom}}\,(\mt{eV})$ & 
+        $\D{E_\mt{top}}\,(\mt{eV})$ & 
+        $\D{E_\mt{avrg}}\,(\mt{eV})$ & 
+        $\D{E_\mt{width}}\,(\mt{eV})$ \\
+        \hline
+        \hline
+        1 & $-0.22$ & $0.15$ & $-0.035$ & $0.37$ \\
+        \hline
+        2 & $-0.67$ & $0.60$ & $-0.035$ & $1.27$ \\
+        \hline
+        3 & $-0.76$ & $1.37$ & $0.305$  & $2.13$
+      \end{tabular}
+    \end{table}
+
+  \item Set to minimum separation. Within each band, 
+    one state looks nearly periodic with a single dominant period. 
+    Which state is that, and what is its (approximate) wavelength, $\lambda$? 
+    Compute the energy of a free particle of mass $m_e$ with this wavelength; 
+    compare this to the observed energy of the nearly-periodic state.\par
+    \textbf{Solution.}
+    The top wavefunctions are odd by nature, making them similar to pure sines.
+    The total span of the wells, denoted $L = 0.85\,\mt{nm}$, is going to be 
+    (appropriately) a multiple of the allowed wavelengths:
+    \begin{equation}
+      \lambda_1 = L / 1 = 0.850\,\mt{nm};\quad
+      \lambda_2 = L / 2 = 0.425\,\mt{nm};\quad
+      \lambda_2 = L / 3 = 0.283\,\mt{nm}
+    \end{equation}
+    Hence, the energy of a free particle of mass $m_e$ with said wavelength is 
+    \begin{equation}
+      \begin{aligned}
+        E_{\mt{particle},1} &= \frac{h^2}{2m_e\lambda_1^2} = 2.08\,\mt{eV} \\
+        E_{\mt{particle},2} &= \frac{h^2}{2m_e\lambda_2^2} = 8.34\,\mt{eV} \\
+        E_{\mt{particle},3} &= \frac{h^2}{2m_e\lambda_3^2} = 18.76\,\mt{eV}
+      \end{aligned}
+    \end{equation}
+    All of these are overestimating the energies of the corresponding wavefunctions
+    (both for the appropriate single-well and double-well parameters).
+  \end{alphabetize}
+
+\item Keeping the shape of the potential fixed, repeat the above analysis for $N=3$,
+  $N=4$, and so on (on scratch paper, no need to turn this in)
+  until you are ready to make predictions for the special case of $N=10$. 
+  State your predictions. \par
+  \textbf{Solution.} Here are the predictions I managed to put to pen:
+  \begin{itemize}
+    \item Energy eigenvalues are discrete, non-degenerate, and come in sets of bands;
+      each band has $N$ energy levels. 
+    \item The average energy of band number $b$ is similar to
+      the energy level of the single-well energy level $b$ 
+      (the difference is significantly less than an order of 2).
+    \item Each eigenfunction is composed of $N$ "simple" subfunctions,
+      corresponding to each of the $N$ wells. 
+    \item Each subfunctions in the band $b$ is similar to $\Psi_{\mt{single-well},b}$.
+      The phase of that subfunction differs from level to level in a given band.
+    \item The lowest eigenfunction in a band has all subfunctions in phase 
+      (i.e: $+$,$+$,$+$,$+$).
+      Higher phase has more subfunctions of different phases.
+      The highest eigenfunction in a band has all the subfunctions changing phase 
+      (i.e: $+$,$-$,$+$,$-$). As a result:
+      \begin{itemize}
+        \item If $k$ is odd, the eigenfunction $\Psi_k$ is even and vice versa.
+        \item The eigenfunction $k$ has $k-1$ zero points.
+      \end{itemize}
+    \item For higher $N$, the width of the lowest energy bands is very low
+      (lowest energy levels are almost degenerate),
+      and the width of the highest energy band is very high. 
+    \item Increasing the separation between the wells significantly 
+      increases the width of the bands.
+  \end{itemize}
+
+\item Keeping the shape of the potential fixed, change the number of wells to 10.
+  Repeat each step of the analysis above. How did your predictions pan out? \par
+  \textbf{Solution.} My predictions hold.
+
+\item For the case of 10 wells, make a plot of $E_n$ as a function of $n$ 
+  for the minimum allowed separation. 
+  Indicate on your plot the free-particle energies you calculated in part \textbf{(b).v}.
+  Point out any interesting features of this graph. 
+  What would your graph look like if we set the separation to infinity?
+  Sketch a prediction. What about if we set the separation to zero?
+  Again, sketch your prediction.\par
+  \textbf{Solution.} Ten wells, minimum allowed separation produces the following graph:
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=0.35]
+      % Grid
+      \draw [step = 2, gray, very thin] (0,0) grid (30.5,19.5);
+      \draw[->] (0,0) -- (30.5,0) node[right] {$n$};
+      \draw[->] (0,0) -- (0,19.5) node[above] {$E_n\,(\mathrm{eV})$};
+      % Axis
+      \foreach \n in {0,5,...,30}
+        \draw (\n,0) -- (\n,-0.3);
+      \foreach \E in {0,2,...,18}
+        \draw (0,\E) -- (-0.3,\E);
+      \node foreach \n in {0,5,10,...,30} at (\n,0) [below=1pt, font=\small] {$\n$};
+      \node foreach \E in {0,2,4,...,19} at (0,\E) [left =1pt, font=\small] {$\E$};
+      % Plot points
+      \foreach \datapoint in {
+        (1,1.14), (2,1.17), (3,1.24), (4,1.31), (5,1.40),
+        (6,1.52), (7,1.63), (8,1.72), (9,1.82), (10,1.87),
+        (11,4.73), (12,4.87), (13,5.14), (14,5.41), (15,5.73),
+        (16,6.15), (17,6.53), (18,6.88), (19,7.25), (20,7.49),
+        (21,11.17), (22,11.48), (23,11.99), (24,12.54), (25,13.20),
+        (26,13.96), (27,14.69), (28,15.42), (29,16.21), (30,16.79)
+      } \filldraw \datapoint circle (0.15cm);
+      % Plot particles
+      \draw[blue,thick,dashed] (0,2.08 ) -- (30.5,2.08)  node[pos=0.15, above] {$E_{\mt{particle},1}$};
+      \draw[blue,thick,dashed] (0,8.34 ) -- (30.5,8.34)  node[pos=0.15, above] {$E_{\mt{particle},2}$};
+      \draw[blue,thick,dashed] (0,18.76) -- (30.5,18.76) node[pos=0.15, above] {$E_{\mt{particle},3}$};
+    \end{tikzpicture}
+  \end{figure}\par
+  Just like we would expect, each consecutive energy band is more wide,
+  with $E_\mt{particle}$ being larger than even the highest energy level.
+  Each band has a slight S-shaped curvature, which may be result of the increasing 
+  overlap of individual wells' wavefunctions at the bounding energy states. \par
+  In the limit of infinite separation, tunnelling becomes negligible.
+  Each well's wavefunction is now independent, 
+  and each band becomes infinitely compressed (energy levels degenerate), 
+  and the result is almost identical to that of a single wide well:
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=0.35]
+      % Grid
+      \draw [step = 2, gray, very thin] (0,0) grid (30.5,19.5);
+      \draw[->] (0,0) -- (30.5,0) node[right] {$n$};
+      \draw[->] (0,0) -- (0,19.5) node[above] {$E_n\,(\mathrm{eV})$};
+      % Axis
+      \foreach \n in {0,5,...,30}
+        \draw (\n,0) -- (\n,-0.3);
+      \foreach \E in {0,2,...,18}
+        \draw (0,\E) -- (-0.3,\E);
+      \node foreach \n in {0,5,10,...,30} at (\n,0) [below=1pt, font=\small] {$\n$};
+      \node foreach \E in {0,2,4,...,19} at (0,\E) [left =1pt, font=\small] {$\E$};
+      % Plot particles
+      \draw[blue,thick,dashed] (0,2.08 ) -- (30.5,2.08)  node[pos=0.15, above] {$E_{\mt{particle},1}$};
+      \draw[blue,thick,dashed] (0,8.34 ) -- (30.5,8.34)  node[pos=0.15, above] {$E_{\mt{particle},2}$};
+      \draw[blue,thick,dashed] (0,18.76) -- (30.5,18.76) node[pos=0.15, above] {$E_{\mt{particle},3}$};
+      % Plot wide-well energies
+      \draw[gray!50!black] (0,1.52 ) -- (30.5,1.52)  node[pos=0.85, above] {$E_{\mt{wide\,well},1}$};
+      \draw[gray!50!black] (0,5.96 ) -- (30.5,5.96)  node[pos=0.85, above] {$E_{\mt{wide\,well},2}$};
+      \draw[gray!50!black] (0,12.84) -- (30.5,12.84) node[pos=0.85, above] {$E_{\mt{wide\,well},3}$};
+      % Plot points
+      \foreach \datapoint in {
+        (1,1.52), (2,1.52), (3,1.52), (4,1.52), (5,1.52),
+        (6,1.52), (7,1.52), (8,1.52), (9,1.52), (10,1.52),
+        (11,5.96), (12,5.96), (13,5.96), (14,5.96), (15,5.96),
+        (16,5.96), (17,5.96), (18,5.96), (19,5.96), (20,5.96),
+        (21,12.84), (22,12.84), (23,12.84), (24,12.84), (25,12.84),
+        (26,12.84), (27,12.84), (28,12.84), (29,12.84), (30,12.84)
+      } \filldraw \datapoint circle (0.15cm);
+    \end{tikzpicture}
+  \end{figure}\par
+  Setting the separation to zero, we obtain effectively one very wide well. 
+  The bands effectively disappear; they are replaced by distinct energy levels,
+  like the ones we would observe in the single-well case 
+  (\textit{Note: highest energy levels might disappear}): 
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=0.35]
+      % Grid
+      \draw [step = 2, gray, very thin] (0,0) grid (30.5,19.5);
+      \draw[->] (0,0) -- (30.5,0) node[right] {$n$};
+      \draw[->] (0,0) -- (0,19.5) node[above] {$E_n\,(\mathrm{eV})$};
+      % Axis
+      \foreach \n in {0,5,...,30}
+        \draw (\n,0) -- (\n,-0.3);
+      \foreach \E in {0,2,...,18}
+        \draw (0,\E) -- (-0.3,\E);
+      \node foreach \n in {0,5,10,...,30} at (\n,0) [below=1pt, font=\small] {$\n$};
+      \node foreach \E in {0,2,4,...,19} at (0,\E) [left =1pt, font=\small] {$\E$};
+      % Plot points
+      \foreach \datapoint in {
+        (1,0.02), (2,0.09), (3,0.20), (4,0.36), (5,0.56),
+        (6,0.81), (7,1.10), (8,1.44), (9,1.82), (10,2.25),
+        (11,2.72), (12,3.24), (13,3.80), (14,4.40), (15,5.05),
+        (16,5.75), (17,6.49), (18,7.27), (19,8.09), (20,8.96),
+        (21,9.88), (22,10.83), (23,11.83), (24,12.86), (25,13.94),
+        (26,15.05), (27,16.19), (28,17.35)
+      } \filldraw \datapoint circle (0.15cm);
+      % Plot particles
+      \draw[blue,thick,dashed] (0,2.08 ) -- (30.5,2.08)  node[pos=0.15, above] {$E_{\mt{particle},1}$};
+      \draw[blue,thick,dashed] (0,8.34 ) -- (30.5,8.34)  node[pos=0.15, above] {$E_{\mt{particle},2}$};
+      \draw[blue,thick,dashed] (0,18.76) -- (30.5,18.76) node[pos=0.15, above] {$E_{\mt{particle},3}$};
+    \end{tikzpicture}
+  \end{figure}
+
+\item Keeping the shape of the potential fixed and setting the separation to the
+  minimum allowed, imagine taking the number of wells to be very large, $N \gg 1$.
+  What would your plot of $E_n$ as a function of $n$ look like?
+  Sketch your prediction, compressing the horizontal axis
+  so that all bound states appear in the plot. \par
+  \textbf{Solution.}
+  From the patterns that we observed, it is safe to assume that 
+  for $N \gg 1$ the bands will continue to grow,
+  but the energy levels within said bands will only get closer,
+  producing a quasi-continuous result.
+  The upper and lower bounds for the bands can be estimated as follows:
+  \begin{description}
+    \item[Upper Bound.] The highest wavefunction is similar to a sine wave.
+      For larger $N$ the total width of the wavefunction is larger,
+      hence that higher wavefunction can be better approximated with a pure wave.
+      The upper bound then is $E_\mt{particle}$.
+    \item[Lower Bound.] The lowest energy state is difficult to estimate. 
+      The lowest energy levels we have observed so far are: 
+      $E_{\mt{1\,well}} = 1.52\,\mt{eV}$,
+      $E_{\mt{2\,wells}} = 1.32\,\mt{eV}$, and 
+      $E_{\mt{10\,wells}} = 1.12\,\mt{eV}$.
+      This pattern does not clearly fit a simple function, 
+      so we will just take the 10-well value as the lower bound.
+  \end{description}
+  The curvature of the bands is also difficult to predict. 
+  Most likely we will observe some s-shaped curvature at the ends, 
+  but I will assume it will be negligible compared to the overall linear trend:
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth, scale=0.35]
+      % Grid
+      \draw [step = 2, gray, very thin] (0,0) grid (30.5,19.5);
+      \draw[->] (0,0) -- (30.5,0) node[right] {$n$};
+      \draw[->] (0,0) -- (0,19.5) node[above] {$E_n\,(\mathrm{eV})$};
+      % Axis
+      \foreach \n in {0,5,...,30} \draw (\n,0) -- (\n,-0.3);
+      \foreach \E in {0,2,...,18} \draw (0,\E) -- (-0.3,\E);
+      \draw (0 ,0) node[below=1pt, font=\small] {$1$};
+      \draw (10,0) node[below=1pt, font=\small] {$N$};
+      \draw (20,0) node[below=1pt, font=\small] {$2N$};
+      \draw (30,0) node[below=1pt, font=\small] {$3N$};
+      \node foreach \E in {0,2,4,...,19} at (0,\E) [left =1pt, font=\small] {$\E$};
+      % Plot points
+      \draw[thick] (0, 1.12 ) -- (10,2.08 );
+      \draw[thick] (10,4.73 ) -- (20,8.34 );
+      \draw[thick] (20,11.17) -- (30,18.76);
+      % Plot particles
+      \draw[blue,thick,dashed] (0,2.08 ) -- (30.5,2.08 ) node[pos=0.15, above] {$E_{\mt{particle},1}$};
+      \draw[blue,thick,dashed] (0,8.34 ) -- (30.5,8.34 ) node[pos=0.15, above] {$E_{\mt{particle},2}$};
+      \draw[blue,thick,dashed] (0,18.76) -- (30.5,18.76) node[pos=0.15, above] {$E_{\mt{particle},3}$};
+    \end{tikzpicture}
+  \end{figure}
+
+\end{alphabetize}
+\end{document}

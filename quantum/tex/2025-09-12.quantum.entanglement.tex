@@ -1,0 +1,67 @@
+% Auto-generated: 2025-09-12 | subject=quantum | tag=entanglement
+
+\documentclass{note}
+\usepackage{physics}
+
+\title{PHYS344. Entanglement}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Locality}
+\textbf{Locality} means that system 1 can't affect system 2 and vice versa 
+(no interaction is instantaneous/faster than the speed of light).
+However, in the quantum world, if we produce two complimentary spins 
+(one spin up and one spin down), measuring one always instantaneously predicts/determines the other.
+This type of measurements suggests "spooky action at a distance," 
+non-locality of quantum mechanics.
+
+"But maybe, it is local, we just don't understand it yet!" 
+Another way of viewing quantum (EPR's View) is that the world is real,
+not probabilistic, and we are just ignorant of some hidden variables
+that determine everything.
+
+\section{Bell test}
+Consider a pair of Stern-Gerlach analyser,
+each with three setting $120^\circ$ apart.
+The analyser switches between the three setting randomly.
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{lec.bell-test.png}
+\end{figure}
+The left analyser is set up to blink red when observing a + spin, and blue when observing a - spin. 
+The right analyser is set up in an opposite way.
+If we set an atom in a definite state, 
+the probability for the atom to leave from the 
++ channel is $50\%$.
+As the result, weeeeeeee observe that $50\%$ of the time our analysers blink the same colour.
+Can hidden variables explain this experiment? Apparently not.
+
+From the EPR View, if not randomness, there should be some hidden 
+mechanism or "instruction" that determines what colours will light up.
+All the possible configurations are as follows:\par
+\begin{table}[h!]
+  \centering
+  \begin{tabular}{|c|c|c|c|}
+    \hline
+    Instruction & Config. A & Config. B & Config. C \\
+    \hline
+    1 & Red & Red & Red \\
+    \hline
+    2 & Red & Red & Blue \\
+    \hline
+    3 & Red & Blue & Red \\
+    \hline
+    4 & Red & Blue & Blue \\
+    \hline
+    5 & Blue & Red & Red \\
+    \hline
+    6 & Blue & Red & Blue \\
+    \hline
+    7 & Blue & Blue & Red \\
+    \hline
+    8 & Blue & Blue & Blue \\
+    \hline
+  \end{tabular}
+\end{table}
+\end{document}

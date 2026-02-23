@@ -1,0 +1,159 @@
+\documentclass{note}
+\usepackage{tikz}
+
+\title{MA266, Homework 3}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\orth}{orth}
+
+\begin{document}
+\section{Section 1.4, Problem 29} % {{{
+\begin{alphabetize}
+\item Find a general solution of the differential equation $dy/dx = y^2$. % {{{
+
+  \textbf{Solution.} 
+  The following equation is solved by separating $x$ and $y$ components and integrating:
+  \begin{equation}
+    \begin{gathered}
+      \frac{dy}{dx} = y^2
+      \;\;\Rightarrow\;\;
+      \int \frac{dy}{y^2} = \int dx
+      \;\;\Rightarrow\;\;
+      \frac{-1}{y} = x + c
+      \;\;\Rightarrow\;\;
+      \boxed{
+        y = \frac{-1}{x + c} 
+      }
+    \end{gathered}
+  \end{equation}
+  % }}}
+
+\item Find a singular solution that is not included in the general solution. % {{{
+
+  \textbf{Solution.} In rearranging our equation we assumed that $y \neq 0$.
+  By considering $\boxed{y=0}$ we discover the desired singular solution, 
+  not described by the general solution.
+  % }}}
+
+\item Inspect a sketch of typical solution curves to determine the point $(a,b)$ % {{{
+  for which the initial value problem $y' = y^2, \; y(a) = b$ has a unique solution. 
+
+  \textbf{Solution.}
+  In (a) and (b) we have described the solutions to $y'=y^2$ as follows:
+  \begin{equation}
+    y' = y^2
+    \;\;\Leftrightarrow\;\;
+    y = \tfrac{-1}{x+c}, \text{ or } y = 0
+  \end{equation}
+  It is not possible for a point $(a,b)$ to satisfy two of the above solutions at once.
+  We can prove this fact \textit{by contradiction}, as done in the following paragraph:
+
+  First, assume that there exist two different solutions $y_1$ and $y_2$ 
+  that both satisfy a point denoted $(a,b)$.
+  Let the first solution be $y_1 = \frac{-1}{x+c_1}$.
+  Then the second solution can either be $y_2 =\frac{-1}{x+c_2}$ or $y_2 = 0$.
+  In the former case
+  \begin{equation}
+    y_1(a) = y_2(a) = b 
+    \;\Rightarrow\; \frac{-1}{a+c_1} = \frac{-1}{a+c_2}
+    \;\Rightarrow\; c_1 = c_2
+    \;\Rightarrow\; y_1(x) = y_2(x)
+  \end{equation}
+  which contradicts our assumption that the two solutions are different.
+  The latter case ($y_2 = 0$) as well leads to a contradiction:
+  \begin{equation}
+    y_1(a) = y_2(a) = b 
+    \;\Rightarrow\; \frac{-1}{a+c_1} = 0
+    \;\Rightarrow\; -1 = 0
+  \end{equation}
+  Since both possibilities lead to a contradiction, then our assumption must not hold.
+  Hence, \ul{we have proven that no point $(a,b)$ satisfies more than one solution}.
+
+  But can we prove that every point has a solution?
+  Yes. Say, we consider a point $(a,b)$. 
+  If $b = 0$, then the solution $y = 0$ passes through said point regardless of $a$.
+  If $b \neq 0$, then the following solution crosses the point:
+  \begin{equation}
+    y = \frac{-1}{x + c_0}, \quad \text{where $c_0 = -(a + \tfrac{1}{b})$}
+  \end{equation}
+  Therefore, \ul{any point $(a,b)$ has at least one solution}. 
+  That, combined with the previous underlined fact, 
+  makes us conclude that \ul{there is always a unique solution for any point $(a,b)$}.
+
+  \qed
+  % }}}
+\end{alphabetize}
+% }}}
+
+\newpage
+\section{Section 1.4, Problem 49} % {{{
+A cake is removed from an oven at $210\,^\circ\mt{F}$ and left to cool at room 
+temperature, which is $70\,^\circ\mt{F}$.
+After $30$ minutes the temperature of the cake is $140\,^\circ\mt{F}$.
+When will it be $100\,^\circ\mt{F}$?
+
+\textbf{Solution.}
+Assume that the rate of cooling is proportional to the temperature difference between the cake and the room. Then
+\begin{equation}
+  \frac{dT(t)}{dt} = a_0\bigl(T(t) - 70\,^\circ\mt{F}\bigr)
+\end{equation}
+where $t$ is the time after the cake was removed from the oven (measured in minutes),
+$T(t)$ is the cake temperature at time $t$ (measured in $^\circ$F), 
+and $a_0$ is some unknown proportionality constant (measured in inverse minutes).
+
+Let us then solve the differential equation. 
+We will the omit $^\circ\mt{F}$ and $(t)$ to ease the eye.
+\begin{equation}
+  \begin{aligned}
+    \frac{dT}{dt} &= a_0(T - 70)
+    \\
+    \int \frac{dT}{a_0(T - 70)} &= \int dt
+    \\
+    \frac{1}{a_0} \ln(T - 70) &= t + c_0
+    \\
+    \ln(T - 70) &= a_0t + a_0c_0
+    \\
+    T - 70 &= e^{a_0t + a_0c_0} 
+    \\
+    T &= ca^t + 70
+  \end{aligned}
+\end{equation}
+Here we simplified the constants with $c = e^{a_0c_0},\, a = e^{a_0}$.
+Now, we only need to find $c$ and $a$ from the two points we were given:
+\begin{equation}
+  \begin{cases}
+    T(0) = c + 70 = 210 \\
+    T(30) = ca^{30} + 70 = 140
+  \end{cases}
+  \;\Rightarrow\;
+  \begin{cases}
+    c = 140 \\
+    a = 0.5^{1/30}
+  \end{cases}
+\end{equation}
+Now, solving for the final temperature of $100\;^\circ\mt{F}$:
+\begin{equation}
+  \begin{aligned}
+    140 \cdot 0.5^{t/30} + 70 &= 100
+    \\
+    0.5^{t/30} &= 30/140
+    \\
+    t &= 30\log_{0.5}{(3/14)}
+    \\
+    t &\approx 66.672
+  \end{aligned}
+\end{equation}
+Rounding to the nearest whole number, 
+the approximate time it will take the cake to cool to $100\;^\circ\mt{F}$ 
+is $67$ minutes.
+% }}}
+
+\end{document}

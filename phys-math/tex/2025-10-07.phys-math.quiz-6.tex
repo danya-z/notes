@@ -1,0 +1,40 @@
+\documentclass{problemset}
+\usepackage{physics}
+
+\title{PHYS306. Quiz 6}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{}
+Given $ z_1 = 3e^{i\pi/4}$ and $z_2 = 2 $
+find $z_1+z_2$ in polar coordinates.
+
+\solution
+We will convert $z_1$ and $z_2$ to the polar form 
+using the following relation 
+\begin{equation}
+\begin{aligned}
+  Ae^{i\phi} &= A\cos\phi + Ai\sin\phi \\
+  Ae^{i\phi} &\rightarrow (A\cos\phi, A\sin\phi)_{\substack{\text{cartesian}}}
+\end{aligned}
+\end{equation}
+That makes $z_1 = (\frac{3\sqrt2}{2}, \frac{3\sqrt2}{2})$ and $z_2 = (2, 0)$.
+Hence, their sum can be represented as:
+\begin{equation}
+  z_3 = z_1 + z_2 = \left(\frac{4+3\sqrt2}{2}, \frac{3\sqrt2}{2}\right)
+\end{equation}
+Converted back to the polar form we obtain
+\[
+  A_3 = \sqrt{x_3^2 + y_3^2} 
+  = \sqrt{\left(\frac{4+3\sqrt2}{2}\right)^2 + \left(\frac{3\sqrt2}{2}\right)^2}
+  = \sqrt{6\sqrt2+13}
+\]
+and 
+\[
+  \phi_3 = \arctan(y_3/x_3) = 
+  \arctan\left(\frac{4+3\sqrt2}{2} \div \frac{3\sqrt2}{2}\right) =
+  \arctan\left(\frac{4+3\sqrt2}{2} \div \frac{3\sqrt2}{2}\right)
+\]
+\end{document}
+

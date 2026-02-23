@@ -1,0 +1,591 @@
+\documentclass{problemset}
+
+\title{PHYS 360, Homework 1}
+\author{Danya Zh}
+\date{\today}
+
+\usepackage{physics}
+\newcommand{\bv}[1]{\boldsymbol{ #1 }}
+
+\begin{document}
+\problem[1.6]{} %{{{
+For Data B, determine $P(x=5, y=8)$ and $P(x=5\mid y=8)$.\\
+Verify that $P(x, y) = P(x\mid y)P(y)$ for $x=5$ and $y=8$.
+
+Data B 
+$(x_i,y_i)\colon 
+(3,4), (5,8), (4,4), (8,5), (3,5), (4,5), 
+(5,8), (8,5), (8,4), (3,4), (3,8), (4,8)$.
+
+\textbf{Solution.}
+By definition, the joint probability of $x=5$ and $y=8$ is the number of 
+$(5,8)$ data points in Data B:
+\begin{equation}
+  P(x=5,y=8) 
+  = \frac{N(x=5,y=8)}{N_B} 
+  = \frac{2}{12} 
+  = \frac{1}{6}
+  \label{eq:joint-probability}
+\end{equation}
+%
+The conditional probability of $x=5$ conditioned on $y=8$ is the number of 
+$x=5$ data points in the subset of $y=8$ data points:
+\begin{equation}
+  P(x=5\mid y=8) 
+  = \frac{N(x=5,y=8)}{N(y=8)} 
+  = \frac{2}{4} 
+  = \frac{1}{2}
+\end{equation}
+%
+Now, we can verify $P(x, y) = P(x\mid y)P(y)$ for $x=5$ and $y=8$, as
+\begin{equation}
+  P(x=5\mid y=8)\cdot P(y=8)
+  = \frac{1}{2} \cdot \frac{N(y=8)}{N_B}
+  = \frac{1}{2} \cdot \frac{4}{12}
+  = \frac{1}{6}
+\end{equation}
+Which matches the result for $P(x=5,y=8)$ we obtained in (\ref{eq:joint-probability}),
+proving the relation.
+\newline\qed
+%}}}
+%
+\newpage
+\problem[1.9]{} % {{{
+Compute $\langle x\rangle$ and $\D x$ for the already normalized probability density
+\begin{equation}
+  p(x) = \frac{1}{\beta\sqrt{\pi}}\,e^{-(x-\alpha)^2/\beta^2}
+\end{equation}
+where $\alpha$ and $\beta$ are positive, real constants.
+
+\textbf{Solution.} Recognizing that this is a PDF of a Gaussian,
+we already know what to expect. By definition, the expected value is
+\begin{equation}
+  \begin{aligned}
+    \langle x\rangle 
+    &= 
+    \int_{-\infty}^\infty p(x)x\,dx
+    \\&= 
+    \int_{-\infty}^\infty \frac{xe^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+    \\&= 
+    \int_{-\infty}^\infty \left[ 
+      \frac{(x-\alpha)e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}} +
+      \frac{\alpha e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}
+    \right] dx
+    \\&= \int_{-\infty}^\infty
+    \frac{(x-\alpha)e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx 
+    + \int_{-\infty}^\infty
+    \frac{\alpha e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+  \end{aligned}
+\end{equation}
+The left integral is an odd function with respect to $x-\alpha$, 
+and will therefore integrate to zero, after the relevant substitution.
+The right integral is the normalization integral, scaled by $\alpha$.
+\begin{equation}
+  \begin{aligned}
+    \langle x\rangle 
+    &= \int_{-\infty}^\infty
+    \frac{(x-\alpha)e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx 
+    + \int_{-\infty}^\infty
+    \frac{\alpha e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+    %
+    \\&= 
+    \underbrace{
+      \int_{-\infty}^\infty \frac{ue^{-u}}{\beta\sqrt{\pi}}\,du 
+    }_{\substack{
+      \text{Odd function,}\\
+      \text{integrated from}\\
+      \text{$-\infty$ to $\infty$}
+    }}
+    + \alpha  
+    \underbrace{
+      \int_{-\infty}^\infty p(x)\,dx
+    }_{\substack{
+      \text{Normalization}\\
+      \text{integral}
+    }}
+    %
+    = 0 + \alpha \cdot 1 = \boxed{\alpha}
+  \end{aligned}
+  \label{eq:mean-found}
+\end{equation}
+%
+To calculate the standard deviation, we will first need to find $\langle x^2 \rangle$:
+\begin{equation}
+  \begin{aligned}
+    \langle x^2\rangle 
+    &= 
+    \int_{-\infty}^\infty p(x)x^2 \,dx
+    \\&= 
+    \int_{-\infty}^\infty \frac{x^2e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+    \\&= 
+    \int_{-\infty}^\infty 
+    \frac{(x-\alpha)^2e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+    -
+    \int_{-\infty}^\infty 
+    \frac{(-2x\alpha + \alpha^2)e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+  \end{aligned}
+  \label{eq:overloaded-integral}
+\end{equation}
+%
+To avoid visual clutter, let us solve the two parts of the integral separately.
+The right part can be solved by simply referring to (\ref{eq:mean-found})
+and the normalization:
+\begin{equation}
+  \begin{aligned}
+    \int_{-\infty}^\infty 
+    \frac{(-2x\alpha + \alpha^2)e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+    &=
+    - 2\alpha \int_{-\infty}^\infty 
+    \frac{xe^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+    + \alpha^2 \int_{-\infty}^\infty 
+    \frac{e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+    \\&=
+    - 2\alpha \int_{-\infty}^\infty xp(x)\,dx
+    + \alpha^2 \int_{-\infty}^\infty p(x)\,dx
+    \\&=
+    - 2\alpha^2 + \alpha^2
+    \\&=
+    - \alpha^2
+  \end{aligned}
+  \label{eq:right-integral}
+\end{equation}
+%
+The left integral can be solved by substituting
+\begin{equation}
+  \begin{aligned}
+    \int_{-\infty}^\infty 
+    \frac{(x-\alpha)^2 e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+    &=
+    \frac{\beta^2}{\sqrt{\pi}}\int_{-\infty}^\infty 
+    u^2 e^{-u^2}du,\qquad
+    \text{where $u = \left[\frac{x-\alpha}{\beta}\right]$}
+    \\&=
+    \frac{\beta^2}{\sqrt{\pi}}\int_{-\infty}^0 
+    u^2 e^{-u^2}du
+    + \frac{\beta^2}{\sqrt{\pi}}\int_0^{\infty} 
+    u^2 e^{-u^2}du
+    \\&=
+    \frac{2\beta^2}{\sqrt{\pi}}\int_0^\infty
+    u^2 e^{-u^2}du,
+    \quad\text{used integral calculator}
+    \\&=
+    \frac{2\beta^2}{\sqrt{\pi}} \cdot
+    \frac{\sqrt{\pi}}{2}
+    \\&=
+    \beta^2
+  \end{aligned}
+  \label{eq:left-integral}
+\end{equation} 
+Plugging in (\ref{eq:right-integral}) and (\ref{eq:left-integral}) 
+into (\ref{eq:overloaded-integral}) we obtain
+\begin{equation}
+  \langle x^2\rangle 
+  = 
+  \int_{-\infty}^\infty 
+  \frac{(x-\alpha)^2e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+  -
+  \int_{-\infty}^\infty 
+  \frac{(-2x\alpha + \alpha^2)e^{-(x-\alpha)^2/\beta^2}}{\beta\sqrt{\pi}}\,dx
+  =
+  \beta^2 + \alpha^2
+  \label{eq:square-mean}
+\end{equation}
+%
+Now, plugging in the results of (\ref{eq:mean-found}) and (\ref{eq:square-mean}) 
+into $\D{x} = \sqrt{\langle x^2\rangle - \langle x\rangle^2}$ we obtain
+\begin{equation}
+  \D{x} = \sqrt{(\beta^2 + \alpha^2) - \alpha^2} = \boxed{\beta}
+\end{equation}
+%}}}
+%
+\newpage
+\problem[1.16]{} %{{{
+For the matrix 
+$A = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}$ 
+%
+\begin{alphabetize}
+  \item Find the eigenvalues and normalized eigenvectors. %{{{
+  
+  \textbf{Solution.} 
+  The eigenvalues can be found as the solutions to $ \det(A - \lambda I) = 0 $:
+  \begin{equation}
+    \begin{vmatrix}
+      -\lambda & -i \\
+      i & -\lambda
+    \end{vmatrix}
+    = \lambda^2 + i^2 = 0
+    \quad\Rightarrow\quad
+    \boxed{
+      \lambda = \pm 1 
+    }
+  \end{equation}
+  %
+  By considering the two eigenvalues we get two systems to solve, 
+  and two sets of eigenvectors:
+  \begin{equation}
+    \begin{aligned}
+      \lambda_+ &= 1 &&\colon  
+      \begin{pmatrix}
+        -1 & -i \\
+        i & -1
+      \end{pmatrix} 
+      \begin{pmatrix} \alpha \\ \beta \end{pmatrix} = 0 
+      &&\Rightarrow\; 
+      \alpha = -i\beta
+      &&\Rightarrow\;
+      \boxed{
+        \bar{v}_+ = \frac{\pm 1}{\sqrt{2}} 
+        \begin{pmatrix} -i \\ 1 \end{pmatrix}
+      }
+      \\
+      \lambda_- &= -1 &&\colon  
+      \begin{pmatrix}
+        1 & -i \\
+        i & 1
+      \end{pmatrix} 
+      \begin{pmatrix} \alpha \\ \beta \end{pmatrix} = 0 
+      &&\Rightarrow\; 
+      \alpha = i\beta
+      &&\Rightarrow\;
+      \boxed{
+        \bar{v}_- = \frac{\pm 1}{\sqrt{2}} 
+        \begin{pmatrix} \makebox[\widthof{$-i$}]{$i$} \\ 1 \end{pmatrix}
+      }
+    \end{aligned}
+  \end{equation}
+  %}}}
+  
+  \item Prove that the eigenvectors are orthogonal. %{{{
+
+  \textbf{Solution.}
+  One way to prove the eigenvectors' orthogonality would be to show that 
+  their inner product is zero. 
+  To do so, we will have to take a complex conjugate of one of the vectors:
+  \begin{equation}
+    \bar{v}_+ \bar{v}_-
+    =
+    \frac{\pm 1}{2} 
+    \begin{pmatrix} i & 1 \end{pmatrix}
+    \begin{pmatrix} i \\ 1 \end{pmatrix}
+    =
+    \frac{\pm 1}{2} 
+    (i \cdot i + 1)
+    = 0
+  \end{equation}
+  The inner product is zero, therefore the vectors are orthogonal.\newline
+  \qed
+  %}}}
+\end{alphabetize}
+%}}}
+%
+\newpage
+\problem[2.2]{} %{{{
+\begin{alphabetize}
+\item Find the Jones matrix,
+  corresponding to a beam passing through (in this order):
+  a half-wave plate with its fast axis $+22.5^\circ$ from the horizontal,
+  a quarter-wave plate with its fast axis vertical, 
+  and a quarter-wave plate with its axis at $+45^\circ$ from the horizontal.
+
+  \textbf{Solution.}
+  Before we proceed with finding the complete Jones matrix, 
+  let's find the Jones matrices of each component. 
+  The Jones matrices of the quarter-wave plates are %{{{
+  \begin{align}
+    \begin{aligned}
+      \bar{J}_{(\frac{\lambda}{4}, 45^\circ)}
+      &=
+      \begin{pmatrix}
+        \cos^2(45^\circ) + i\sin^2(45^\circ) & (1-i)\sin(45^\circ)\cos(45^\circ) \\
+        (1-i)\sin(45^\circ)\cos(45^\circ) & \sin^2(45^\circ) + i\cos^2(45^\circ)
+      \end{pmatrix} 
+      \\&=
+      \begin{pmatrix}
+        \frac{1}{2} + \frac{i}{2} & \frac{1}{2}(1-i) \\
+        \frac{1}{2}(1-i) & \frac{1}{2} + \frac{i}{2}
+      \end{pmatrix}
+      = 
+      \frac{1}{2} \begin{pmatrix}
+        1+i & 1-i \\
+        1-i & 1+i
+      \end{pmatrix}
+    \end{aligned}
+    \\ \begin{aligned}
+      \bar{J}_{(\frac{\lambda}{4}, 90^\circ)}
+      &=
+      \begin{pmatrix}
+        \cos^2(90^\circ) + i\sin^2(90^\circ) & (1-i)\sin(90^\circ)\cos(90^\circ) \\
+        (1-i)\sin(90^\circ)\cos(90^\circ) & \sin^2(90^\circ) + i\cos^2(90^\circ)
+      \end{pmatrix}
+      \\&= 
+      \begin{pmatrix}
+        i & 0 \\
+        0 & 1
+      \end{pmatrix}
+    \end{aligned}
+  \end{align}
+  And the matrix of the half-wave plate is
+  \begin{equation}
+    \bar{J}_{(\frac{\lambda}{2}, 22.5^\circ)}
+    =
+    \begin{pmatrix}
+      \cos(45^\circ) & \sin(45^\circ) \\
+      \sin(45^\circ) & -\cos(45^\circ)
+    \end{pmatrix}
+    = 
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+      1 & 1 \\
+      1 & -1
+    \end{pmatrix}
+  \end{equation}
+  %}}}
+  The complete matrix can be found from the matrix multiplication:
+  \begin{equation}
+    \begin{aligned}
+      \bar{J}_\mt{total} 
+      &= 
+      \bar{J}_{(\frac{\lambda}{4}, 45^\circ)} \;
+      \bar{J}_{(\frac{\lambda}{4}, 90^\circ)} \;
+      \bar{J}_{(\frac{\lambda}{2}, 22.5^\circ)}
+      \\&=
+      \frac{1}{2\sqrt{2}}
+      \begin{pmatrix}
+        1+i & 1-i \\
+        1-i & 1+i
+      \end{pmatrix}
+      \begin{pmatrix} i & 0 \\ 0 & 1 \end{pmatrix}
+      \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+      \\&=
+      \frac{1}{2\sqrt{2}}
+      \begin{pmatrix}
+        i-1 & 1-i \\
+        i+1 & 1+i
+      \end{pmatrix}
+      \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}
+      \\&=
+      \frac{1}{2\sqrt{2}}
+      \begin{pmatrix}
+        0 & 2i-2 \\
+        2i+2 & 0
+      \end{pmatrix}
+      \\&=
+      \boxed{
+        \frac{1}{\sqrt{2}}
+        \begin{pmatrix}
+          0 & i-1 \\
+          i+1 & 0
+        \end{pmatrix}
+      }
+    \end{aligned}
+  \end{equation}
+  %
+\item If horizontally polarized light enters this arrangement, 
+  what polarization comes out?
+  
+  \textbf{Solution.}
+  The output polarization can be found as the linear transformation
+  of the input polarization:
+  \begin{equation}
+    \bv{\varepsilon}_\mt{out} 
+    =
+    \bar{J}_\mt{total}
+    \bv{\varepsilon}_\mt{in} 
+    =
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix} 0 & i-1 \\ i+1 & 0 \end{pmatrix}
+    \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+    =
+    \boxed{
+      \frac{1}{\sqrt{2}}
+      \begin{pmatrix} i-1 \\ 0 \end{pmatrix}
+    }
+  \end{equation}
+\end{alphabetize}
+%}}}
+%
+\newpage
+\problem[2.4]{} %{{{
+Prove that if a right-circularly polarized beam passes through a half-wave plate,
+the outgoing beam becomes left-circularly polarized, 
+independent of the orientation of the fast axis of the wave plate.
+The outgoing beam also picks up an unimportant overall phase shift.
+
+\textbf{Solution.}
+The outgoing beam can be found as the linear transformation of the input beam:
+\begin{equation}
+  \begin{aligned}
+    \bv{\varepsilon}_\mt{out}
+    &= 
+    \bar{J}_{(\frac{\lambda}{2},\theta)} \, \bv{\varepsilon}_\mt{R}
+    \\&= 
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+      \cos2\theta & \sin2\theta \\
+      \sin2\theta & -\cos2\theta
+    \end{pmatrix}
+    \begin{pmatrix} 1 \\ -i \end{pmatrix}
+    \\&= 
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+      \cos2\theta - i\sin2\theta \\
+      \sin2\theta + i\cos2\theta
+    \end{pmatrix}
+    \\&= 
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+      \cos(-2\theta) + i\sin(-2\theta) \\
+      i\bigl[\cos(-2\theta) + i\sin(-2\theta)\bigr]
+    \end{pmatrix}
+    \\&= 
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+      e^{-i2\theta} \\
+      ie^{-i2\theta}
+    \end{pmatrix}
+    = 
+    \frac{e^{-i2\theta}}{\sqrt{2}}
+    \begin{pmatrix} 1 \\ i \end{pmatrix}
+    = 
+    \boxed{ e^{-i2\theta} \bv{\varepsilon}_{L} }
+  \end{aligned}
+\end{equation}
+%
+The outgoing beam is left-circularly polarized, phase shifted by $-2\theta$.
+\newline \qed
+%}}}
+%
+\newpage
+\problem[2.A1]{} %{{{
+For a Mach-Zehnder interferometer, show that the following equation
+is consistent with energy conservation. 
+\begin{equation}
+  r_1 = -r_2 = r,\;
+  t_1 = t_2 = t, 
+  \text{ and }
+  r^2 + t^2 = 1
+  \label{eq:reflection-transmission}
+\end{equation}
+Here, $r_1$ and $t_1$ are the field reflection and transmission
+coefficients respectively for the first field $E_1$.
+Similarly, $r_2$ and $t_2$ are the field reflection and transmission
+coefficients respectively for the second field $E_2$.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{"mach-zehnder-interferometer.png"}
+\end{figure}
+
+\textbf{Solution.}
+The conservation of energy holds iff the input intensity (energy input)
+is equal to the output intensity (energy output).
+While the input intensity is simply $E_1^2 + E_2^2$, 
+the output intensity must be calculated from the output fields 
+$E_\mt{d}$ and $E_\mt{r}$, which themselves can be found as
+%
+\begin{align}
+  E_\mt{d} &= r_1E_1 + t_2E_2 e^{i\phi} \\
+  E_\mt{r} &= t_1E_1 + r_2E_2 e^{i\phi}
+\end{align}
+%
+Converting the fields into intensity we obtain
+\begin{equation}
+  \begin{aligned}
+    I_\mt{d} + I_\mt{r} 
+    &= \abs{E_\mt{d}}^2 + \abs{E_\mt{r}}^2
+    \\&= 
+    \abs{r_1E_1 + t_2E_2 e^{i\phi}}^2
+    + \abs{t_1E_1 + r_2E_2 e^{i\phi}}^2
+    \\&= \bigl[
+      (r_1E_1 + t_2E_2 e^{i\phi})
+      (r_1^*E_1 + t_2^*E_2 e^{-i\phi})
+    \bigr]
+    + \bigl[
+      (t_1E_1 + r_2E_2 e^{i\phi})
+      (t_1^*E_1 + r_2^*E_2 e^{-i\phi})
+    \bigr]
+    \\&= 
+    E_1^2 (r_1^*r_1+t_1^*t_1) 
+    + E_1E_2e^{i\phi}(r_1^*t_2 + t_1^*r_2)
+    + E_1E_2e^{-i\phi}(r_1t_2^* + t_1r_2^*)
+    + E_2^2 (t_2^*t_2 + r_2^*r_2)
+  \end{aligned}
+  \label{eq:output-intensity}
+\end{equation}
+%
+Now, if we assume the equations (\ref{eq:reflection-transmission}) to be true, 
+conservation of energy \textit{almost} emerges:
+\begin{equation}
+  \begin{aligned}
+    I_\mt{d} + I_\mt{r} 
+    &= 
+    E_1^2 (r^*r+t^*t) 
+    + E_1E_2e^{i\phi}(r^*t - t^*r)
+    + E_1E_2e^{-i\phi}(rt^* - tr^*)
+    + E_2^2 (t^*t + r^*r)
+    \\&=
+    (E_1^2 + E_2^2) (rr^*+tt^*) 
+    + E_1E_2 (e^{i\phi}-e^{-i\phi}) (tr^* - rt^*)
+    \\&=
+    (I_1 + I_2) (rr^*+tt^*) 
+  \end{aligned}
+\end{equation}
+If $r$ and $t$ are rational, then we can use $r^2 + t^2 = 1$ to show that 
+the sum of input intensities is equal to the sum of output intensities, 
+and the conservation of energy holds. \newline
+However, in general $rr^* + tt^* \neq 1$, 
+and therefore the equations are not consistent with energy conservation.
+\newline\qed
+%}}}
+%
+\newpage
+\problem[2.A2]{} %{{{
+For a Mach-Zehnder interferometer, are the relationships
+\begin{equation}
+  r_1 = r_2 = r,\;
+  t_1 = t_2 = t, 
+  \text{ and }
+  \abs{r}^2 + \abs{t}^2 = 1
+  \label{eq:new-reflection-transmission}
+\end{equation}
+consistent with energy conservation?
+
+\textbf{Solution.}
+From the equation (\ref{eq:output-intensity}) we obtain the output intensity 
+of the Mach-Zehnder interferometer.
+\begin{equation}
+  I_\mt{d} + I_\mt{r} 
+  = 
+  E_1^2 (r_1^*r_1+t_1^*t_1) 
+  + E_1E_2e^{i\phi}(r_1^*t_2 + t_1^*r_2)
+  + E_1E_2e^{-i\phi}(r_1t_2^* + t_1r_2^*)
+  + E_2^2 (t_2^*t_2 + r_2^*r_2)
+\end{equation}
+%
+Now, assume that the relationships (\ref{eq:new-reflection-transmission}) are true:
+\begin{equation}
+  \begin{aligned}
+    I_\mt{d} + I_\mt{r} 
+    &= 
+    E_1^2 (r_1^*r_1+t_1^*t_1) 
+    + E_1E_2e^{i\phi}(r_1^*t_2 + t_1^*r_2)
+    + E_1E_2e^{-i\phi}(r_1t_2^* + t_1r_2^*)
+    + E_2^2 (t_2^*t_2 + r_2^*r_2)
+    \\&=
+    E_1^2 (r^*r+t^*t) 
+    + E_1E_2e^{i\phi}(r^*t + t^*r)
+    + E_1E_2e^{-i\phi}(rt^* + tr^*)
+    + E_2^2 (t^*t + r^*r)
+    \\&=
+    (E_1^2 + E_2^2) (\abs{r}^2 + \abs{t}^2) 
+    + E_1E_2 (e^{i\phi}+e^{-i\phi}) (tr^* + rt^*)
+    \\&=
+    (I_1 + I_2) + E_1E_2 (e^{i\phi}+e^{-i\phi}) (tr^* + rt^*)
+  \end{aligned}
+\end{equation}
+%
+In general, $tr^* + rt^* \neq 1$, and therefore the equations are not consistent 
+with energy conservation.
+\newline\qed
+%}}}
+\end{document}

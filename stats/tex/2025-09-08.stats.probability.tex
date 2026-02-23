@@ -1,0 +1,264 @@
+% Auto-generated: 2025-09-08 | subject=stats | tag=probability
+
+\documentclass{note}
+
+\title{STAT350. Probability}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Language}
+An \textbf{experiment} is a repeatable process 
+with at least two possible outcomes.
+A \textbf{trial} corresponds to a single execution of an experiment,
+representing one instance of the process.
+An \textbf{outcome} ($\omega$) is the result of an experiment.
+The \textbf{sample space} ($S$ or $\Omega$) associated with an experiment is 
+a representation of all possible outcomes. 
+An \textbf{event} (capital Latin letters) is any set of outcomes from an experiment.
+A \textbf{simple event} is an event of exactly one outcome. 
+
+For example, for an experiment of rolling a d-20 the sample space $\Omega$ is 
+$\{n\in[1,20],n\in\N\}$. 
+Rolling at least 18 is an event we can define as a set $\{18,19,20\}$.
+The even of rolling a 20 is a simple event. 
+
+\section{Sets}
+\subsection{Unity and Operations}
+\begin{table}[h]
+\begin{tabular}{|c|c|c|}
+  \hline
+  \textbf{Name} & \textbf{Notation} & \textbf{Explanation} \\
+  \hline
+  Empty set & $\emptyset$ or $\{ \}$ & The set containing no elements \\
+  \hline
+  Complement & $A'$ & The set of all elements in $\Omega$ that are not in $A$\\
+  \hline
+  Union & $A \cup B$& The set of all elements in $A$ or $B$ \\
+  \hline
+  Intersection  & $A \cap B$ & The set of all elements in $A$ and $B$\\
+  \hline
+\end{tabular}
+\end{table}
+\subsection{DeMorgan's Laws}
+DeMorgan's Laws allow us to convert from unions to intersections and vice versa:
+\begin{align*}
+  &  \left[ \bigcup_{i=1}^n A_i\right]' = \bigcap_{i=1}^n A_i' 
+  && \left[ \bigcap_{i=1}^n A_i\right]' = \bigcup_{i=1}^n A_i' 
+\end{align*}
+
+\section{Probability}
+\subsection{Frequentist vs Bayesian interpretation of probability}
+Different schools of thoughts have different interpretation of probability.
+For a "frequentist" the probability of a given event is the proportion 
+of times said even occurs to the total number of events in a very long series of repetitions:
+\[
+  p(E)=\lim_{n\to\infty} n_E/n
+\]
+This definition gives us a "mathematical" understanding of probability,
+but not a human one. 
+As people, we can rarely conduct infinite number of experiments. 
+In addition to that, the probabilities often depend on our knowledge
+(knowing physics can help us predict the outcome of a coin flip, making it not so random).
+The more experiments we conduct, the more our knowledge we have, 
+which affects our beliefs and probabilities . 
+The final degree of belief in a given outcome is called a \textbf{posterior belief}.
+
+\subsection{Basic probabilistic math}
+A \textbf{probability function} is a mathematical function $p:E\to[0,1]$. 
+It describes a chance of an event $E$ happening.
+Some "fun" axioms are 
+\begin{align*}
+  P(\Omega) & =1 \\
+  P(E) &=\sum_{(\omega\in E)}P(\omega) \\
+  P(E') &= 1-P(E) \\
+  P(A\cup B) &= P(A) + P(B) - P(A\cap B)
+\end{align*}
+But we already knew all that. What about some conditionals?
+$P(A|B)$ indicates the probability of event $A$ occurring given the knowledge that $B$ occurred.
+\[
+  P(A|B) = \frac{P(B\cap A)}{P(B)}
+\]
+From this we derive the following multiplication rule:
+\[
+  \boxed{P(A\cap B) = P(B|A)P(A) = P(A|B)P(B)}
+  \Rightarrow 
+  \boxed{ P(A|B) = \frac{P(A)P(B|A)}{P(B)}}
+\]
+Both of these relations can be useful in a variety of different problems;
+e.g, the probability of winning a game 
+is $50\%$ after getting a blue ticket ($P(W|B)$), 
+and is $90\%$ after getting a red ticket($P(W|R)$). 
+But the probability of getting a blue ticket is $75\%$ ($P(B)$),
+while the probability of getting a red ticket is $25\%$ ($P(R)$).
+Hence, the probability of winning is:
+\[
+  P(W) = P(B\cap W) + P(A\cap W) = P(B)P(W|B) + P(R)P(W|R) = 0.4125
+\]
+\subsection{Total probability and Bayes rule}
+A \textbf{partition} is a space formed by events that are mutually exclusive and exhaustive.
+The \textbf{Law of Total Probability} states that for a partition of $\Omega$ 
+$\{A_1,\dotsc,A_n\}$
+and for any $B\in\Omega$
+\[
+  P(B) = \sum_{i=1}^n P(B|A_i)P(A_i)
+\]
+\textbf{Bayes' Rule} states that for a partition of $S$ 
+$\{A_1,\dotsc,A_n\}$ and for any $B\in S$
+\[
+  P(A_i|B) = \frac{P(B|A_i)P(A_i)}{\sum_{j=1}^n P(B|A_j)P(A_j)}
+\]
+Really, this is just a conditional probability rule + some other rules.
+This rule can be simplified to the form 
+\[
+  P(A|B) = \frac{P(B|A)P(A)}{P(B|A)P(A)+P(B|A')P(A')}
+\]
+\subsection{Independence}
+Two events $A$ and $B$ are called independent iff the occurrence of one does not affect the other:
+\[
+  P(A|B)=P(A),\quad P(B|A)=P(B)
+\]
+This simplifies some of the relations we've been deriving.
+Let's use them to solve the following problem:\par 
+The probability of a given machine working is $P(w_i)$.
+What is the probability of at least one of the n machines working? 
+\[
+  P(\mt{Working}) 
+  = P\left(\bigcup_{i=1}^n w_i\right)
+  = 1 - P\left(\left[\bigcup_{i=1}^n w_i\right]'\right)
+  = 1 - P\left(\bigcap_{i=1}^n w_i'\right)
+  = 1 - \prod_{i=1}^n P(w_i')
+\]
+
+\section{Discrete Probabilities}
+\subsection{Random Variables}
+A \textbf{random variable} is a \ul{function} $X:\Omega\to\R$.
+For example, if we flip a coin $n=10$ times the set of all possible outcomes is
+\begin{align*}
+  \Omega = \bigl\{
+  &\{\mathtt{TTTTTTTTTT}\},\\
+  &\{\mathtt{TTTTTTTTTH}\},\\
+  &\{\mathtt{TTTTTTTTHT}\},\\
+  &\dots\\
+  &\{\mathtt{HHHHHHHHHH}\}\bigr\}
+\end{align*}
+If we just want to analyse the number of heads among the flips, 
+we'll consider the random variable $X(\omega)=\#\;\text{Heads in }\omega$.
+
+\subsection{Probability Distribution}
+A \textbf{probability distribution} aka \textbf{probability function} for a random variable specifies 
+the probabilities associated with all its potential values.
+In the case of flipping the coin $n=10$ times, the probability distribution 
+will specify $P[X(\omega)=n]$ for each $n\in\R$, given a random $\omega\in\Omega$.
+\begin{itemize}
+  \item 
+    A discrete probability distribution aka \textbf{probability mass function} $p_X(x) = P[X(\omega)=x]$ is used for discrete random variables.
+  \item 
+    A continuous probability distribution aka \textbf{probability density function} is used for continuous random variables.
+\end{itemize}
+
+\subsection{Joint Probability Mass Function}
+Having defined pmf (probability mass function) for one random variable, 
+we can define pmf for two random variables as 
+a joint probability for those two mass functions 
+(bad phrasing, don't know how to fix and don't care):
+\[
+  P\bigl[\{X(\omega_1)=x\}\cap\{Y(\omega_2)=y\}\bigr] = p_{X,Y}(x,y)
+\]
+Obviously, pmf inherits all the properties of the probability functions. 
+E.g, if $X(\omega_1)=x$ and $Y(\omega_2)=y$ are independent, then
+\[
+  p_{X,Y}(x,y) = p_X(x)p_Y(y)
+\]
+\subsection{Expected Value}
+The \textbf{expected value} $\mu_X$ of a discrete random variable $X$ is 
+the weighted average of the values of $x\in\{x:p_X(x)>0\}$.
+\[
+  \mu_X = E[X] = \sum_{x:p(x)>0}xp_X(x)
+\]
+Expected values are 
+\begin{itemize}
+  \item Additive $E[X\pm Y] = E[X]\pm[Y]$
+  \item Linear $E[aX+b] = aE[X]+b$
+  \item Monotone $P(X>Y)=0 \Rightarrow E[X]\leq E[Y]$
+\end{itemize}
+Thanks to these properties, we can calculate expected values for 
+all sorts of measures. E.g, for $g(X,Y)=Y^3+2Y^2-X+1$
+\[
+  E[g(X,Y)] = E[Y^3+2Y^2-X+1] = E[Y^3] + 2E[Y^2] - E[X] + 1
+\]
+\textit{Note: for the $E[Y^3]$ term, we will consider the map $\sum y^3p_Y(y)$.}
+
+\section{Variance}
+The variance of a discrete random variable is the expected value of the squared 
+deviation from the mean:
+\[
+  \sigma^2_X = \mt{Var}(X) = E[(X-\mu_X)^2] = \sum_{x:p_X(x)>0}(x-\mu_X)^2p_X(x)
+\]
+By applying the properties of expected values, this can be rewritten as 
+\[
+  \sigma_X^2 = E[(X-\mu_X)^2] = E[X^2]-\mu_X^2
+\]
+The variance scales, but doesn't shift with it's underlying variable:
+\[
+  \sigma_{aX+b}^2 = a^2\sigma_X^2
+\]
+Due to the absolute nature of variance, 
+summing/subtracting the \textbf{independent} random variables 
+has additive effect on variance:
+\[
+  \sigma^2_{X\pm Y} = \sigma^2_X+\sigma^2_Y \leq 0
+\]
+\subsection{Covariance and Correlation}
+The \textbf{covariance} of two discrete random variables describes 
+how the two variables change together:
+\[
+  \sigma_{XY} = E[(X-\mu_X)(Y-\mu_Y)] = E[XY]-\mu_X\mu_Y
+\]
+The \textbf{correlation} of two discrete random variables rescales 
+covariance to the scale of $[-1,1]$ and is unitless:
+\[
+  \rho_{XY} = \frac{\sigma_{XY}}{\sigma_X\sigma_Y}
+\]
+For two dependent random variables, the variance of the sum is defined as 
+\[
+  \sigma_{aX+bY} = a^2\sigma_X^2 + b^2\sigma_Y^2 + 2ab\rho_{X,Y}\sigma_X\sigma_Y
+\]
+
+\section{Binomial Distribution}
+A binomial experiment is 
+\begin{description}
+  \item[Binary] Only two possible outcomes for each trial
+  \item[Independent] Only two possible outcomes for each trial
+  \item[n-trials] Only two possible outcomes for each trial
+  \item[Success] Only two possible outcomes for each trial
+\end{description}
+A binomial random variable $X$ maps each outcome in a binomial experiment 
+of $n$ trials to the number of successes in said trials. 
+Given the probability of success in one trial is $p$, its pmf is:
+\[
+  p_X(x) = \binom{n}{x} p^x(1-p)^{n-x}
+\]
+The expected value and variance are given by the following expressions:
+\begin{align*}
+  \mu_X &= E[X] = np \\
+  \sigma_X^2 &= np(1-p)
+\end{align*}
+
+\section{Poisson Distribution}
+A Poisson random variable counts the number of independently occurring events 
+(successes) per some interval (time or space), which occur at some average rate.
+E.g, the number of $\alpha$ particles emitted from Uranium-238 in 1 minute.
+\begin{itemize}
+  \item The probability of an even occurring is the same for any interval of a set length.
+  \item The occurrence of one event does not affect occurrence of other events.
+  \item Exactly one or no events occur for sufficiently small intervals.
+\end{itemize}
+If $X$ follows a Poisson distribution with a parameter $\lambda$ 
+(average number of events over an interval).
+\begin{gather*}
+  p_X{x} = \frac{e^{-\lambda}\lambda^x}{x!},\quad x\in\{0,1,\dotsc\} \\
+  \mu_X = \lambda, \quad
+  \sigma_X^2 = \lambda
+\end{gather*}
+\end{document}

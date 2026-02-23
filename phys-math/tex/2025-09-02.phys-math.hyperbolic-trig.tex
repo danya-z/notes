@@ -1,0 +1,42 @@
+% Auto-generated: 2025-09-02 | subject=phys-math | tag=hyperbolic-trig
+
+\documentclass{note}
+
+\title{PHYS306, Hyperbolic trig}
+\author{Danya Zh}
+\date{\today}
+
+% \shownavigationpage
+
+\begin{document}
+\section*{Some new functions}
+Not only do hyperbolic function often appear in the real world, 
+they are also quite nice at approximating.
+\begin{align*}
+  \sinh(x) &= \frac{e^x-e^{-x}}{2} \leftarrow \text{the odd one}\\
+  \cosh(x) &= \frac{e^x+e^{-x}}{2} \leftarrow \text{the even one}\\
+  \tanh(x) &= \frac{\sinh{x}}{\cosh{x}}
+  = \frac{e^x-e^{-x}}{e^x+e^{-x}}
+  \in [-1, 1]
+\end{align*}
+Now, onto some properties. 
+The most important one will be somewhat familiar:
+\[
+  \cosh^2x - \sinh^2x = 1
+\]
+With the most relevant being:
+\begin{align*}
+  \frac{d}{dx}\sinh(x) &= -\cosh(x)\\
+  \frac{d}{dx}\cosh(x) &= \sinh(x)
+\end{align*}
+Now, what about the inverses? 
+We can derive them just by expressing 
+$\sinh{x} = y = \frac{e^x-e^{-x}}{2}$, 
+and expressing $y$ in terms of $e^x$.
+\begin{align*}
+  \sinh^{-1}(y) &= \ln(y + \sqrt{y^2+1}) \\
+  \cosh^{-1}(y) &= 
+\end{align*}
+Deriving the inverses is the same as deriving any other inverse function.
+\end{document}
+

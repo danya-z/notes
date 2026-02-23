@@ -1,0 +1,112 @@
+% Auto-generated: 2025-09-03 | subject=stats | tag=numerical-summary
+
+\documentclass{note}
+
+\title{STAT350. Numerical Summary Measures}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section*{Conventions}
+\textbf{Variables} are indicated by lower case letters
+$x, y, z$ and others, often denoting relationship of a 
+variable to a subject $i$ as $x_i$. 
+\textbf{Sample size} is indicated by the letter $n$.
+
+E.g, height and weight measurements for a class of size 
+$n = 17$ might be indicated as $h_1, h_2, \dots, h_{17}$ 
+and $w_1, w_2, \dots, w_{17}$.
+
+If we \textbf{order} the measurements we took, 
+then the data set will be indicated
+$h_{(1)}, h_{(2)}, \dots, h_{(17)}$.
+\section*{Summaries}
+To understand the data, we often summarize it, 
+which can be done in a number of ways.
+\subsection*{Parameter vs statistic}
+It is important to recognize the difference between 
+summaries of populations (named \textbf{parameter})
+and summaries of samples (named \textbf{statistic}).
+We use different symbols to indicate parameters and statistics:
+\[
+\begin{aligned}
+  &\textbf{Population parameter}
+  &&\textbf{Sample statistic}\\
+  &\text{Mean}\rightarrow\mu
+  &&\text{Mean}\rightarrow\bar{x}\\
+  &\text{Median}\rightarrow\tilde{\mu}
+  &&\text{Median}\rightarrow\tilde{x} \\
+  &\text{Variance}\rightarrow\sigma^2
+  &&\text{Variance}\rightarrow s^2\\
+  &\text{Standard deviation}\rightarrow\sigma
+  &&\text{Standard deviation}\rightarrow s
+\end{aligned}
+\]
+\subsection*{Central tendency and variability}
+Here's some ways we measure central points:
+\begin{description}
+  \item[Mode $M$] The data point with greatest frequency.
+    Not often used due to limited practicality.
+  \item[Mean $\bar{x}$] The arithmetic average of the sample  
+    $\bar{x} = \frac{1}{n}\sum_{i=1}^{n}x_i$.
+  \item[Median $\tilde{x}$] Indicates the middle value in the ordered dataset.
+    This one's a fan favorite.
+\end{description}
+Variability/spread is also often of interest:
+\begin{description}
+  \item[Range] The difference between the maximum and the minimum data point.
+  \item[Standard deviation] The averaged sum of square deviations: 
+    $\sqrt{\frac{1}{n-1}\sum(x_i-\bar{x})^2}$.
+  \item[Deviation and z-scores] For individual values we often express variability as 
+    \begin{description}
+      \item[deviation] 
+        the difference between a given value  
+        and some fixed point (e.g, $\bar{x}$).
+      \item[z-scores]
+        same as deviation, but expressed 
+        in standard deviations $z_i = (x_i-\bar{x})/s$.
+    \end{description}
+\end{description}
+\subsection*{Quartile ranges}
+However, to better understand the shapes of datasets, 
+we resort to analysing quartile ranges. 
+To understand the quartile ranges, let's look at the example:
+\[
+  \begin{aligned}
+    &\text{Full data set }: &&\{x_1, x_2, \dots, x_{100}\}\\
+    &\text{First quartile range }: &&\{x_1, x_2, \dots, x_{25}\}\\
+    &\text{Second quartile range }: &&\{x_{1}, x_{2}, \dots, x_{50}\}\\
+    &\text{Third quartile range }: &&\{x_{1}, x_{2}, \dots, x_{75}\}\\
+    &\text{p-th percentile}: &&\{x_1, x_2, \dots, x_{p}\}\\
+    &\text{Maximum }: &&\{x_{1}, x_{2}, \dots, x_{100}\}
+  \end{aligned}
+\]
+In a similar fashion, we often refer to specific values as quantiles:
+\[
+  \begin{aligned}
+    &\text{First quartile } &&Q_1: x_{25}\\
+    &\text{Second quartile } &&Q_2: x_{50}\\
+    &\text{Third quartile } &&Q_3: x_{75}
+  \end{aligned}
+\]
+
+Inner quartile range $\mt{IQR} = Q_3-Q_1$ is a useful tool for identifying outliers. 
+The lower mild outlier barrier is $Q_1-1.5\,\mt{IQR}$. 
+All the values below it are considered \textbf{real} outliers. 
+The values below $Q_1-3\,\mt{IQR}$ are \textbf{extreme} outliers.
+Same can be said about the higher outlier barriers 
+$Q_3+1.5\,\mt{IQR}$ and $Q_3+3\,\mt{IQR}$.
+\section*{Skew}
+Our data is often skewed either positively or negatively. 
+\begin{itemize}
+  \item Negatively skewed data has a negative tail $(\bar{x}<\tilde{x})$
+  \item Positively skewed data has a positive tail $(\bar{x}>\tilde{x})$
+\end{itemize}
+Our choice of center and spread measures depends on how skewed our data is:
+\begin{itemize}
+  \item For \textbf{skewed} distributions we use "resistant" measures 
+    that are not affected by the outliers like $\tilde{x}$ and $\mt{IQR}$. 
+  \item For \textbf{symmetric} distributions we use "non resistant" measures 
+    that are affected by outliers like $\bar{x}$ and $s$.
+\end{itemize}
+\end{document}

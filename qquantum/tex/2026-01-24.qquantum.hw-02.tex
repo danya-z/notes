@@ -1,0 +1,408 @@
+\documentclass{problemset}
+
+\title{PHYS360, Homework 2}
+\author{Danya Zh}
+\date{\today}
+
+\newcommand{\bv}[1]{\boldsymbol{ #1 }}
+\newcommand{\sub}[1]{$_{\text{#1}}$}
+
+\begin{document}
+\problem[1]{} % {{{
+$\ket{\theta}$ represents the state of a beam of photons linearly polarized 
+at an angle $\theta$ from the horizontal.
+Write $\ket{\theta}$ as a linear combination of $\ket{H}$ and $\ket{V}$.
+
+\textbf{Solution.}
+Our new model must be consistent with past observations.
+We have previously shown that the polarization of the beam in question 
+can be represented as 
+\begin{equation}
+  \bv{\varepsilon}_\theta 
+  = \bv{\varepsilon}_H \cos\theta + \bv{\varepsilon}_V \sin\theta 
+\end{equation}
+%
+Noting the analogy between the polarization vectors and the state vectors
+we can write down the following:
+\begin{equation}
+  \boxed{
+    \ket{\theta} = \ket{H} \cos\theta + \ket{V} \sin\theta
+  }
+\end{equation}
+%
+This equation is consistent with the polarized states we have encountered so far:
+$\ket{H}, \ket{V}, \ket{\pm 45}$.
+It is also consistent with the expected outcomes of the PA\sub{HV},
+where the intensity (transfer probability) of the horizontally polarized beam
+is scaled by $\cos^2\theta$.
+% }}}
+%
+\newpage
+\problem[2]{} % {{{
+What is the probability that a photon in state $\ket{\theta}$ 
+(linearly polarized at an angle $\theta$ from the horizontal),
+will be measured to have vertical polarization?
+
+\textbf{Solution.}
+Given that $\ket{\psi} = \ket{H} \cos\theta + \ket{V} \sin\theta$,
+the photon's vertical probability amplitude is $\sin\theta$,
+and therefore the probability to measure it to have vertical polarization is 
+the square of said probability amplitude: \ul{$\sin^2\theta$}.
+% }}}
+%
+\newpage
+\problem[3]{} % {{{
+What is the probability that a photon in state $\ket{\theta}$,
+(linearly polarized at an angle $\theta$ from the horizontal),
+will be measured to have linear polarization
+along $+45^\circ$?
+
+\textbf{Solution.}
+Consider the following decomposition of the photon's state
+\begin{equation}
+  \ket{\theta} = \ket{H} \cos\theta + \ket{V} \sin\theta
+  \label{eq:theta-state}
+\end{equation}
+Let us convert it to the basis $\ket{\pm 45}$, by eliminating $\ket{H}$ and $\ket{V}$
+through the following
+\begin{equation}
+  \begin{cases}
+    \ket{+45} = \frac{1}{\sqrt{2}} \bigl(\ket{H} + \ket{V}\bigr) \\
+    \ket{-45} = \frac{1}{\sqrt{2}} \bigl(\ket{H} - \ket{V}\bigr)
+  \end{cases}
+  \;\Rightarrow\quad
+  \begin{cases}
+    \ket{H} = \frac{1}{\sqrt{2}} \bigl(\ket{+45} + \ket{-45}\bigr) \\
+    \ket{V} = \frac{1}{\sqrt{2}} \bigl(\ket{+45} - \ket{-45}\bigr)
+  \end{cases}
+\end{equation}
+Substituting the results into (\ref{eq:theta-state}) we obtain
+\begin{equation}
+  \begin{aligned}
+    \ket{\theta} 
+    &= \ket{H} \cos\theta + \ket{V} \sin\theta
+    \\&= \frac{\cos\theta}{\sqrt{2}}\Bigl(\ket{+45} + \ket{-45}\Bigr) 
+    + \frac{\sin\theta}{\sqrt{2}}\Bigl(\ket{+45} - \ket{-45}\Bigr)
+    \\&= \ket{+45} \frac{\cos\theta + \sin\theta}{\sqrt{2}} 
+    + \ket{-45} \frac{\cos\theta - \sin\theta}{\sqrt{2}}
+  \end{aligned}
+\end{equation}
+From this representation we obtain the $\ket{+45}$ probability amplitude of 
+the $\ket{\theta}$ state as 
+\begin{equation}
+  \braket{+45|\theta} = \frac{\cos\theta+\sin\theta}{\sqrt{2}}
+\end{equation} 
+The probability $P$ of measuring a photon in $\ket{\theta}$ state to have 
+a $\ket{+45}$ polarization is the square of the corresponding probability amplitude:
+\begin{equation}
+  P = \bigl(\braket{+45|\theta}\bigr)^2 
+  = \left(\frac{\cos\theta+\sin\theta}{\sqrt{2}}\right)^2
+  = \boxed{\frac{1 + \sin(2\theta)}{2}}
+\end{equation}
+% }}}
+%
+\newpage
+\problem[4]{} % {{{
+A beam of photons in state $\ket{V}$ is sent through a series 
+of two polarization analysers, as illustrated in figure below.
+The angle $\theta$ is measured with respect to the horizontal, 
+and the state $\ket{\theta}$ is described in problem 1.
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\textwidth]{experiment-3.4.png}
+  \caption{The experiment in problem 4}
+  \label{fig:experiment-4}
+\end{figure}
+\begin{alphabetize}
+\item What fraction of the input photons will survive to the final output?
+
+  \textbf{Solution}
+  First, let us find the fraction $P_1$ of the input photons 
+  that survives the first polarizer. 
+  Said fraction corresponds to the probability of a photon in the 
+  $\ket{V}$ state to be detected to have $\ket{\theta}$ polarization.
+  Said probability is the square of the corresponding probability density:
+  \begin{equation}
+    P_1 = \bigl( \braket{\theta|V} \bigr)^2 
+  \end{equation}
+  The probability density can be found through the inner product, 
+  which is easiest to find using the matrix representation of states:
+  \begin{equation}
+    \braket{\theta|V} = 
+    \begin{pmatrix} \cos\theta & \sin\theta \end{pmatrix}
+    \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+    = \sin\theta
+    \quad\Rightarrow\quad
+    P_1 = \sin^2\theta
+  \end{equation}
+
+  Second, we shall find the probability $P_2$ of a photon
+  that passed the first polarizer (a photon in the $\ket\theta$ state) 
+  to survive the second polarizer.
+  Similar to $P_1$, we can find $P_2$ as 
+  \begin{equation}
+      P_2 
+      = \bigl( \braket{H|\theta} \bigr)^2 
+      = \left( 
+        \begin{pmatrix} 1 & 0 \end{pmatrix}
+        \begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}
+      \right)^2  
+      = \cos^2\theta
+  \end{equation}
+  %
+  The probability $P$ to survive both polarizers is the compound probability of 
+  $P_1$ and $P_2$. It is of note that the probabilities are uncorrelated, therefore 
+  \begin{equation}
+    P = P_1P_2 = \sin^2(\theta) \cos^2(\theta) = \boxed{\frac{\sin^2(2\theta)}{4}}
+    \label{eq:survival-probability}
+  \end{equation}
+
+\item At what angle $\theta$ must the PA$_\theta$ be oriented so as to maximize 
+  the number of photons that are transmitted by the PA\sub{HV}?
+  What fraction of the photons are output for this value of $\theta$?
+
+  \textbf{Solution.}
+  From the equation (\ref{eq:survival-probability}) it is easy to see that 
+  on average the largest number of photons survive for $\theta = \pm45$,
+  since for those values $\sin^2(2\theta) = 1$.
+  The fraction of surviving photons in said case is $P_\mt{max} = 1/4$.
+
+\item What fraction of the photons are transmitted if the PA$_\theta$ 
+  is simply removed from the experiment?
+
+  \textbf{Solution.}
+  No photons survive, 
+  since no vertically polarized photons can pass through PA$_\mt{HV}$
+  detected as horizontally polarized $\bigl(\braket{H|V} = 0\bigr)$.
+\end{alphabetize}
+% }}}
+%
+\newpage
+\problem[6]{} % {{{
+A general (elliptical) polarization state can be written in terms of two parameters,
+$\theta$ and $\phi$, as:
+\begin{equation}
+  \ket{e_1} = \cos(\theta)\ket{H} + e^{i\phi}\sin(\theta)\ket{V}
+  \label{eq:general-state}
+\end{equation}
+Given the state $\ket{e_1}$, find the normalized state $\ket{e_2}$ 
+that is orthogonal to $\ket{e_1}$.
+
+\textbf{Solution.}
+$\ket{e_2}$ is orthogonal to $\ket{e_1}$ iff $\braket{e_2|e_1} = 0$.
+Let us then write this inner product using matrix notation;
+note that $\ket{e_1}$ is described by $\theta_1$ and $\phi_1$ and 
+$\ket{e_2}$ is described by $\theta_2$ and $\phi_2$:
+\begin{align}
+  0 &=
+  \braket{e_2|e_1}
+  \\ 0 &=
+  \begin{pmatrix} \cos\theta_2 & e^{-i\phi_2}\sin\theta_2 \end{pmatrix}
+  \begin{pmatrix} \cos\theta_1 \\ e^{i\phi_1}\sin\theta_1 \end{pmatrix}
+  \\ 0 &=
+  \cos\theta_1\cos\theta_2 + \sin\theta_1\sin\theta_2 e^{i(\phi_1-\phi_2)} 
+  \label{eq:general-inner-product}
+\end{align}
+%
+For the equation to hold, the imaginary part must always be zero. 
+Therefore, either $\sin\theta_1\sin\theta_2=0$, or $e^{i(\phi_1-\phi_2)} = \pm 1$:
+\begin{equation}
+  \braket{e_2|e_1} = 0
+  \;\Rightarrow\;
+  \left[
+  \begin{aligned}
+    &\sin\theta_1\sin\theta_2 = 0 \\
+    &e^{i(\phi_1-\phi_2)} = \pm 1
+  \end{aligned}
+  \right.
+\end{equation}
+Since $\theta_1$ is not fixed, the former will only hold if $\sin\theta_2 = 0$, 
+which is not a valid solution, because if $\sin\theta_2 = 0$ the remaining term 
+$\cos\theta_1\cos\theta_2 \neq 0$.
+
+Since the former, in general, does not hold, the latter must hold:
+\begin{equation}
+  e^{i(\phi_1-\phi_2)} = \pm 1
+  \quad\Rightarrow\quad
+  \phi_1-\phi_2 = n\pi,\; n\in\Z
+  \label{eq:phase-difference}
+\end{equation}
+%
+Now that the phase is accounted for, we can simplify our equation 
+(\ref{eq:general-inner-product}) to
+\begin{equation}
+  0 = \braket{e_2|e_1}
+  = \cos\theta_1\cos\theta_2 \pm \sin\theta_1\sin\theta_2
+  = \cos(\theta_1 \mp \theta_2)
+\end{equation}
+%
+This equation given the phase difference
+describes the relationship between the two $\theta$-s:
+\begin{align}
+  &\phi_2 = \phi_1 \hphantom{{} \pm \pi}
+  &&\Rightarrow
+  &&e^{i(\phi_1 - \phi_2)} = +1
+  &&\Rightarrow
+  &&\cos(\theta_1 - \theta_2) = 0
+  &&\Rightarrow
+  &&\theta_2 = \theta_1 \pm \pi 
+  \\
+  &\phi_2 = \phi_1 \pm \pi
+  &&\Rightarrow
+  &&e^{i(\phi_1 - \phi_2)} = -1
+  &&\Rightarrow
+  &&\cos(\theta_1 + \theta_2) = 0
+  &&\Rightarrow
+  &&\theta_2 = -\theta_1 \pm \pi 
+\end{align}
+%
+Which brings us to the two following solutions:
+\begin{equation}
+  \left[
+  \begin{aligned}
+    \ket{e_2} &= \cos(\theta\pm\pi) \ket{H} 
+    + e^{i\phi}\sin(\theta\pm\pi) \ket{V}
+    \\
+    \ket{e_2} &= \cos(-\theta\pm\pi) \ket{H} 
+    + e^{i(\phi\pm\pi)}\sin(-\theta\pm\pi) \ket{V}
+  \end{aligned}
+  \right.
+\end{equation}
+%
+Note that these two solutions happen to be the same. Therefore, we can further simplify
+\begin{equation}
+  \boxed{
+    \ket{e_2} = \cos(\theta\pm\pi) \ket{H} + e^{i\phi}\sin(\theta\pm\pi) \ket{V}
+  }
+\end{equation}
+This answer is consistent with our intuition.
+The orthogonal state vector has the same phase,
+but is rotated by $\pi$ radians in either direction.
+% }}}
+%
+\newpage
+\problem[9]{} % {{{
+Compute the probability that a photon in the state $\ket{e_1}$ 
+[eq. \ref{eq:general-state}] will be measured to have right-circular polarization.
+
+\textbf{Solution.}
+The desired probability $P$ is the square of the corresponding probability density,
+which itself can be found as the inner product $\braket{R|e_1}$:
+\begin{equation}
+  \begin{aligned}
+    P &= \bigl(\braket{R|e_1}\bigr)^2
+    \\&= \left(
+      \frac{1}{\sqrt{2}}
+      \begin{pmatrix} 1 & i \end{pmatrix}
+      \begin{pmatrix} \cos\theta \\ e^{i\phi}\sin\theta \end{pmatrix}
+    \right)^2
+    \\&=
+    \frac{1}{2}\bigl(
+      \cos\theta + e^{i\phi+\pi/2} \sin\theta
+    \bigr)^2
+    \\&=
+    \frac{1}{2}\bigl(
+      \cos^2\theta - e^{i\phi} \sin^2\theta
+      + e^{i\phi+\pi/2}\sin\theta\cos\theta
+    \bigr)
+  \end{aligned}
+\end{equation}
+Taking the real part of this expression we obtain the probability
+\begin{equation}
+  \begin{aligned}
+    P &=
+    \frac{1}{2}\, \mt{Re}\bigl(
+      \cos^2\theta - e^{i\phi} \sin^2\theta
+      + e^{i\phi+\pi/2}\sin\theta\cos\theta
+    \bigr)
+    \\&=
+    \boxed{
+      \frac{1}{2}\bigl(
+        \cos^2\theta - \cos\phi\sin^2\theta
+        -\sin\phi\sin\theta\cos\theta
+      \bigr)
+    }
+  \end{aligned}
+\end{equation}
+% }}}
+%
+\newpage
+\problem[11]{} % {{{
+If the beam entering the interferometer depicted on the figure below
+is not in the state $\ket{+45}$, but rather in the state $\ket{V}$,
+would you expect to see interference? Explain why, or why not.
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{experiment-3.11.png}
+  \caption{The experiment in the problem 11}
+  \label{fig:experiment-3.11}
+\end{figure}
+
+\textbf{Solution.}
+No, we would not expect to see interference.
+
+A vertically polarized beam should pass the first PA$_{HV}$ without splitting.
+It should then passes the half-wave plate, and obtain a horizontal polarization.
+Afterwards, it should pass the second PA$_{HV}$, again without splitting.
+It does not obtain a phase shift, since there is no other beam 
+relative to which there could be a phase shift.
+
+After passing through the system, the beam reaches PA$_{45}$, where it will evenly 
+split into $\ket{+45}$ and $\ket{-45}$, but due to lack any phase shift in the input 
+beam, the output beams will be steady, lacking interference.
+
+% }}}
+%
+\newpage
+\problem[13]{} % {{{
+Consider the following setup: 
+a beam of photons \ul{in state $\ket{H}$} is sent into a PA\sub{HV}, 
+which allows us to measure the $\ket{H}$ and $\ket{V}$ components.
+A measurement of the polarization (denoted $\rho_{HV}$) 
+that yields a horizontally polarized photon takes on a value of $\rho_{HV} = +1$, and
+a measurement that yields a vertically polarized photon takes on $\rho_{HV} = -1$.
+A series of polarization measurements thus consists of a string of $+1$'s and $-1$'s;
+we can compute the statistics of these measurements.
+
+\begin{alphabetize}
+\item What is the probability that a given measurement yields $+1$? $-1$?
+
+  \textbf{Solution.}
+  Given that the input beam is horizontally polarized, 
+  we expect all the photons pass PA\sub{HV} with horizontal polarization;
+  there is no vertical component to $\ket{H}$.
+  
+  Therefore, the probability of $\rho_{HV}$ being $+1$ is 1, and 
+  the probability of it being $-1$ is 0.
+  \begin{equation}
+    \boxed{
+      P (+1) = 1, \quad
+      P (-1) = 0
+    }
+  \end{equation}
+
+\item What is the mean value of $\rho_{HV}$?
+  
+  \textbf{Solution.}
+  Since all the photons pass with horizontal polarization, $\rho_{HV}$ is always 1,
+  and the mean value is therefore also one 
+  \begin{equation}
+    \boxed{
+      \langle \rho_{HV} \rangle = +1
+    }
+  \end{equation}
+
+\item What is the standard deviation of $\rho_{HV}$?
+
+  \textbf{Solution.}
+  Since all $\rho_{HV}$ are $+1$, no data points deviate from the mean, 
+  and therefore the standard deviation is zero.
+  \begin{equation}
+    \boxed{
+      \sigma_\rho = 0
+    }
+  \end{equation}
+\end{alphabetize}
+% }}}
+\end{document}
+

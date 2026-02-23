@@ -1,0 +1,136 @@
+\documentclass{note}
+\usepackage{physics}
+\usepackage{tikz}
+
+\title{MA266, Homework 7}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\orth}{orth}
+
+\begin{document}
+\section{Section 2.1, Problem 30} % {{{
+A tumor may be regarded as a population of multiplying cells. 
+It is found empirically that the "birth rate" of the cells in a tumor 
+decreases exponentially with time, so that $\beta(t) = \beta_0 e^{-\alpha t}$,
+and hence
+\begin{equation}
+  \frac{dP}{dt} = \beta_0 e^{-\alpha t} P, \; P(0) = P_0
+  \label{eq:tumor-dif-eq}
+\end{equation}
+%
+Solve this initial value problem for
+\begin{equation}
+  P(t) = P_0 \exp(\frac{\beta_0}{\alpha} (1-e^{-\alpha t})) 
+  \label{eq:tumor-gen-form}
+\end{equation}
+%
+Observe that $P(t)$ approaches the finite limiting population 
+$P_0\exp(\beta_0/\alpha)$ as $t \to +\infty$.
+
+\textbf{Solution.}
+The solution to (\ref{eq:tumor-dif-eq}) is given in (\ref{eq:tumor-gen-form}).
+It both satisfies the initial condition, and the differential equation,
+which we can verify by substituting (\ref{eq:tumor-gen-form}) 
+into (\ref{eq:tumor-dif-eq}):
+\begin{equation}
+  \frac{dP}{dt} =
+  \left[
+    P_0 \exp(\frac{\beta_0}{\alpha} (1-e^{-\alpha t}))
+  \right] \cdot 
+  \left[
+    \frac{-\beta_0}{\alpha} (e^{-\alpha t})
+  \right] \cdot
+  \bigl[ -\alpha \bigr]
+  =
+  \beta_0 e^{-\alpha t} P
+\end{equation}
+% 
+Let us then consider the limit of this solution
+\begin{equation}
+  \begin{aligned}
+    \lim_{t\to\infty} P(t) 
+    &= 
+    \lim_{t\to\infty} P_0 \exp(\frac{\beta_0}{\alpha} (1-e^{-\alpha t})) 
+    \\&=
+    \lim_{t\to\infty} P_0 \exp(\frac{\beta_0}{\alpha} (1 - 0)) 
+    \\&=
+    P_0 \exp(\beta_0/\alpha)
+  \end{aligned}
+  \label{eq:limiting-solution}
+\end{equation}
+The solution does approach the expected limiting population.
+
+\qed
+% }}}
+\newpage
+\section{Section 2.1, Problem 31} % {{{
+For the tumor of \textbf{Problem 30}, suppose that at time $t=0$ 
+there are $P_0=10^6$ cells and that $P(t)$ is then 
+increasing at the rate of $3 \times 10^5$ cells per month.
+After 6 months the tumor has doubled in the number of cells.
+Solve numerically for $\alpha$, and then find the limiting population of the tumor.
+
+\textbf{Solution.}
+The rate of tumor growth at time $t=t_0=0$ is given by the differential equation 
+(\ref{eq:tumor-dif-eq}) as
+\begin{equation}
+  P'(t_0) = \beta_0 e^{-\alpha t_0}P_0 = \beta_0 P_0
+\end{equation}
+%
+We can find $\beta_0$ then as 
+\begin{equation}
+  \beta_0 = \frac{P'(t_0)}{P_0} = \frac{3 \times 10^5}{10^6} = 0.3
+\end{equation}
+%
+After six months, $t = t_1 = 6$, the tumor has doubled. 
+Through (\ref{eq:tumor-gen-form}) this can be expressed as
+\begin{equation}
+  P(t_1) = P_0 \exp(\frac{\beta_0}{\alpha}(1-e^{-\alpha t_1})) = 2P_0
+\end{equation}
+Solving for $\alpha$ we obtain
+\begin{equation}
+  \begin{aligned}
+    P_0 \exp(\frac{\beta_0}{\alpha}(1-e^{-\alpha t_1})) &= 2P_0
+    \\
+    \frac{\beta_0}{\alpha}(1-e^{-\alpha t_1}) &= \ln2
+    \\
+    1-e^{-\alpha t_1} &= \frac{\alpha\ln2}{\beta_0}
+    \\
+    \frac{d}{d\alpha}\left(
+      1-e^{-\alpha t_1}
+    \right) &= 
+    \frac{d}{d\alpha}\left(
+      \frac{\alpha\ln2}{\beta_0}
+    \right)
+    \\
+    t_1e^{-\alpha t_1} &= \frac{\ln2}{\beta_0}
+    \\
+    -\alpha t_1 &= \ln(\frac{\ln2}{\beta_0t_1})
+    \\
+    \alpha &= -\ln(\frac{\ln2}{\beta_0t_1})/t_1
+  \end{aligned}
+\end{equation}
+Substituting the known quantities we obtain 
+\begin{equation}
+  \alpha 
+  = -\ln(\frac{\ln2}{\beta_0t_1})/t_1 
+  = -\ln(\frac{\ln2}{0.3 \cdot 6}) / 6 
+  \approx 0.159
+\end{equation}
+%
+The limiting population is then found from (\ref{eq:limiting-solution}) as
+\begin{equation}
+  P_{(t\to\infty)} = P_0 \exp(\beta_0/\alpha) = 10^6 \exp(0.3 / 0.159) 
+  = \boxed{6.59 \times 10^6}
+\end{equation}
+% }}}
+
+\end{document}

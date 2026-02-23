@@ -1,0 +1,37 @@
+% Auto-generated: 2025-09-02 | subject=phys-math | tag=quiz-2
+
+\documentclass{note}
+
+\title{PHYS306, Quiz 2}
+\author{Danya Zh}
+\date{\today}
+
+% \shownavigationpage
+
+\begin{document}
+\begin{problem}{Problem:}
+Show that the $\sin\theta = \theta$ for small $\theta$ 
+using the Taylor expansion.
+\end{problem}
+\begin{solution}
+The derivatives of $\sin(x)$ at $x=0$ are 
+$0,1,0,-1,0,1,\dots$ which gives us the Taylor series
+(around $x=0$)
+\[
+  \sin(x)=\sum_{n=0}^\infty
+  \frac{(-1)^{n}}{(2n+1)!}x^{2n+1}
+\]
+Note, that we got don't express the odd terms, only working with even powers,
+which makes switching the signs of consequent terms much easier.
+
+In approximation, this equals to 
+\[
+  \sin(x)=
+  \frac{x}{1}+
+  \frac{-x^3}{6}+
+  \frac{x^5}{120}-\dots
+\]
+The first term is just the approximation we were looking for!
+\end{solution}
+\end{document}
+

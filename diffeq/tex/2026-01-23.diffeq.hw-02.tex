@@ -1,0 +1,118 @@
+\documentclass{note}
+
+\title{MA266, Homework 2}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\orth}{orth}
+
+\begin{document}
+\section{Section 1.3, Problem 27} % {{{
+\begin{alphabetize}
+  \item % {{{
+    Verify that if $c$ is a constant, then the function defined piecewise by 
+    \begin{equation}
+      y =
+      \begin{cases}
+        0       & \text{for $x \leqq c$,} \\ 
+        (x-c)^2 & \text{for $x > c$}
+      \end{cases}
+    \end{equation}
+    satisfies the differential equation 
+    $y' = 2\sqrt{y}$ for all $x$ (including the point $x=c$).
+    Construct a figure illustrating the fact that initial value problem 
+    $y' = 2\sqrt{y}$, $y(0)=0$ has infinitely many different solutions.
+
+    \textbf{Solution.}
+    It is easy to see how the differential equation holds on the intervals
+    $(-\infty, c)$ and $(c, \infty)$:
+    \begin{equation}
+      \begin{aligned}
+        & y' = 2\sqrt{y} = 0, 
+        && x \in (-\infty, c) \\
+        & y' = 2\sqrt{y} = 2(x-c), 
+        && x \in (c, \infty)
+      \end{aligned}
+    \end{equation}
+    % 
+    At the point $x=c$ the function is by definition continuous.
+    The derivative is zero from both sides, hence it exists,
+    and the following holds:
+    \begin{equation}
+      y' = 2\sqrt{y} = 0, \quad \text{at $x = c$} 
+    \end{equation}
+    %
+    The following figure displays a number of solutions to the differential equation, 
+    with infinitely more solutions possible for all possible values of $c$.
+    \begin{figure}[h]
+      \centering
+      \includegraphics[width=0.7\textwidth]{2sqrty.png}
+      \caption{Some possible solutions to $y' = 2\sqrt{y}$}
+      \label{fig:2sqrty}
+    \end{figure}
+    % }}}
+  \item % {{{
+    For what values of $b$ does the initial value problem 
+    $y' = 2\sqrt{y}$, $y(0) = b$ have have (i) no solution, 
+    (ii) a unique solution that is defined for all $x$?
+
+    \textbf{Solution.}
+    There are no solutions to the differential equation for negative values of $y$;
+    therefore \ul{there are no solutions for $b < 0$}. 
+
+    We have already shown that there are infinitely many solutions for $b=0$.
+    For $b>0$, there always exists a solution: 
+    \begin{equation}
+      y =
+      \begin{cases}
+        0       & \text{for $x \leqq b$,} \\ 
+        (x-b)^2 & \text{for $x > b$}
+      \end{cases}
+    \end{equation}
+    %
+    To prove that it is indeed unique, 
+    we must show that the solution provided in part (a) is indeed the general solution:
+    \begin{equation}
+      \begin{aligned}
+        \frac{dy}{dx} &= 2\sqrt{y} \\
+        \int \frac{dy}{\sqrt{y}} &= \int 2dx \\
+        2\sqrt{y} &= 2x + c \\
+        y &= (x - b)^2
+      \end{aligned}
+    \end{equation}
+    Seems that it truly is. The limitation of $y=0$ for $x \leqq b$ 
+    is necessary for the equation to make sense, but otherwise the function's 
+    integrity is sensible.
+
+    Since this is \textbf{the} solution to the differential equation, 
+    it is the unique solution for $b>0$ that, as we have shown before, 
+    always exists.
+    \qed
+    % }}}
+\end{alphabetize}
+% }}}
+\newpage
+\section{Section 1.3, Problem 30} % {{{
+Verify that if $c$ is a constant, then the function defined piecewise by 
+\begin{equation}
+  y(x) = 
+  \begin{cases}
+    +1 & \text{if $x \leqq c$} \\
+    \cos(x-c) & \text{if $c < x < c+\pi$} \\
+    -1 & \text{if $x \geqq c+\pi$}
+  \end{cases}
+\end{equation}
+satisfies the differential equation $y' = -\sqrt{q-y^2}$ for all $x$.
+Sketch a variety of such solution curves.
+Then determine (in terms of $a$ and $b$) how many different solutions the 
+initial value problem $y' = -\sqrt{1-y^2},\,y(a) = b$ has.
+% }}}
+
+\end{document}

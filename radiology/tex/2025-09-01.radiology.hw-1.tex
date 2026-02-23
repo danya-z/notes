@@ -1,0 +1,586 @@
+\documentclass[12pt]{problemset}
+\usepackage[version=4]{mhchem} 
+\usepackage{siunitx}
+
+\title{HSCI312. Homework 1}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\newpage
+\begin{problem}{Problem 1.}
+Estimate the time required for an energetic particle
+travelling at 14\% the speed of light to pass through a 
+mammalian cell with a diameter of \qty{21}{\um}. 
+Express your answer to three significant digits in units of \unit{\ps}.
+\end{problem}
+\begin{assumptions}
+  \item No relativity, only classical mechanics.
+  \item Particle moving with constant speed through the cell.
+  \item Particle path is equal to the diameter of the cell.
+\end{assumptions}
+\begin{equations}
+\begin{align}
+  v &= l/t 
+    && \text{defines speed (\unit{m/s}) as distance travelled (\unit{m}) over time travelled (s)}
+    \label{eq:definition-of-speed}\\
+  v &= \beta c 
+    && \text{expresses speed (\unit{m/s}) as the fraction of the speed of light (\unit{m/s})}
+    \label{eq:speed-to-speed-of-light}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $c$ & Speed of light & \qty{3.00e8}{m/s} & \qty{3.00e8}{m/s} \\
+  \hline
+  $v$ & Speed of the particle & ? & ? \\
+  \hline
+  $\beta$ & Fraction of the speed of light $v/c$ & $14\%$ & $0.14$ \\
+  \hline
+  $l$ & Length of the path travelled & \qty{21}{\um} & \qty{2.1e-5}{\m}\\
+  \hline
+  $t$ & Time to to pass through the cell & To be found & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+From equation (\ref{eq:definition-of-speed}) we can find time as 
+$t = l/v$, and by substituting (\ref{eq:speed-to-speed-of-light})
+we can express time as 
+\[
+  t = \frac{l}{\beta c} = \frac{\qty{2.1e-5}{m}}{0.14\cdot\qty{3.00e8}{m/s}}
+  = \qty{5.00e-13}{s} = \boxed{\qty{0.500}{\ps}}
+\]
+\end{solution}
+\begin{sanitycheck}
+  Order of magnitude seems appropriate for such a small distance and 
+  such a large speed. 
+  On the first glance, the result as a round number seems suspicious,
+  but we used values with 2-3 significant figures, 
+  so getting a "simplistic" result is not beyond the horizon of possibilities.
+\end{sanitycheck}
+\newpage
+\begin{problem}{Problem 2.}
+The ionization potential of Neon in the ground state is \qty{21.5645}{eV}. 
+Estimate the minimum potential difference (in \unit{V}) 
+that must be applied to Neon gas in order to cause ionization.
+\end{problem}
+\begin{assumptions}
+\item All voltage applied to Neon will effectively contribute to ionization.
+\end{assumptions}
+\begin{equations}
+\begin{align}
+  E &= e\cdot\Delta V 
+      &&\begin{aligned}
+      &\text{expresses the kinetic energy (\unit{eV}) of a stationary electron of elementary }\\
+      &\text{charge (\unit{e}) has, after passing through the potential difference (\unit{V})}
+      \end{aligned}
+      \label{eq:ionization-energy-as-ev}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $E_i$ & Ionization energy of \ce{Ne} (ground state) & \qty{21.5645}{eV} & \qty{21.5645}{eV} \\
+  \hline
+  $e$ & Elementary/electron charge & \qty{1}{e} & \qty{1}{e} \\
+  \hline
+  $\Delta V$ & Potential difference applied & To be found & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+For us to solve this problem, we have to assume that the potential 
+difference we apply will all contribute to forcing the electron
+off the orbit, hence ionizing the Neon. 
+The amount of energy electron "receives" $E$ has to be \textbf{at least equal}
+to the ionization energy $E_i\;\Rightarrow\;E=E_i$.
+
+By rearranging equation (\ref{eq:ionization-energy-as-ev}) 
+and applying the derived equality $E=E_i$, we can find the potential difference as:
+\[
+  \Delta V = E_i/e = E/e = \qty{21.5645}{eV}/\qty{1}{e} = \boxed{\qty{21.5645}{V}}
+\]
+\end{solution}
+\newpage
+\begin{problem}{Problem 3.}
+Calculate the number of atoms per cubic centimeter of lead.
+\end{problem}
+\begin{assumptions}
+\item Lead is pure, is under room temperature and atmospheric pressure.
+\item One atomic unit is approximately one \unit{g/cm^3}.
+\end{assumptions}
+\begin{equations}
+\begin{align}
+  \rho &= m/V
+       &&\text{defines density (\unit{g/cm^3}) as the avrg. mass (\unit{g}) in a unit of volume (\unit{cm^3})}
+    \label{eq:definition-of-density}\\
+  M &= m/n 
+    &&\text{defines molar mass (\unit{g/mol}) as mass (\unit{g}) of a mole of matter}
+    \label{eq:definition-of-molar-mass}\\
+  N_a &= N/n
+      &&\text{defines Avogadro's constant (\unit{mol^{-1}}) as the num. of molecules in a mole of matter}
+    \label{eq:definition-of-avogadro}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $m$ & Mass of \unit{cm^3} of lead & ? & ? \\
+  \hline
+  $V$ & Volume of \unit{cm^3} of lead & \qty{1}{cm^3} & \qty{1}{cm^3} \\
+  \hline
+  $\rho$ & Density of lead & \qty{11.342}{g/cm^3} & \qty{11.342}{g/cm^3} \\
+  \hline
+  $M$ & Molar/atomic mass of lead & \qty{207.2}{u} & \qty{207.2}{g/mol} \\
+  \hline
+  $n$ & Moles of lead in a \unit{cm^3} & ? & ? \\
+  \hline
+  $N_a$ & Avogadro's constant & \qty{6.02214e23}{mol^{-1}} & \qty{6.02214e23}{mol^{-1}} \\
+  \hline
+  $N$ & Atoms of lead in a \unit{cm^3} & To be found & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+To find the number of atoms in a piece of matter $N$, 
+it is first helpful to find the number of moles $n$.
+Luckily, the equation (\ref{eq:definition-of-molar-mass}) expresses 
+the relationship between the moles of matter and its mass. 
+And we can find the mass of matter by referencing its density (\ref{eq:definition-of-density}):
+\[
+  n = m / M = \frac{\rho V}{M}
+\]
+Now that we symbolically know the number of moles, we can find the 
+number of atoms using Avogadro's constant (\ref{eq:definition-of-avogadro}):
+\[
+  N = N_an = N_a\frac{\rho V}{M} = 
+  \qty{6.02214e23}{mol^{-1}}\frac{\qty{11.342}{g/cm^3}\cdot\qty{1}{cm^3}}{\qty{207.2}{g/mol}}
+  = \boxed{\num{3.300e22}}
+\]
+\end{solution}
+\newpage
+\begin{problem}{Problem 4.}
+How many neutrons, protons, and electrons are in each of the following nuclides:\par
+\textbf{(a)}\ce{^238U}\;
+\textbf{(b)}\ce{^2H}\;
+\textbf{(c)}\ce{^137Cs}\;
+\textbf{(d)}\ce{^90Y}\;
+\textbf{(e)}\ce{^192Ir}
+\end{problem}
+\begin{assumptions}
+\item All the elements are neutral in charge.
+\end{assumptions}
+\begin{equations}
+For a neutral element $\ce{^A_ZX}$ the number of neutrons $N$, protons $Z$, and electrons $E$. 
+\begin{align}
+  A &= N + Z 
+    && \text{defines the mass number as the number of neutrons plus the number of protons} 
+    \label{eq:definition-of-mass-number}\\
+  E &= Z 
+    &&  \text{for a neutral element, the number of electrons matches the number of protons}
+    \label{eq:atom-neutrality}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  \hline
+  $A_{\ce{U}}$ & The mass number of \ce{^238U} & $238$ & $238$ \\
+  \hline
+  $Z_{\ce{U}}$ & Number of protons in \ce{^238U} & $92$ & $92$ \\
+  \hline
+  $N_{\ce{U}}$ & Number of neutrons in \ce{^238U} & To be found & \textbf{To be found} \\
+  \hline
+  $E_{\ce{U}}$ & Number of electrons in \ce{^238U} & To be found & \textbf{To be found} \\
+  \hline
+  \hline
+  $A_{\ce{H}}$ & The mass number of \ce{^2H} & $2$ & $2$ \\
+  \hline
+  $Z_{\ce{H}}$ & Number of protons in \ce{^2H} & $1$ & $1$ \\
+  \hline
+  $N_{\ce{H}}$ & Number of neutrons in \ce{^2H} & To be found & \textbf{To be found} \\
+  \hline
+  $E_{\ce{H}}$ & Number of electrons in \ce{^2H} & To be found & \textbf{To be found} \\
+  \hline
+  \hline
+  $A_{\ce{Cs}}$ & The mass number of \ce{^137Cs} & $137$ & $137$ \\
+  \hline
+  $Z_{\ce{Cs}}$ & Number of protons in \ce{^137Cs} & $55$ & $55$ \\
+  \hline
+  $N_{\ce{Cs}}$ & Number of neutrons in \ce{^137Cs} & To be found & \textbf{To be found} \\
+  \hline
+  $E_{\ce{Cs}}$ & Number of electrons in \ce{^137Cs} & To be found & \textbf{To be found} \\
+  \hline
+  \hline
+  $A_{\ce{Y}}$ & The mass number of \ce{^90Y} & $90$ & $90$ \\
+  \hline
+  $Z_{\ce{Y}}$ & Number of protons in \ce{^90Y} & $39$ & $39$ \\
+  \hline
+  $N_{\ce{Y}}$ & Number of neutrons in \ce{^90Y} & To be found & \textbf{To be found} \\
+  \hline
+  $E_{\ce{Y}}$ & Number of electrons in \ce{^90Y} & To be found & \textbf{To be found} \\
+  \hline
+  \hline
+  $A_{\ce{Ir}}$ & The mass number of \ce{^192Ir} & $192$ & $192$ \\
+  \hline
+  $Z_{\ce{Ir}}$ & Number of protons in \ce{^192Ir} & $77$ & $77$ \\
+  \hline
+  $N_{\ce{Ir}}$ & Number of neutrons in \ce{^192Ir} & To be found & \textbf{To be found} \\
+  \hline
+  $E_{\ce{Ir}}$ & Number of electrons in \ce{^192Ir} & To be found & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+Just by applying the definition of mass number (\ref{eq:definition-of-mass-number})
+we can find the number of neutrons in a given atom as $N=A-Z$. 
+And by referencing charge neutrality (\ref{eq:atom-neutrality}) we can 
+easily find the number of electrons as $E = Z$. 
+The following table presents the desired values calculated:\par
+\begin{table}[h]
+  \begin{tabular}{|c|c|c|c|}
+    \hline
+    \textbf{Element} & \textbf{Protons} & \textbf{Electrons} & \textbf{Neutrons} \\
+    \hline
+    \ce{^238U} & $92$ & $92$ & $238-92=146$ \\
+    \hline
+    \ce{^2H} & $1$ & $1$ & $2-1=1$ \\
+    \hline
+    \ce{^137Cs} & $55$ & $55$ & $137-55=82$ \\
+    \hline
+    \ce{^90Y} & $39$ & $39$ & $90-39=51$ \\
+    \hline
+    \ce{^192Ir} & $77$ & $77$ & $192-77=115$ \\
+    \hline
+  \end{tabular}
+\end{table}
+Circling/boxing all the answers does not make sense in this context.
+Neither does working with units, since all the values used are dimensionless.
+\end{solution}
+\begin{sanitycheck}
+The number of protons in equal to the number of electrons for every element,
+which is consistent with our assumption that the elements are neutral.
+In addition to that, the number of neutrons is somewhat correlated to the weight of the element. 
+Heavier elements have more neutrons, and smaller elements have less neutrons.
+\end{sanitycheck}
+\newpage
+\begin{problem}{Problem 5.}
+A hypothetical particle has a rest mass of \qty{0.96}{GeV}$/c^2$. 
+Compute the rest mass of this particle in atomic mass units and \unit{zg}.
+\end{problem}
+\begin{equations}
+\begin{align}
+  E &= mc^2 
+    && \text{connects mass (\unit{kg}) to energy (\unit{J}) through $c$ (\unit{m/s})}  
+    \label{eq:mass-energy}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $E$ & Energy of the particle & ? & ? \\
+  \hline
+  $m$ & Mass of the particle & \qty{0.96}{GeV}$/c^2$ & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+To convert \qty{0.96}{GeV}$/c^2$ to other mass units, 
+it is first helpful to find the total energy of the particle through (\ref{eq:mass-energy}):
+\[
+  E = mc^2 = (\qty{0.96}{GeV}/c^2)\cdot c^2 = \qty{0.96}{GeV} = \qty{0.96e9}{eV}
+\] 
+We can use the factor of \qty{1.602e-19}{J/eV} to convert the electron volts to joules:
+\[
+  E = \qty{0.96e9}{eV}\cdot\qty{1.602e-19}{J/eV} = \qty{1.5e-10}{J}
+\]
+The same equation (\ref{eq:mass-energy}) allows us to find the mass in si units:
+\[
+  m = E/c^2 = \frac{\qty{1.5e-10}{J}}{(\qty{3.00e8}{m/s})^2}/ = \qty{1.7e-27}{kg}
+\]
+Find the answer by applying the proper conversion factors from \unit{kg} to \unit{zg} and \unit{amu}:
+\begin{align*}
+  m &= \qty{1.7e-27}{kg}\cdot\qty{1e24}{zg/kg}      = \boxed{\qty{1.7e-3}{zg}}\\
+  m &= \qty{1.7e-27}{kg}/(\qty{1.66e-27}{kg/amu}) = \boxed{\qty{1.0}{amu}}
+\end{align*}
+\end{solution}
+\begin{sanitycheck}
+Our particle's rest mass corresponds quite closely to that of a proton,
+which makes our result of \qty{1.0}{amu} quite satisfactory. 
+Same can be said for the result in \unit{zg}, which is quite close to that of a proton.
+\end{sanitycheck}
+\newpage
+\begin{problem}{Problem 6.}
+The atomic weights of \ce{^16O}, \ce{^17O}, and \ce{^18O} are 
+\numlist{15.994915;16.999131;17.999160} respectively.
+Calculate the weight of oxygen.
+\end{problem}
+\begin{assumptions}
+\item Classical mechanics is assumed, so the rest mass of oxygen is the only relevant mass.
+\item "Calculate the weight of oxygen" means finding the average atomic weight of oxygen.
+\end{assumptions}
+\begin{equations}
+\begin{align}
+  M_\mt{avg} &= \sum_{i=1}^n\frac{n_im_i}{n_\mt{total}}
+      &&\begin{aligned}
+        &\text{defines the average mass (\unit{amu}) as the arithmetic mean}\\
+        &\text{of the contributing masses (\unit{amu})} 
+        \end{aligned}
+             \label{eq:definition-of-avg-mass}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $m_{16}$ & The atomic weight of \ce{^16O} & \qty{15.994915}{amu} & \qty{15.994915}{amu} \\
+  \hline
+  $c_{16}$ & The abundance of \ce{^16O} & \qty{99.756}{\%} & \qty{99.756}{\%} \\
+  \hline
+  $m_{17}$ & The atomic weight of \ce{^17O} & \qty{16.999131}{amu} & \qty{16.999131}{amu} \\
+  \hline
+  $c_{17}$ & The abundance of \ce{^17O} & \qty{0.039}{\%} & \qty{0.039}{\%} \\
+  \hline
+  $m_{18}$ & The atomic weight of \ce{^18O} & \qty{17.999160}{amu} & \qty{17.999160}{amu} \\
+  \hline
+  $c_{18}$ & The abundance of \ce{^18O} & \qty{0.205}{\%} & \qty{0.205}{\%}\\
+  \hline
+  $M_\mt{avg}$ & The average atomic weight of oxygen & To be found & \textbf{To be found}\\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+  To find the average mass of oxygen we can just use the arithmetic mean (\ref{eq:definition-of-avg-mass}):
+  \begin{align*}
+    M_\mt{avg} &= \sum_{i=1}^n\frac{n_im_i}{n_\mt{total}} \\
+      &= \frac{
+        99.756\%\cdot\qty{15.994915}{amu} + 
+        0.039\%\cdot\qty{16.999131}{amu} + 
+        0.205\%\cdot\qty{17.999160}{amu}}
+        {100\%}\\
+      &= \boxed{\qty{15.999}{amu}}
+  \end{align*}
+\end{solution}
+\newpage
+\begin{problem}{Problem 7.}
+A proton has a kinetic energy of \qty{244}{MeV}.
+Estimate the speed of the proton relative to the speed of light 
+(in \% of $c$).
+\end{problem}
+\begin{assumptions}
+\item Relativity is assumed, all measurements are made relative to the laboratory frame of reference.
+\end{assumptions}
+\begin{equations}
+\begin{align}
+  T &= mc^2 - m_0c^2 
+    &&\begin{aligned}
+      &\text{kinetic energy of the system (\unit{J}) is related to the motion and the }\\
+      &\text{rest mass of the system (\unit{kg}) and $c$ (\unit{m/s})}
+    \end{aligned}
+    \label{eq:relative-kinetic-energy}\\
+  m &= \frac{m_0}{\sqrt{1-v^2/c^2}} 
+    &&\begin{aligned}
+      &\text{the mass of the system (\unit{kg}) is a function of the system's}\\
+      &\text{speed (\unit{m/s}) and $c$ (\unit{m/s})}
+    \end{aligned}
+    \label{eq:relative-mass}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $c$ & The speed of light & \qty{3.00e8}{m/s} & \qty{3.00e8}{m/s} \\
+  \hline
+  $T$ & Kinetic energy of the proton & \qty{244}{MeV} & \qty{3.909e-11}{J} \\
+  \hline
+  $m_0$ & Rest mass of a proton & \qty{1.67e-27}{kg} & \qty{1.67e-27}{kg} \\
+  \hline
+  $m$ & Mass of a proton & ? & ? \\
+  \hline
+  $v$ & Speed of the proton & ? & ? \\
+  \hline
+  $v/c$ & Speed of the proton relative to $c$ & To be found & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+Plugging in (\ref{eq:relative-mass}) into (\ref{eq:relative-kinetic-energy}) we get
+\[
+    T = \frac{m_0c^2}{\sqrt{1-v^2/c^2}} - m_0c^2 
+    \quad\Rightarrow\quad
+    T = m_0c^2\left(\frac{1}{\sqrt{1-v^2/c^2}}-1\right)
+\]
+By rearranging the terms we get
+\[
+  \frac{1}{\sqrt{1-v^2/c^2}} = \frac{T}{m_0c^2} + 1
+  \quad\Rightarrow\quad
+  \frac{1}{\sqrt{1-v^2/c^2}} = \frac{T+m_0c^2}{m_0c^2}
+  \quad\Rightarrow\quad
+  1-v^2/c^2 = \left( \frac{m_0c^2}{T+m_0c^2} \right)^2
+\]
+Which leads us to the final symbolic form:
+\[
+  v/c = \sqrt{1 - \left( \frac{m_0c^2}{T+m_0c^2} \right)^2} 
+\]
+Plugging all the terms in:
+\begin{align*}
+  v/c
+  = \sqrt{1 - 
+  \left( \frac{\qty{1.67e-27}{kg}\cdot(\qty{3.00e8}{m/s})^2}
+  {\qty{3.909e-11}{J}+\qty{1.67e-27}{kg}\cdot(\qty{3.00e8}{m/s})^2} \right)^2}
+  = 0.608 = \boxed{60.8\%}
+\end{align*}
+\end{solution}
+\newpage
+\begin{problem}{Problem 8.}
+A neutron ($m_0 = \qty{939.565}{MeV}/c^2$) has a kinetic energy of \qty{158}{MeV}.
+What is the momentum of the neutron?
+\end{problem}
+\begin{assumptions}
+\item Relativity is assumed, all measurements are made relative to the laboratory frame of reference.
+\end{assumptions}
+\begin{equations}
+\begin{align}
+  p &= \frac{1}{c}\sqrt{T^2+2Tm_0c^2} 
+    &&\begin{aligned}
+      &\text{expresses momentum (\unit{kg.m/s}) in terms of kinetic energy (\unit{J}),}\\
+      &\text{rest mass (\unit{kg}) and speed of (light \unit{m/s})}
+    \end{aligned}
+    \label{eq:relative-momentum-energy-8}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $c$ & The speed of light & \qty{3.00e8}{m/s} & \qty{3.00e8}{m/s} \\
+  \hline 
+  $m_0$ & The rest mass of the neutron & \qty{939.565}{MeV}$/c^2$ & \qty{939.565}{MeV}$/c^2$ \\
+  \hline
+  $T$ & Kinetic energy of the neutron & \qty{158}{MeV} & \qty{158}{MeV} \\
+  \hline
+  $p$ & Momentum of the neutron & To be found & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+Luckily, for this problem we can just apply the equation (\ref{eq:relative-momentum-energy-8}):
+\begin{align*}
+  p &= \frac{1}{c}\sqrt{T^2+2Tm_0c^2} \\
+    &= \frac{\sqrt{(\qty{158}{MeV})^2 + 2(\qty{158}{MeV})(\qty{939.565}{MeV}/c^2)c^2}}{\qty{3.00e8}{m/s}} \\
+    &= \frac{\qty{567.332}{MeV}}{\qty{3.00e8}{m/s}}
+    = \frac{\qty{9.08975e-11}{J}}{\qty{3.00e8}{m/s}} 
+    = \boxed{\qty{3.03e-19}{kg.m/s}}
+\end{align*}
+\end{solution}
+\newpage
+\begin{problem}{Problem 9.}
+An electron ($m_0 = \qty{0.511}{MeV}/c^2$) has a momentum of \qty{0.93e-18}{kg.m/s}.
+What is the kinetic energy in \unit{GeV}?
+\end{problem}
+\begin{assumptions}
+\item Relativity is assumed, all measurements are made relative to the laboratory frame of reference.
+\end{assumptions}
+\begin{equations}
+\begin{align}
+  p &= \frac{1}{c}\sqrt{T^2+2Tm_0c^2} 
+    &&\begin{aligned}
+      &\text{expresses momentum (\unit{kg.m/s}) in terms of kinetic energy (\unit{J}),}\\
+      &\text{rest mass (\unit{kg}) and speed of (light \unit{m/s})}
+    \end{aligned}
+    \label{eq:relative-momentum-energy-9}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $c$ & The speed of light & \qty{3.00e8}{m/s} & \qty{3.00e8}{m/s} \\
+  \hline 
+  $m_0$ & The rest mass of the electron & \qty{0.511}{MeV}$/c^2$ & \qty{0.511}{MeV}$/c^2$ \\
+  \hline
+  $p$ & Momentum of the electron & \qty{0.93e-18}{kg.m/s} & \qty{0.93e-18}{kg.m/s} \\
+  \hline
+  $T$ & Kinetic energy of the neutron & To be found & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+The equation (\ref{eq:relative-momentum-energy-9}) connects all the variables we know and need. 
+We only need to rearrange it, so that the equation is solvable:
+\[
+  p = \frac{1}{c}\sqrt{T^2+2Tm_0c^2}
+  \quad\Rightarrow\quad
+  T^2+2Tm_0c^2-p^2c^2=0
+\]
+Finding $T$ is just solving this quadratic equation:
+\[
+  T 
+  = \frac{-2m_0c^2\pm\sqrt{4m_0^2c^4+4p^2c^2}}{2} 
+  = -m_0c^2\pm\sqrt{m_0^2c^4+p^2c^2}
+\]
+Since kinetic energy is always positive, we only care about the positive root:
+\begin{align*}
+  T 
+  &= -m_0c^2+\sqrt{m_0^2c^4+p^2c^2} \\
+  &= -(\qty{0.511}{MeV}/c^2)c^2+
+  \sqrt{\bigl((\qty{0.511}{MeV}/c^2)c^2\bigr)^2+
+  (\qty{0.93e-18}{kg.m/s})^2(\qty{3.00e8}{m/s})^2} \\
+  &= 
+  -\qty{0.511}{MeV} +
+  \sqrt{\qty{0.261121}{MeV^2}+\qty{7.7841e-20}{J^2}} \\
+  &= 
+  \sqrt{\qty{0.261121}{MeV^2}+
+  \qty{7.7841e-20}{J^2}
+  \left(\frac{\qty{1}{eV}}{\qty{1.60219e-19}{J}}\right)^2
+  \left(\frac{\qty{1}{MeV}}{\qty{1e6}{eV}}\right)^2 }
+  -\qty{0.511}{MeV}\\
+  &= 
+  \sqrt{\qty{0.261121}{MeV^2}+\qty{3.0324e6}{MeV^2}}
+  -\qty{0.511}{MeV}\\
+  &= \qty{1.741e3}{MeV} = \boxed{\qty{1.741}{GeV}}
+\end{align*}
+\end{solution}
+\newpage
+\begin{problem}{Problem 10.}
+A proton with \qty{2.2}{GeV} of kinetic energy undergoes a 
+hypothetical (p, n) elastic reaction with the nucleus of an atom. 
+Compute the 
+\begin{alphabetize}
+  \item \textbf{(Skipped!!!)} Speed of the neutron relative to the speed of light $\beta = v/c$ 
+  \item The momentum of the neutron in units of \unit{eV/(m/s)}
+\end{alphabetize}
+\end{problem}
+\begin{assumptions}
+\item Relativity is assumed, all measurements are made relative to the laboratory frame of reference.
+\item Neutron takes \textbf{all} the energy from the proton in the collision (otherwise the problem is much more difficult \textbf{and} undefined).
+\end{assumptions}
+\begin{equations}
+\begin{align}
+  E &= T + m_0c^2 
+    &&\begin{aligned}
+      &\text{total energy (\unit{J}) expressed through kinetic energy (\unit{J}),}\\
+      &\text{rest mass (\unit{kg}) and the speed of light (\unit{m/s})}
+    \end{aligned} 
+    \label{eq:relative-full-energy}\\
+  p &= \frac{1}{c}\sqrt{T^2+2Tm_0c^2} 
+    &&\begin{aligned}
+      &\text{momentum (\unit{kg.m/s}) expressed in terms of kinetic energy (\unit{J}),}\\
+      &\text{rest mass (\unit{kg}) and speed of (light \unit{m/s})}
+    \end{aligned}
+    \label{eq:relative-momentum-energy-10}
+\end{align}
+\end{equations}
+\begin{knownunknowns}
+  $c$ & Speed of light & \qty{3.00e8}{m/s} & \qty{3.00e8}{m/s} \\
+  \hline
+  $E$ & Total energy of the neutron & \qty{2.2}{GeV} & \qty{3.525e-10}{J} \\
+  \hline
+  $m_0$ & Rest mass of the neutron & \qty{1.675e-27}{kg}& \qty{1.675e-27}{kg} \\
+  \hline
+  $T$ & Kinetic energy of the neutron & ? & ? \\
+  \hline 
+  $v$ & Velocity of the neutron & ? & ? \\
+  \hline
+  $\beta = v/c$ & Velocity of the neutron relative to $c$ & To be found & \textbf{To be found} \\  \hline
+  $p$ & Momentum of the neutron & To be found & \textbf{To be found} \\
+  \hline
+\end{knownunknowns}
+\begin{solution}
+First, let's use (\ref{eq:relative-full-energy}) to find 
+the kinetic energy of the proton after the collision:
+\[
+  T = E - m_0c^2 
+  = \qty{3.525e-10}{J} - \qty{1.675e-27}{kg}(\qty{3.00e8}{m/s})^2
+  = \qty{2.0175e-10}{J}
+\]
+By plugging this energy in (\ref{eq:relative-momentum-energy-10}) 
+we can find the momentum of the proton:
+\begin{align*}
+  p 
+  &= \frac{\sqrt{T^2+2Tm_0c^2}}{c} \\
+  &= \frac{\sqrt{
+  (\qty{2.0175e-10}{J})^2 + 
+  2\cdot\qty{2.0175e-10}{J}\cdot\qty{1.675e-27}{kg}\cdot
+  (\qty{3.00e8}{m/s})^2}}{\qty{3.00e8}{m/s}} \\
+  &= 
+  \frac{\qty{3.1864e-10}{J}}{\qty{3.00e8}{m/s}}
+  =
+  \frac{\qty{3.1864e-10}{J}}{\qty{3.00e8}{m/s}}
+  \left(\frac{\qty{1}{eV}}{\qty{1.60219e-19}{J}}\right)
+  =\boxed{\qty{6.63}{eV/(m/s)}}
+\end{align*}
+\end{solution}
+\end{document}

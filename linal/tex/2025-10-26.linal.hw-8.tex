@@ -1,0 +1,864 @@
+\documentclass{problemset}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+
+\title{MA351. Homework}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\oB}{{\overline{\B}}}
+
+\begin{document}
+\problem*[T/F 3.33]{}
+Let $\B$ and $\overline{\B}$ be ordered bases for $\R^n$ where $\B = \overline{\B}$.
+Then the matrix of the identity transformation of $\R^n$ into itself with respect to 
+$\B$ and $\overline{\B}$ is the $n \times n$ identity matrix $I$.
+
+\textbf{Solution (True).}
+By theorem 3.15, \textit{the matrix of the identity transformation of $\R^n$ into itself 
+with respect to $\B$ and $\overline{\B}$} can be found as
+\begin{equation}
+  M = C_{\overline{\B}} I P_{\B}
+  \label{eq:matrix-of-identity-transformation}
+\end{equation}
+Where $C_{\overline{\B}}$ is the coordinate matrix of $\overline{\B}$,
+and $P_\B$ is the point matrix of $\B$. 
+Since the point matrix is directly constructed from the basis, 
+\begin{equation}
+  \B = \overline\B 
+  \;\Rightarrow\;
+  P_\B = P_{\overline\B}
+\end{equation}
+Substituting this into (\ref{eq:matrix-of-identity-transformation}) we obtain
+\begin{equation}
+  M 
+  = C_{\overline{\B}} I P_{\B} 
+  = C_{\overline{\B}} I P_{\overline\B}
+\end{equation}
+By definition of the coordinate matrix 
+$C_{\overline{\B}} = P_{\overline\B}^{-1}$, hence
+\begin{equation}
+  M 
+  = C_{\overline{\B}} I P_{\overline\B}
+  = P_{\overline{\B}}^{-1} I P_{\overline\B}
+  = P_{\overline{\B}}^{-1} P_{\overline\B}
+  = I
+\end{equation}
+\qed
+\newpage
+
+\problem*[Ex. 3.114]{}
+Sketch the graph of the curve $xy = 1$. Use the ordered basis 
+$X_1 = [1,1]^t$ and $X_2 = [1,-1]^t$ to define new coordinates for $\R^2$.
+\begin{alphabetize}
+\item Sketch the new coordinate axes on your graph.\par
+\textbf{Solution.} 
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale = 0.4]
+    \begin{scope}
+      % Grid
+      \draw [step = 1, gray, very thin] (-5,-5) grid (5,5);
+      \draw[->] (-5,0) -- (5,0) node[right] {$x$};
+      \draw[->] (0,-5) -- (0,5) node[above] {$y$};
+      % Plots
+      \draw[thick, domain=0.2:5, samples=50, smooth] plot (\x, {1/\x});
+      \draw[thick, domain=-5:-0.2, samples=50, smooth] plot (\x, {1/\x});
+      % Transformation basis
+      \draw[->, thick, blue] (0,0) -- (1,1) node[above] {$\substack{X_1}$};
+      \draw[->, thick, blue] (0,0) -- (1,-1) node[below] {$\substack{X_2}$};
+    \end{scope}
+
+    \draw[->,ultra thick,red!70!black] (8,0) -- node[above] {$P_X$} (11,0);
+
+    \begin{scope}[xshift=500]
+      % New grid
+      \foreach \x in {-5,-3,...,5} {
+        \draw[gray, thin] (-5,\x) -- (\x,-5);
+        \draw[gray, thin] (5,\x) -- (\x,5);
+      }
+      \foreach \x in {-5,-3,...,5} {
+        \draw[gray, thin] (-5,\x) -- (-\x,5);
+        \draw[gray, thin] (5,-\x) -- (\x,-5);
+      }
+      % New axes
+      \draw[->] (-5,-5) -- (5,5) node[right] {$x'$};
+      \draw[->] (-5,5) -- (5,-5) node[right] {$y'$};
+      % Same plots
+      \draw[thick, domain=0.2:5, samples=50, smooth] plot (\x, {1/\x});
+      \draw[thick, domain=-5:-0.2, samples=50, smooth] plot (\x, {1/\x});
+      % Transformation basis
+      \draw[->, thick, blue] (0,0) -- (1,1) node[above] {$\substack{X_1}$};
+      \draw[->, thick, blue] (0,0) -- (1,-1) node[below] {$\substack{X_2}$};
+    \end{scope}
+  \end{tikzpicture}
+\end{figure}
+
+\item Show that in these coordinates the curve is described by the equation
+  \begin{equation}
+    (x')^2 - (y')^2 = 1
+  \end{equation}
+  This proves that $y = 1/x$ represents a hyperbola.\par
+  \textbf{Solution.} 
+  By the definition of the point matrix $P_X$ (for basis $X = \{X_1,X_2\}$)
+  we can express the coordinate $[x,y]$ 
+  through the transformed $X$-coordinate $[x',y']$ as follows:
+  \begin{equation}
+    \begin{bmatrix} x \\ y \end{bmatrix} 
+    =
+    P_X \cdot
+    \begin{bmatrix} x' \\ y' \end{bmatrix}
+    =
+    \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}
+    \begin{bmatrix} x' \\ y' \end{bmatrix}
+    =
+    \begin{bmatrix} (x'+y') \\ (x'-y') \end{bmatrix}
+  \end{equation}
+  Substituting the new coordinates into the $xy=1$ we obtain
+  \begin{equation}
+    (x'+y')(x'-y') = 1
+    \;\Rightarrow\;
+    \boxed{(x')^2 - (y')^2 = 1}
+  \end{equation}
+  \qed
+\end{alphabetize}
+\newpage
+
+\problem*[Ex. 3.116]{}
+A curve is described by the equation $13x^2 - 8xy + 7y^2 = 5$. 
+Use the basis $X = [1,2]^t$, and $Y = [-2,1]^t$ to define new coordinates.
+Find the formula for this curve in these coordinates. Draw a graph of this curve.
+
+\textbf{Solution.}
+By the definition of the point matrix $P_\B$ (for basis $\B = \{X,Y\}$)
+we can express the coordinate $[x,y]$ 
+through the transformed $X$-coordinate $[x',y']$ as follows:
+\begin{equation}
+  \begin{bmatrix} x \\ y \end{bmatrix} 
+  =
+  P_\B \cdot
+  \begin{bmatrix} x' \\ y' \end{bmatrix}
+  =
+  \begin{bmatrix} 1 & -2 \\ 2 & 1 \end{bmatrix}
+  \begin{bmatrix} x' \\ y' \end{bmatrix}
+  =
+  \begin{bmatrix} x'-2y' \\ 2x'+y' \end{bmatrix}
+\end{equation}
+Plugging this into the equation we obtain:
+\begin{equation}
+  \begin{aligned}
+    13x^2 - 8xy + 7y^2 &= 5 \\
+    13(x'-2y')^2 - 8(x'-2y')(2x'+y') + 7(2x'+y')^2 &= 5 \\
+    [13-16+28](x')^2 + [-52-8+32+28]x'y' + [52+16+7](y')^2 &= 5 \\
+    25(x')^2 + 75(y')^2 &= 5 \\
+    \Aboxed{5(x')^2 + 15(y')^2 &= 1}
+  \end{aligned}
+\end{equation}
+Describing an ellipse in the new coordinates, 
+our curve must also describe an ellipse in the old coordinates.
+Figure \ref{fig:ellipse-new-old} describes the sketches. 
+Note that $\hat{x}$ and $\hat{y}$ represent the original unit vectors, transformed.
+The scales ($\frac{1}{\sqrt{15}}, \frac{1}{7\sqrt{7}},$ etc.) are calculated through the initial 
+and transformed equations by plugging in $y=0, y'=0,$ etc.
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{"2025-10-27.ellipse-transform.jpg"}
+  \caption{Ex.3.116; Ellipse in the new and old coordinates}
+  \label{fig:ellipse-new-old}
+\end{figure}
+\newpage
+
+\problem*[Ex. 3.117]{}
+For each of the following ordered bases $\B$ for $\R^3$,
+(i) find $P_\B$ and $C_\B$,
+(ii) find the $\B$ coordinate vector for $X = [1,2,3]^t$, and
+(iii) check your answer to (ii) by showing that your coordinates do express $X$ 
+as a linear combination of the basis elements.
+\begin{alphabetize}
+\item $\B = \bigl\{ [1,1,1]^t, [0,1,1]^t, [0,0,1]^t  \bigr\}$.\par
+  \begin{align}
+    &P_\B = [\B_1, \B_2, \B_3] = \begin{bmatrix}
+      1 & 0 & 0 \\
+      1 & 1 & 0 \\
+      1 & 1 & 1
+    \end{bmatrix}
+    \\
+    &\begin{aligned}
+      P_B &\rightarrow
+      \left[ \begin{array}{ccc|ccc}
+          1 & 0 & 0 & 1 & 0 & 0 \\
+          1 & 1 & 0 & 0 & 1 & 0 \\
+          1 & 1 & 1 & 0 & 0 & 1
+      \end{array} \right]
+      \sim
+      \left[ \begin{array}{ccc|ccc}
+          1 & 0 & 0 & 1 & 0 & 0 \\
+          0 & 1 & 0 & -1 & 1 & 0 \\
+          0 & 0 & 1 & 0 & -1 & 1 
+      \end{array} \right] 
+      \Rightarrow
+      \\
+        &\Rightarrow C_\B = \begin{bmatrix}
+        1 & 0 & 0  \\
+        -1 & 1 & 0 \\
+        0 & -1 & 1
+      \end{bmatrix}
+    \end{aligned}
+    \\
+    &X' = C_\B X = \begin{bmatrix}
+      1 & 0 & 0  \\
+      -1 & 1 & 0 \\
+      0 & -1 & 1
+    \end{bmatrix} 
+    \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+    = 
+    \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}
+    \\
+    &X = P_\B X' = \begin{bmatrix}
+      1 & 0 & 0 \\
+      1 & 1 & 0 \\
+      1 & 1 & 1
+    \end{bmatrix} 
+    \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}
+    = 
+    \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+  \end{align}
+
+\item $\B = \bigl\{ [1,-2,1]^t, [2,3,2]^t, [1,1,0]^t  \bigr\}$.\par
+  \begin{align}
+    &P_\B = [\B_1, \B_2, \B_3] = \begin{bmatrix}
+      1  & 2 & 1 \\ 
+      -2 & 3 & 1 \\ 
+      1  & 2 & 0 
+    \end{bmatrix}
+    \\
+    &\begin{aligned}
+      P_B &\rightarrow
+      \left[ \begin{array}{ccc|ccc}
+          1  & 2 & 1 & 1 & 0 & 0 \\
+          -2 & 3 & 1 & 0 & 1 & 0 \\
+          1  & 2 & 0 & 0 & 0 & 1
+      \end{array} \right]
+      \sim
+      \left[ \begin{array}{ccc|ccc}
+          1 & 0 & 0 & 2/7 & -2/7 & 1/7 \\
+          0 & 1 & 0 & -1/7 & 1/7 & 3/7 \\
+          0 & 0 & 1 & 1 & 0 & -1  
+      \end{array} \right] 
+      \Rightarrow
+      \\
+        &\Rightarrow C_\B = \begin{bmatrix}
+        2/7 & -2/7 & 1/7 \\
+        -1/7 & 1/7 & 3/7 \\
+        1 & 0 & -1  
+      \end{bmatrix}
+    \end{aligned}
+    \\
+    &X' = C_\B X = \begin{bmatrix}
+      2/7 & -2/7 & 1/7 \\
+      -1/7 & 1/7 & 3/7 \\
+      1 & 0 & -1  
+    \end{bmatrix} 
+    \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+    = 
+    \begin{bmatrix} 1/7 \\ 10/7 \\ -2 \end{bmatrix}
+    \\
+    &X = P_\B X' = \begin{bmatrix}
+      1  & 2 & 1 \\
+      -2 & 3 & 1 \\
+      1  & 2 & 0
+    \end{bmatrix} 
+    \begin{bmatrix} 1/7 \\ 10/7 \\ -2 \end{bmatrix}
+    = 
+    \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+  \end{align}
+
+\item $\B = \bigl\{ [1,3,2]^t, [-1,1,-1]^t, [5,1,-4]^t  \bigr\}$.\par
+  \begin{align}
+    &P_\B = [\B_1, \B_2, \B_3] = \begin{bmatrix}
+      1 & -1 & 5 \\ 
+      3 &  1 & 1 \\ 
+      2 & -1 & -4 
+    \end{bmatrix}
+    \\
+    &\begin{aligned}
+      P_B &\rightarrow
+      \left[ \begin{array}{ccc|ccc}
+          1 & -1 & 5  & 1 & 0 & 0 \\
+          3 &  1 & 1  & 0 & 1 & 0 \\
+          2 & -1 & -4 & 0 & 0 & 1
+      \end{array} \right]
+      \sim
+      \left[ \begin{array}{ccc|ccc}
+          1 & 0 & 0 & 1/14 & 3/14 & 1/7  \\
+          0 & 1 & 0 & -1/3 & 1/3 & -1/3  \\
+          0 & 0 & 1 & 5/42 & 1/42 & -2/21  
+      \end{array} \right] 
+      \Rightarrow
+      \\
+        &\Rightarrow C_\B = \begin{bmatrix}
+        1/14 & 3/14 & 1/7  \\
+        -1/3 & 1/3 & -1/3  \\
+        5/42 & 1/42 & -2/21
+      \end{bmatrix}
+    \end{aligned}
+    \\
+    &X' = C_\B X = \begin{bmatrix}
+      1/14 & 3/14 & 1/7  \\
+      -1/3 & 1/3 & -1/3  \\
+      5/42 & 1/42 & -2/21
+    \end{bmatrix} 
+    \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+    = 
+    \begin{bmatrix} 13/14 \\ -2/3 \\ -5/42 \end{bmatrix}
+    \\
+    &X = P_\B X' = \begin{bmatrix}
+      1 & -1 & 5 \\ 
+      3 &  1 & 1 \\ 
+      2 & -1 & -4 
+    \end{bmatrix} 
+    \begin{bmatrix} 13/14 \\ -2/3 \\ -5/42 \end{bmatrix}
+    = 
+    \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+  \end{align}
+\item $\B = \bigl\{ [1,0,1]^t, [1,2,3]^t, [1,1,1]^t  \bigr\}$.\par
+  \begin{align}
+    &P_\B = [\B_1, \B_2, \B_3] = \begin{bmatrix}
+      1 & 1 & 1 \\ 
+      0 & 2 & 1 \\ 
+      1 & 3 & 1 
+    \end{bmatrix}
+    \\
+    &\begin{aligned}
+      P_B &\rightarrow
+      \left[ \begin{array}{ccc|ccc}
+          1 & 1 & 1 & 1 & 0 & 0 \\
+          0 & 2 & 1 & 0 & 1 & 0 \\
+          1 & 3 & 1 & 0 & 0 & 1
+      \end{array} \right]
+      \sim
+      \left[ \begin{array}{ccc|ccc}
+          1 & 0 & 0 & 1/2  & -1 & 1/2  \\
+          0 & 1 & 0 & -1/2 & 0  & 1/2  \\
+          0 & 0 & 1 & 1    & 1  & -1 
+      \end{array} \right] 
+      \Rightarrow
+      \\
+        &\Rightarrow C_\B = \begin{bmatrix}
+        1/2  & -1 & 1/2 \\
+        -1/2 & 0  & 1/2 \\
+        1    & 1  & -1 
+      \end{bmatrix}
+    \end{aligned}
+    \\
+    &X' = C_\B X = \begin{bmatrix}
+      1/2  & -1 & 1/2 \\
+      -1/2 & 0  & 1/2 \\
+      1    & 1  & -1 
+    \end{bmatrix} 
+    \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+    = 
+    \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}
+    \\
+    &X = P_\B X' = \begin{bmatrix}
+      1 & 1 & 1 \\ 
+      0 & 2 & 1 \\ 
+      1 & 3 & 1 
+    \end{bmatrix} 
+    \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}
+    = 
+    \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+  \end{align}
+\end{alphabetize}
+\newpage
+
+\problem*[Ex. 3.120]{}
+In (a)-(c) of this exercise, you are given a $2 \times 3$, rank 2 matrix $A$.
+In each part find a nonzero vector $X$ in the nullspace of $A$.
+Use $\B = \bigl\{ [1,0,0]^t, [0,1,0]^t, X \bigr\}$ as an ordered basis for $\R^3$,
+and $\overline{\B} = \bigl\{ A_1, A_2 \bigr\}$ as an ordered basis for $\R^2$,
+where $A_1$ and $A_2$ are the first two columns of $A$.
+Compute the matrix $M$ of $T_A \colon \R^3 \to \R^2$ with respect to these bases.
+You should find that in each case $M$ is the matrix from the formula (3.37): 
+\[
+  M = C_{\overline{\B}} A P_\B = 
+  \begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0
+  \end{bmatrix}
+\]
+
+\begin{alphabetize}
+\item $A = \begin{bmatrix}
+    1 & -3 & 6 \\
+    2 & -1 & 5
+  \end{bmatrix}$.\par
+  \textbf{Solution.} $X$ can be found as a solution to the augmented matrix
+  \begin{equation}
+    A =
+    \left[ \begin{array}{ccc|c}
+      1 & -3 & 6 & 0 \\
+      2 & -1 & 5 & 0
+    \end{array}\right]
+    \sim
+    \left[\begin{array}{ccc|c}
+      1 & 0 & 9/5  & 0 \\
+      0 & 1 & -7/5 & 0
+    \end{array}\right]
+    \;\Rightarrow\; X = \begin{bmatrix} -9 \\ 7 \\ 5 \end{bmatrix}
+  \end{equation}
+  Then the bases are, by construction,
+  $\B = 
+  \left\{
+    \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix},
+    \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix},
+    \begin{bmatrix} -9 \\ 7 \\ 5 \end{bmatrix}
+  \right\},\;
+  \overline{\B} = 
+  \left\{
+    \begin{bmatrix} 1 \\ 2 \end{bmatrix},
+    \begin{bmatrix} -3 \\ -1 \end{bmatrix}
+  \right\}$.
+  \begin{equation}
+    P_\B = 
+    \begin{bmatrix} 
+      1 & 0 & -9 \\
+      0 & 1 & 7 \\
+      0 & 0 & 5 
+    \end{bmatrix},\;
+    C_\oB = 
+    \begin{bmatrix} 
+      1 & -3 \\
+      2 & -1
+    \end{bmatrix}^{-1}
+    =
+    \begin{bmatrix} 
+      -1/5 & 3/5 \\
+      -2/5 & 1/5
+    \end{bmatrix}
+  \end{equation}
+  The matrix $M$ is then computed as 
+  \begin{equation}
+    \begin{aligned}
+      C_\oB A P_\B 
+      &= 
+      \begin{bmatrix} 
+        -1/5 & 3/5 \\
+        -2/5 & 1/5
+      \end{bmatrix}
+      \begin{bmatrix}
+        1 & -3 & 6 \\
+        2 & -1 & 5
+      \end{bmatrix}
+      \begin{bmatrix} 
+        1 & 0 & -9 \\
+        0 & 1 & 7 \\
+        0 & 0 & 5 
+      \end{bmatrix} 
+      \\&=
+      \begin{bmatrix} 
+        -1/5 & 3/5 \\
+        -2/5 & 1/5
+      \end{bmatrix}
+      \begin{bmatrix}
+        1 & -3 & 0 \\
+        2 & -1 & 0
+      \end{bmatrix}
+      \\&=
+      \begin{bmatrix} 
+        1 & 0 & 0 \\
+        0 & 1 & 0
+      \end{bmatrix}
+    \end{aligned}
+  \end{equation}
+  \qed
+
+\item $A = \begin{bmatrix}
+    1 & 1 & 1 \\
+    2 & 1 & 1
+  \end{bmatrix}$.\par
+  \textbf{Solution.} $X$ can be found as a solution to the augmented matrix
+  \begin{equation}
+    A =
+    \left[ \begin{array}{ccc|c}
+        1 & 1 & 1 & 0 \\
+        2 & 1 & 1 & 0
+    \end{array}\right]
+    \sim
+    \left[\begin{array}{ccc|c}
+        1 & 0 & 0 & 0 \\
+        0 & 1 & 1 & 0
+    \end{array}\right]
+    \;\Rightarrow\; X = \begin{bmatrix} 0 \\ -1 \\ 1 \end{bmatrix}
+  \end{equation}
+  Then the bases are, by construction,
+  $\B = 
+  \left\{
+    \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix},
+    \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix},
+    \begin{bmatrix} 0 \\ -1 \\ 1 \end{bmatrix}
+  \right\},\;
+  \overline{\B} = 
+  \left\{
+    \begin{bmatrix} 1 \\ 2 \end{bmatrix},
+    \begin{bmatrix} 1 \\ 1 \end{bmatrix}
+  \right\}$.
+  \begin{equation}
+    P_\B = 
+    \begin{bmatrix} 
+      1 & 0 & 0 \\
+      0 & 1 & -1 \\
+      0 & 0 & 1
+    \end{bmatrix},\;
+    C_\oB = 
+    \begin{bmatrix} 
+      1 & 1 \\
+      2 & 1
+    \end{bmatrix}^{-1}
+    =
+    \begin{bmatrix} 
+      -1 & 1 \\
+      2 & -1
+    \end{bmatrix}
+  \end{equation}
+  The matrix $M$ is then computed as 
+  \begin{equation}
+    \begin{aligned}
+      C_\oB A P_\B 
+      &= 
+      \begin{bmatrix} 
+        -1 & 1 \\
+        2 & -1
+      \end{bmatrix}
+      \begin{bmatrix}
+        1 & 1 & 1 \\
+        2 & 1 & 1
+      \end{bmatrix}
+      \begin{bmatrix} 
+        1 & 0 & 0 \\
+        0 & 1 & -1 \\
+        0 & 0 & 1
+      \end{bmatrix} 
+      \\&=
+      \begin{bmatrix} 
+        -1 & 1 \\
+        2 & -1
+      \end{bmatrix}
+      \begin{bmatrix}
+        1 & 1 & 0 \\
+        2 & 1 & 0
+      \end{bmatrix}
+      \\&=
+      \begin{bmatrix} 
+        1 & 0 & 0 \\
+        0 & 1 & 0
+      \end{bmatrix}
+    \end{aligned}
+  \end{equation}
+  \qed
+
+\item $A = \begin{bmatrix}
+    1 & 2 & 3 \\
+    4 & 5 & 6
+  \end{bmatrix}$
+  \textbf{Solution.} $X$ can be found as a solution to the augmented matrix
+  \begin{equation}
+    A =
+    \left[ \begin{array}{ccc|c}
+        1 & 2 & 3 & 0 \\
+        4 & 5 & 6 & 0
+    \end{array}\right]
+    \sim
+    \left[\begin{array}{ccc|c}
+        1 & 0 & -1 & 0 \\
+        0 & 1 & 2  & 0
+    \end{array}\right]
+    \;\Rightarrow\; X = \begin{bmatrix} 1 \\ -2 \\ 1 \end{bmatrix}
+  \end{equation}
+  Then the bases are, by construction,
+  $\B = 
+  \left\{
+    \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix},
+    \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix},
+    \begin{bmatrix} 1 \\ -2 \\ 1 \end{bmatrix}
+  \right\},\;
+  \overline{\B} = 
+  \left\{
+    \begin{bmatrix} 1 \\ 4 \end{bmatrix},
+    \begin{bmatrix} 2 \\ 5 \end{bmatrix}
+  \right\}$.
+  \begin{equation}
+    P_\B = 
+    \begin{bmatrix} 
+      1 & 0 & 1 \\
+      0 & 1 & -2 \\
+      0 & 0 & 1
+    \end{bmatrix},\;
+    C_\oB = 
+    \begin{bmatrix} 
+      1 & 2 \\
+      4 & 5
+    \end{bmatrix}^{-1}
+    =
+    \begin{bmatrix} 
+      -5/3 & 2/3 \\
+      4/3 & -1/3
+    \end{bmatrix}
+  \end{equation}
+  The matrix $M$ is then computed as 
+  \begin{equation}
+    \begin{aligned}
+      C_\oB A P_\B 
+      &= 
+      \begin{bmatrix} 
+        -5/3 & 2/3 \\
+        4/3 & -1/3
+      \end{bmatrix}
+      \begin{bmatrix}
+        1 & 2 & 3 \\
+        4 & 5 & 6
+      \end{bmatrix}
+      \begin{bmatrix} 
+        1 & 0 & 1 \\
+        0 & 1 & -2 \\
+        0 & 0 & 1
+      \end{bmatrix} 
+      \\&=
+      \begin{bmatrix} 
+        -5/3 & 2/3 \\
+        4/3 & -1/3
+      \end{bmatrix}
+      \begin{bmatrix}
+        1 & 2 & 0 \\
+        4 & 5 & 0
+      \end{bmatrix}
+      \\&=
+      \begin{bmatrix} 
+        1 & 0 & 0 \\
+        0 & 1 & 0
+      \end{bmatrix}
+    \end{aligned}
+  \end{equation}
+  \qed
+\end{alphabetize}
+\newpage
+
+\problem*[Ex. 3.130]{}
+Compute the matrix $M$ with respect to the standard ordered basis of $\mathcal{P}_2$ 
+for linear transformation $L \colon \mathcal{P}_2 \to \mathcal{P}_2$, where:
+\begin{alphabetize}
+\skipto{a}
+\item $L(y) = y'$\par
+\textbf{Solution.}
+It is easy to see how $L$ transforms the standard ordered basis vectors:
+\begin{equation}
+  \begin{aligned}
+    \B &= \{b_0, b_1, b_2\} = \{1, x, x^2\} = 
+    \left\{
+      \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix},
+      \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix},
+      \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}
+    \right\}
+    \\
+    L(\B) &= \{L(b_0), L(b_1), L(b_2)\} = \{L(1), L(x), L(x^2)\} =
+    \left\{
+      \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix},
+      \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix},
+      \begin{bmatrix} 0 \\ 2 \\ 0 \end{bmatrix}
+    \right\}
+  \end{aligned}
+\end{equation}
+Now, the matrix $M$ is defined by the equality
+\begin{equation}
+  M [p]_\B = [L(p)]_\B, \quad
+  \forall p \in \mathcal{P}^2
+\end{equation}
+By extension
+\begin{equation}
+  \begin{aligned}
+    M [b_0 + b_1 + b_2]_\B 
+    &= [L(b_0) + L(b_1) + L(b_2)]_\B 
+    \\
+    M \begin{bmatrix} 
+      1 & 0 & 0 \\ 
+      0 & 1 & 0 \\ 
+      0 & 0 & 1 
+    \end{bmatrix}
+    &= \begin{bmatrix} 
+      0 & 1 & 0 \\ 
+      0 & 0 & 2 \\ 
+      0 & 0 & 0
+    \end{bmatrix} 
+    \;\Rightarrow\;
+    \boxed{M = \begin{bmatrix} 
+      0 & 1 & 0 \\ 
+      0 & 0 & 2 \\ 
+      0 & 0 & 0
+    \end{bmatrix}}
+  \end{aligned}
+\end{equation}
+
+\skipto{d}
+\item $L(y) = y' + 3y$\par
+\textbf{Solution.}
+It is easy to see how $L$ transforms the standard ordered basis vectors:
+\begin{equation}
+  \begin{aligned}
+    \B &= \{b_0, b_1, b_2\} = \{1, x, x^2\} = 
+    \left\{
+      \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix},
+      \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix},
+      \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}
+    \right\}
+    \\
+    L(\B) &= \{L(b_0), L(b_1), L(b_2)\} = \{L(1), L(x), L(x^2)\} =
+    \left\{
+      \begin{bmatrix} 3 \\ 0 \\ 0 \end{bmatrix},
+      \begin{bmatrix} 1 \\ 3 \\ 0 \end{bmatrix},
+      \begin{bmatrix} 0 \\ 2 \\ 3 \end{bmatrix}
+    \right\}
+  \end{aligned}
+\end{equation}
+Now, the matrix $M$ is defined by the equality
+\begin{equation}
+  M [p]_\B = [L(p)]_\B, \quad
+  \forall p \in \mathcal{P}^2
+\end{equation}
+By extension
+\begin{equation}
+  \begin{aligned}
+    M [b_0 + b_1 + b_2]_\B 
+    &= [L(b_0) + L(b_1) + L(b_2)]_\B 
+    \\
+    M \begin{bmatrix} 
+      1 & 0 & 0 \\ 
+      0 & 1 & 0 \\ 
+      0 & 0 & 1 
+    \end{bmatrix}
+    &= \begin{bmatrix} 
+      3 & 1 & 0 \\ 
+      0 & 3 & 2 \\ 
+      0 & 0 & 3
+    \end{bmatrix} 
+    \;\Rightarrow\;
+    \boxed{M = \begin{bmatrix} 
+      3 & 1 & 0 \\ 
+      0 & 3 & 2 \\ 
+      0 & 0 & 3
+    \end{bmatrix}}
+  \end{aligned}
+\end{equation}
+\end{alphabetize}
+\newpage
+
+\problem*[T/F 4.2]{}
+Let $A$ be a $3 \times 3$ matrix. Then $\det(5A) = 5\det(A)$.
+
+\textbf{False.} 
+The determinant of a $3 \times 3$ matrix identifies volume change which scales cubically, not linearly.
+\begin{equation}
+  \det\left( 5\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 1 \\
+  \end{bmatrix}\right)
+  = 125 \neq 5 =
+  5\det\left(\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 1 \\
+  \end{bmatrix}\right)
+\end{equation}
+
+\problem*[T/F 4.3]{}
+Let $A$ and $B$ be $3 \times 3$ matrices. Then $\det(A+B) = \det(A) + \det(B)$.
+
+\textbf{False.} No reason for such a property to exist.
+\begin{equation}
+  \det\left( \begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 1 \\
+  \end{bmatrix}
+  + \begin{bmatrix}
+    -1 & 0 & 0 \\
+    0 & 0 & 0 \\
+    0 & 0 & 0 \\
+  \end{bmatrix}\right)
+  = 0 \neq 1 =
+  \det\left(\begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 0 & 1 \\
+  \end{bmatrix}\right)
+  + \det\left(\begin{bmatrix}
+    -1 & 0 & 0 \\
+    0 & 0 & 0 \\
+    0 & 0 & 0 \\
+  \end{bmatrix}\right)
+\end{equation}
+\newpage
+
+\problem*[Ex. 4.1]{}
+Compute the following determinants
+\begin{alphabetize}
+\item $
+  \begin{vmatrix} 1 & 4 \\ -3 & 2 \end{vmatrix}
+  = 2 + 12 = 14
+  $
+
+\item $
+  \begin{vmatrix} 1 & 4 \\ 2 & 8 \end{vmatrix}
+  = 8 + 8 = 16
+  $
+
+\item $
+  \begin{vmatrix} 
+    2 & 0 & 1 \\ 
+    -1 & 1 & 1 \\ 
+    -2 & 2 & 2 \\ 
+  \end{vmatrix}
+  = 2(2 - 2) + 0(\dots) + 1(-2 + 2) = 0
+  $
+
+\skipto{g}
+\item $
+  \begin{vmatrix} 
+    1 & 0 & 1 \\ 
+    2 & 1 & 1 \\ 
+    3 & 2 & 1 \\ 
+  \end{vmatrix}
+  = 1(1 - 2) + 0(\dots) + 1(4 - 3) = 0
+  $
+\end{alphabetize}
+
+\problem*[Ex. 4.6 (a)]{}
+Prove that if all the entries of a $2 \times 2$ matrix are integers, 
+then its determinant must be an integer.
+
+\textbf{Proof.} For a general $2 \times 2$ matrix $A$ the determinant can be found as
+\begin{equation}
+  \det(A) = 
+  \det\left(\begin{bmatrix}
+    a & b \\ 
+    c & d
+  \end{bmatrix}\right)
+  = ad - bc
+\end{equation}
+Integers are closed under multiplication, hence 
+$a,b,c,d\in\Z \Rightarrow ad,bc\in\Z$. 
+Integers always have uniquely defined inverses, hence
+$bc\in\Z \Rightarrow -bc\in\Z$.
+Integers are also closed under addition, hence 
+$ad,-bc\in\Z \Rightarrow ad-bc\in\Z$. 
+\qed
+\end{document}
+

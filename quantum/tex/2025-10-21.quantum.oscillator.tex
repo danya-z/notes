@@ -1,0 +1,84 @@
+\documentclass{note}
+\usepackage{physics}
+
+\title{PHYS344. Oscillators}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Harmonic Oscillator}
+Eigenfunctions for a simple harmonic oscillator
+\begin{equation*}
+  \psi_n(x) = \frac{e^{-x^2/(2x_0^2)}}{(\sqrt{\pi}\, 2^n\, n!\, x_0)^{1/2}} H_n(x/x_0)
+  ,\quad x_0 = \left( \frac{\hbar}{n\omega} \right)^{1/2}
+\end{equation*}
+Where $H_n$ is the Hermite polynomial defined as
+\begin{equation*}
+  \begin{aligned}
+    H_n(y) 
+    &= (-1)^n e^{y^2} \cdot \frac{d^n e^{-y^2}}{dy^n} \\
+    H_0(y) 
+    &= (-1)^0 e^{y^2} e^{-y^2} 
+    = 1 \\
+    H_1(y) 
+    &= (-1)^1 e^{y^2} (-2y) e^{-y^2} 
+    = 2y \\
+    H_2(y) 
+    &= (-1)^2 e^{y^2} (4y^2 - 2) e^{-y^2} 
+    = 4y^2 - 2
+  \end{aligned}
+\end{equation*}
+These functions define $\psi_n$ in a way that guarantees \textbf{parity};
+every $\psi_n$ is either even or odd.
+
+\section{Half Harmonic Oscillator}
+Now, consider a Half Harmonic Oscillator (the particle cannot access $x < 0$).
+The differential equation remains the same, but we add the constraint 
+$x\in(-\infty, \infty) \to x\in[0, \infty)$. 
+This constraint forces our wavefunction to go to zero at $x = 0$, 
+much like in the case of the infinite potential well.
+
+Hence, our eigenfunctions take the form of such
+$\psi_n$ that $\psi_n(0) = 0$.
+Only odd $n$ satisfy this requirement, hence only odd eigenfunctions
+will contribute to the Half Harmonic Oscillator.
+
+\begin{tabular}{c|c|l|l|l}
+      & Title & $E_n,\; n\in\N$ & $E_0$ & $\Delta E$ \\
+  \hline
+  SHO & Simple Harmonic Oscillator 
+      & $[n \pm 1/2]\hbar\omega$
+      & $\frac{\hbar\omega}{2}$
+      & $\hbar\omega$ \\
+  \hline
+  HHO & Half Harmonic Oscillator 
+      & $[(2n + 1) \pm 1/2]\hbar\omega$
+      & $\frac{3\hbar\omega}{2}$
+      & $2\hbar\omega$ \\
+\end{tabular}
+
+Let's investigate the relationship between the wavefunctions of SHO and HHO.
+We know that $\psi_{\mt{HHO}} = a\psi_{\mt{SHO}}$, which allows us to draw some 
+parallels between the total probabilities of HHO and SHO as follows:
+\begin{equation*}
+  \begin{aligned}
+    \int_{-\infty}^{\infty} \abs{\psi_{\mt{SHO}}(x)}^2 dx &=
+      2\int_{0}^{\infty} \abs{\psi_{\mt{SHO}}(x)}^2 dx = 1 
+      \\
+    \int_{0}^{\infty} \abs{\psi_{\mt{HHO}}(x)}^2 dx &= 
+      a^2\int_{0}^{\infty} \abs{\psi_{\mt{SHO}}(x)}^2 dx = 1
+  \end{aligned}
+\end{equation*}
+From which we get
+\begin{equation*}
+  \begin{aligned}
+    a^2\int_{0}^{\infty} \abs{\psi_{\mt{SHO}}(x)}^2 dx &=
+    2\int_{0}^{\infty} \abs{\psi_{\mt{SHO}}(x)}^2 dx
+    \\
+    a &= \sqrt2 
+    \;\Rightarrow\;
+    \boxed{\psi_{\mt{HHO}} = \sqrt{2}\psi_{\mt{SHO}}}
+  \end{aligned}
+\end{equation*}
+
+\end{document}

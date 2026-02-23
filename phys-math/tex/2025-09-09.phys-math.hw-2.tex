@@ -1,0 +1,368 @@
+\documentclass{problemset}
+\usepackage{physics}
+
+\title{PHYS306. Homework 2}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{Relativistic Kinetic Energy}
+The relativistic kinetic energy $T$ of a particle is given by;
+\begin{equation}
+  T = (\gamma-1)m_0c^2
+\end{equation}
+Where $m_0$ is the particle's rest mass, $\gamma=(1-\beta^2)^{-1/2}$ and $\beta = v/c$.
+\begin{alphabetize}
+  \item Find the series expansion for $(\gamma-1)$.
+  \item Use the Ratio Test to find the interval of convergence.
+  \item Given that $\beta$ is measured, what classic constant is being altered?
+  \item To the 1st order correction, if $\beta=0.1$, how much is the classical constant altered?
+  \item Check the size of the next order term and the reasonableness of dropping this term.
+\end{alphabetize}
+
+\solution
+\textbf{(a)}
+To approximate $(1-\beta^2)^{-1/2} - 1$ around $\beta=0$
+we will use the binomial series, 
+which is the MacLaurin series for the general equation $(1+x)^{\alpha}$:
+\begin{equation}
+  (1+x)^\alpha = 
+  1 + \alpha x + \frac{\alpha(\alpha-1)}{2!}x^2 + \dots =
+  \sum_{k=1}^\infty\binom{\alpha}{k}x^k 
+\end{equation}
+Deriving the binomial series is easier in one's head then on paper, hence I will not be deriving it here.
+Substituting $-\beta^2$ for $x$ and $-1/2$ for $\alpha$ (both are valid substitutions),
+our approximation is:
+\begin{equation}
+  (1-\beta^2)^{-1/2} - 1 = 
+  \boxed{\sum_{k=1}^\infty \binom{-1/2}{k}(-\beta^2)^k} =
+  \frac{1}{2}\beta^2 + \frac{3}{8}\beta^4 + \dots
+\end{equation}
+
+\textbf{(b)}
+To find the interval of convergence, we will use the Ratio Test:
+\begin{equation}
+  \lim_{k\to\infty} \frac{a_{k+1}}{a_{k}} =
+  \lim_{k\to\infty} \frac{\binom{-1/2}{k+1}(-\beta^2)^{k+1}}{\binom{-1/2}{k}(-\beta^2)^k} = 
+  \lim_{k\to\infty} \frac{(-1/2-k)}{k+1}(-\beta^2) = 
+  \lim_{k\to\infty} \frac{k+1/2}{k+1}\beta^2 = 
+  \beta^2
+\end{equation}
+Our results are inconclusive for $\beta^2 = 1$, but our function is undefined at that point anyway,
+so the ultimate interval of convergence is $\beta^2\in(-1,1)\Rightarrow\boxed{\beta\in(-1,1)}$.
+
+\textbf{(c)}
+I do not understand this question. 
+In some sense $c$ is being altered, since we are measuring it indirectly via $c = v/\beta$. 
+This way any detected uncertainty in $v$ and $\beta$ will in turn "alter" $c$, 
+but I find that way of thinking about constants and measurements somewhat
+unproductive and unsatisfying. \par
+A "classically constant" mass is usually "altered" in relativistic conditions,
+but it does not matter whether $\beta$ is measured or not;
+hence mass is not the appropriate answer. Same can be said about energy.
+
+\textbf{(d)}
+Assuming we talk about the alteration of mass due to relativistic effects
+$\bigl(m=(\gamma-1)m_0\bigr)$;
+\begin{equation}
+  \frac{m}{m_0} = (1-\beta^2)^{-1/2} - 1
+  \approx \frac{1}{2}\beta^2
+  \quad\xRightarrow{\beta=0.1}\quad
+  \frac{m}{m_0} \approx \boxed{0.005}
+\end{equation}
+
+\textbf{(e)}
+Approximating to the second term we get
+\begin{equation}
+  \frac{m}{m_0}
+  \approx \frac{1}{2}\beta^2 + \frac{3}{8}\beta^4
+  \quad\xRightarrow{\beta=0.1}\quad
+  \frac{m}{m_0} \approx 0.0050375
+\end{equation}
+The $\Delta$ is in the order of $10^{-5}$, and it will only get smaller from here. 
+Depending on our calculation, we might care about $10^{-5}$ change in mass, 
+but even that is usually not the case. 
+For such a small $\beta$, \underline{the second term can be safely dropped}.
+\newpage
+\problem{L'Hopital's Rule}
+\begin{alphabetize}
+\item Show that $\lim_{(x\to\infty)}x^ne^{-x}=0$ for $n>0$ assuming $n\in\N$, and assuming $n\in\R$
+\item Use L'Hopital's Rule to show that the growth of $\ln(x)$ is weaker than any positive power $x^p$.
+  In other words, show that $\lim_{(x\to\infty)}\ln(x)/x^p=0$ for any rational $p>0$.
+\end{alphabetize}
+
+\solution 
+\textbf{(a)}
+To find $f = \lim_{(x\to\infty)}x^ne^{-x}$ for any $n\in\N$, 
+we can apply L'Hopital's Rule $n$ times. 
+It is applicable, since $x^n$, $e^x$, and all of their first $n$ derivatives 
+approach $\infty$ for $x\to\infty$.
+\begin{equation}
+  \boxed{
+  \lim_{x\to\infty} \frac{x^n}{e^x} = 
+  \lim_{x\to\infty} \frac{nx^{(n-1)}}{e^x} = 
+  \lim_{x\to\infty} \frac{n(n-1)x^{(n-2)}}{e^x} = 
+  \dots =
+  \lim_{x\to\infty} \frac{n!}{e^x} = 
+  0}
+\end{equation}
+The same relation for $n\in\R$ is easy to show via the squeeze theorem:\par
+Consider a function $f = \lim_{(x\to\infty)}x^ne^{-x}$ such that $n\in\R$ and $n>0$.
+There always exists $n_0\in\N$ such that $n < n_0$. 
+Then, for positive values of $x$
+\begin{equation}
+  \begin{gathered}
+  0 \leq \frac{x^n}{e^x} 
+    \leq \frac{x^{n_0}}{e^x} \quad\Rightarrow\quad
+  0 \leq \lim_{x\to\infty} \frac{x^n}{e^x} 
+    \leq \lim_{x\to\infty} \frac{x^{n_0}}{e^x} \quad\Rightarrow\quad
+  0 \leq \lim_{x\to\infty} \frac{x^n}{e^x} 
+    \leq 0 \\
+  \boxed{\lim_{x\to\infty} \frac{x^n}{e^x} = 0}
+  \end{gathered}
+\end{equation}
+"But what about the negative values of $x$"?
+Since we are looking at the limit as $x\to\infty$, the function can 
+behave in any way shape or form under some set threshold;
+that behaviour will not affect the limit.
+
+\textbf{(b)}
+To show that $\ln(x)$ grows slower then any $x^p$ ($p\in\R, p > 0$),
+we will just evaluate the limit using L'Hopital's rule:
+\begin{equation}
+  \boxed{
+  \lim_{x\to\infty} \frac{\ln(x)}{x^p} = 
+  \lim_{x\to\infty} \frac{1}{px^p} = 0}
+\end{equation}
+Applying the rule was appropriate, since both the numerator 
+and the denominator where approaching infinity.
+\newpage
+\problem{Exponential Limits}
+Is the limit expression (\ref{eq:definition-exponent-through-limit}) 
+still true after differentiation?
+\begin{equation}
+  e^x=\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n 
+  \label{eq:definition-exponent-through-limit}
+\end{equation}
+\solution 
+After differentiating the expression (\ref{eq:definition-exponent-through-limit}),
+the left side remains the same; hence we only need to show that the right side is the same:
+\begin{equation}
+\begin{aligned}
+  \left(\lim_{n\to\infty} \left(1+\frac{x}{n}\right)^n\right)' =
+  \lim_{n\to\infty} \left(\left(1+\frac{x}{n}\right)^n\right)' =
+  \lim_{n\to\infty} \left(1+\frac{x}{n}\right)^{n-1}
+\end{aligned}
+\end{equation}
+To check if this limit the same as (\ref{eq:definition-exponent-through-limit})
+lets look at the ratio:
+\begin{equation}
+  \lim_{n\to\infty} 
+  \frac{\left(1+\frac{x}{n}\right)^n}{\left(1+\frac{x}{n}\right)^{n-1}} =
+  \lim_{n\to\infty} 
+  \left(1+\frac{x}{n}\right) =
+  1
+\end{equation}
+The ratio is $1$, which means the limits are the same;
+hence \ul{both sides of our equation stand the test of differentiation!}
+I understand that this is very much "physics-level math", 
+but for our purposes this proof should be enough. At least I hope so.
+\newpage
+\problem{Maximum of a Function}
+In the famous "Sooner" land rush a participant had a length $L$ of barbed wire 
+with the goal of fencing in the largest rectangular shaped piece of land possible. 
+For a rectangle of general aspect ratio compute the area of the shape 
+and then find the aspect ratio achieving the largest area. 
+Would the Sooner have more land, had they used a circular shape instead?
+\solution 
+For a rectangle with a perimeter $L=2(a+b)$ and an aspect ratio $\alpha=a/b$,
+the sides are 
+\begin{equation}
+  a = \frac{\alpha L}{2(\alpha+1)},\;
+  b = \frac{L}{2(\alpha+1)}
+\end{equation}
+Then, the area of the rectangle is 
+\begin{equation}
+  S = ab =
+  \frac{\alpha L}{2(\alpha+1)}\cdot
+  \frac{L}{2(\alpha+1)} = 
+  \frac{L^2}{4}\cdot\frac{\alpha}{(\alpha+1)^2}
+\end{equation}
+To maximize the area, let's take the derivative!
+\begin{equation}
+  \frac{dS}{d\alpha} =
+  \frac{L^2}{4}\cdot
+  \frac{(\alpha+1)^2 - 2\alpha(\alpha+1)}{(\alpha+1)^4} =
+  \frac{L^2}{4}\cdot
+  \frac{1-\alpha^2}{(\alpha+1)^4}
+\end{equation}
+From this we can see that our function $S(\alpha)$ is increasing 
+for $\alpha\in(0,1)$, and decreasing for $\alpha\in(1,\infty)$.
+The $\alpha$ that maximizes the function $S$ is then $1$:
+\begin{equation}
+  \boxed{S_\mt{max} = L^2/16}
+\end{equation}
+For a circular shape, the area would be 
+\begin{equation}
+  \boxed{S_\mt{max}^* = L^2/4\pi>S_\mt{max}}
+\end{equation}
+\newpage
+\problem{Magnetic Moment}
+A magnetic moment $\vec{\mu}$ in a field $\vec{h}$ has energy:
+\begin{equation}
+\begin{aligned}
+  E_+ &= -\mu h && \text{When the moment is \textbf{parallel} to the field} \\
+  E_- &= +\mu h && \text{When the moment is \textbf{anti-parallel} to the field} 
+\end{aligned}
+\label{eq:energy-moment}
+\end{equation}
+At some absolute temperature $T$, the probabilities of finding $\vec{\mu}$ 
+in a given state follow the relation:
+\begin{equation}
+  \frac{P_+}{P_-} = \frac{\exp(-E_+/T)}{\exp(-E_-/T)}
+  \label{eq:moment-state-probabilites}
+\end{equation}
+\begin{alphabetize}
+\item Evaluate the absolute probabilities for the two orientations.
+\item Show that the average magnetic moment along the field is 
+  \begin{equation}
+    m = \mu \tanh(\mu h/T)
+    \label{eq:average-moment}
+  \end{equation}
+\item Sketch $m(T)$ at some fixed $h$.
+\item What happens to $m$ at $h=0$?
+\item Find $\frac{dm}{dh}$ at $h=0$ (the magnetic susceptibility) as a function of $T$.
+\end{alphabetize}
+\solution 
+\textbf{(a)}
+Before solving for the probabilities, it seems that we can simplify (\ref{eq:moment-state-probabilites}),
+which might make our job a whole lot easier:
+\begin{equation}
+  \frac{P_+}{P_-} 
+  = \frac{\exp(-E_+/T)}{\exp(-E_-/T)}
+  = \exp\bigl((-E_+/T)-(-E_-/T)\bigr)
+  = \exp(2\mu h/T)
+  = e^{2\mu h/T}
+  \label{eq:moment-state-probabilites-simplified}
+\end{equation}
+Using (\ref{eq:moment-state-probabilites-simplified}) and the fact that the total probability 
+$P_++P_-=1$, we can construct a system:
+\begin{equation}
+\begin{cases}
+  \frac{P_+}{P_-} = e^{2\mu h/T} \\
+  P_++P_- = 1
+\end{cases}
+\end{equation}
+From which we can find the probabilities:
+\begin{equation}
+\boxed{\begin{cases}
+  P_- = \frac{1}{1+\exp(2\mu h/T)}\\
+  P_+ = \frac{\exp(2\mu h/T)}{1+\exp(2\mu h/T)}
+\end{cases}}
+\label{eq:moment-state-probabilites-defined}
+\end{equation}
+
+\textbf{(b)}
+We can define the average momentum as follows:
+\begin{equation}
+  m = (+\mu P_+) + (-\mu P_-)
+\end{equation}
+Plugging in (\ref{eq:moment-state-probabilites-defined}) into this definition:
+\begin{equation}
+  m = +\mu \left(\frac{e^{2\mu h/T}}{1+e^{2\mu h/T}}\right) - \mu \left(\frac{1}{1+e^{2\mu h/T}}\right) 
+  = \mu\cdot\frac{e^{2\mu h/T} - 1}{e^{2\mu h/T} + 1}
+  = \boxed{\mu\tanh(\mu h/T)}
+\end{equation}
+
+\textbf{(c)}
+Sketching $m(T)$ we get this general shape (an inside-out s-curve):\par
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.9\textwidth]{hw-2.sketch.tanh}
+\end{figure}
+Different $h$ will scale this curve left-to-right. 
+Meaning 2x increase in $h$ will stretch the sketch such that a point $(a,b)$
+will end up at $(2a,b)$.
+
+\textbf{(d)}
+At $h=0$, the average moment is 
+\begin{equation}
+  \boxed{m=\mu\tanh(0)=0}
+\end{equation}
+
+\textbf{(e)}
+Deriving $m(h)$ is fairly straightforward (chain rule and hyperbolic trig.):
+\begin{equation}
+  \frac{dm}{dh} 
+  = \frac{\mu^2}{T} \left(1-\tanh^2{\mu h/T}\right)
+\end{equation}
+Since $\tanh(0) = 0$, at $h = 0$ our derivative is
+\begin{equation}
+  \boxed{\frac{dm}{dh}(0) = \frac{\mu^2}{T}}
+\end{equation}
+\newpage
+\problem{Derivatives}
+\begin{alphabetize}
+\item Sketch and locate the maxima and minima of $f(x)=(x^2-5x+6)e^{-x}$.
+\item Find the first and second derivatives of $f(x)=e^{x/(1-x)}$ at the origin.
+\end{alphabetize}
+\solution 
+\textbf{(a)}
+To aid us with sketching, let's look at the derivative
+\begin{equation}
+  f'(x) 
+  = \left(\frac{x^2-5x+6}{e^x}\right)' 
+  = \frac{(2x-5)e^x - (x^2-5x+6)e^x}{e^{2x}}
+  = \frac{-x^2+7x-11}{e^x}
+\end{equation}
+Solving the quadratic equation $-x^2+7x-11$, we identify the following change pattern:\par
+\begin{enumerate}
+  \item The function decreases $x\in(-\infty, \frac{7-\sqrt{5}}{2})$, local min at $\frac{7-\sqrt{5}}{2}$
+  \item The function increases $x\in(\frac{7-\sqrt{5}}{2},\frac{7+\sqrt{5}}{2})$, local max at $\frac{7+\sqrt{5}}{2}$
+  \item The function decreases $x\in(\frac{7+\sqrt{5}}{2},\infty)$
+\end{enumerate}
+Some additional things of note:
+\begin{gather}
+  \lim_{x\to\infty}f(x) = \lim_{x\to\infty}\frac{x^2-5x+6}{e^x} = +0
+  \label{eq:f-to-plus-infty}\\
+  \lim_{x\to-\infty}f(x) = \lim_{x\to-\infty}\frac{x^2-5x+6}{e^x} = \infty
+  \label{eq:f-to-minus-infty}\\
+  f\left(\frac{7-\sqrt{5}}{2}\right) = 
+  \frac{(49+5-14\sqrt5)-10(7-\sqrt5)+24}{4e^{(7-\sqrt5)/2}}=
+  \frac{2-\sqrt5}{e^{(7-\sqrt5)/2}} < 0
+  \label{eq:f-of-min}
+\end{gather}
+Equations (\ref{eq:f-to-plus-infty}) and (\ref{eq:f-to-minus-infty}) 
+help us sketch the behaviour of $f$ for very large values.
+Equation (\ref{eq:f-to-minus-infty}) establishes the absolute maximum.
+Equation (\ref{eq:f-of-min}) demonstrates that the local minimum 
+($x=\frac{7-\sqrt{5}}{2}$) we found is in fact the absolute minimum 
+(its value is smaller than that at infinity).
+
+Now onto some actual sketching:\par
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.33\textwidth]{hw-2.sketch.function-6}
+\end{figure}
+
+\textbf{(b)}
+Taking the first derivative of $f=e^{x/(1-x)}$ is just applying the chain rule:
+\begin{equation}
+  f'(x) 
+  = \left(e^{x/(1-x)}\right)'
+  = \frac{(1-x)-(-x)}{(1-x)^2}e^{x/(1-x)}
+  = \boxed{\frac{e^{x/(1-x)}}{(1-x)^2}}
+\end{equation}
+Which at $x=0$ is $1$.\par
+Taking the second derivative, we can use the results from the first one,
+especially where we will derive $e^{x/(1-x)}$ for the chain rule:
+\begin{equation}
+  f''(x) 
+  = \left(\frac{e^{x/(1-x)}}{(1-x)^2}\right)'
+  = \frac{
+    \frac{e^{x/(1-x)}}{(1-x)^2}(1-x)^2 - 
+    \bigl(-2(1-x)e^{x/(1-x)}\bigr)}{(1-x)^2}
+  = \boxed{\frac{e^{x/(1-x)}(3-x)}{(1-x)^2}}
+\end{equation}
+Which at $x=0$ is $3$.
+\end{document}

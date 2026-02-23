@@ -1,0 +1,37 @@
+\documentclass{problemset}
+\usepackage{physics}
+
+\title{PHYS306. Quiz 7}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{}
+Show that the following function satisfies the Cauchy-Riemann condition 
+\begin{equation}
+  F(z) = z^3 + z 
+\end{equation}
+\textit{Note: $z = x + iy$}
+
+\textbf{Solution.}
+Substituting $z$ into $F$ we obtain
+\begin{equation}
+  \begin{aligned}
+    F(z) 
+    &= (x + iy)^3 + (x + iy)
+    \\&= (x^3 + 3ix^2y - 3xy^2 - iy^3) + (x + iy)
+    \\&= \underbracket{(x^3 + x- 3xy^2)}_{U(x,y)} + i\underbracket{(3x^2y - y^3  + y)}_{V(x,y)}
+  \end{aligned}
+\end{equation}
+Now, we can find the partial derivatives:
+\begin{equation}
+  \boxed{
+  \begin{gathered}
+    U_x = 3x^2 + 1 - 3y^2 = V_y \\
+    U_y = -6xy = -V_x
+  \end{gathered}
+  }
+\end{equation}
+The functions satisfies the Cauchy-Riemann condition, hence $F(z)$ is complex differentiable.
+\end{document}
+

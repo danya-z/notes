@@ -1,0 +1,539 @@
+\documentclass{problemset}
+\usepackage{physics}
+\usepackage{arydshln}
+
+\title{PHYS306. Homework 6}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem[5.2.3]{}
+Solve for $x$ and $y$ given 
+\begin{equation*}
+  \frac{2+3i}{6+7i} + \frac{2}{x+iy} = 2 + 9i
+\end{equation*}
+\textbf{Solution.} By conjugating the denominators we obtain
+\begin{equation*}
+  \begin{aligned}
+    2 + 9i &= \frac{2+3i}{6+7i} + \frac{2}{x+iy} \\
+    &= \frac{(2+3i)(6-7i)}{(6+7i)(6-7i)} + \frac{2(x-iy)}{(x+iy)(x-iy)} \\
+    &= \frac{33 + 4i}{36 - 49} + \frac{2x-2yi}{x^2 - y^2} \\
+    &= \frac{-33}{13} + \frac{-4i}{13} + \frac{2x}{x^2 - y^2} + \frac{-2yi}{x^2 - y^2} \\ 
+    &= 
+    \left[\frac{-33}{13} + \frac{2x}{x^2 - y^2}\right] +
+    \left[\frac{-4}{13} - \frac{-2y}{x^2 - y^2}\right]i \\ 
+  \end{aligned}
+\end{equation*}
+From which we can express the real and complex parts of both sides as
+\begin{equation*}
+  \begin{cases}
+    2 = \frac{-33}{13} + \frac{2x}{x^2 - y^2} \\
+    9 = \frac{-4}{13} - \frac{-2y}{x^2 - y^2}
+  \end{cases}
+  \;\Rightarrow\;
+  \begin{cases}
+    \frac{2x}{x^2 - y^2} = 2 + \frac{33}{13} \\
+    \frac{2y}{x^2 - y^2} = \frac{-4}{13} - 9
+  \end{cases}
+  \;\Rightarrow\;
+  \begin{cases}
+    2x = \frac{59}{13}(x^2 - y^2) \\
+    2y = \frac{-121}{13}(x^2 - y^2)
+  \end{cases}
+\end{equation*}
+Utilizing the common factor $(x^2-y^2)$ we obtain
+\begin{equation*}
+  2x = \frac{59}{13} (x^2-y^2) 
+  = \frac{59}{13} \left( \frac{-13 \cdot 2y}{121} \right)
+  \quad\Rightarrow\quad
+  y = \frac{-121}{59}x
+\end{equation*}
+Any solution to the system has to obey this equation.
+Plugging it in the expressions for the real part we obtain
+\begin{equation*}
+  \begin{aligned}
+    2x &= \frac{59}{13}(x^2 - y^2) \\
+    2x &= \frac{59}{13}(x^2 - \frac{121^2}{59^2}x^2) \\
+    2x &= \frac{59}{13} \cdot \frac{-11160}{59^2} x^2 \\
+    x &= \frac{-5580}{767} x^2
+  \end{aligned}
+\end{equation*}
+There are only real solutions to this equation(-s):
+\begin{equation*}
+  (x,y) = \left(\frac{-767}{5580}, \frac{1573}{5580}\right)
+\end{equation*}
+\textit{Note: while $x=0$ is a solution to $x = \frac{-5580}{767} x^2$,
+it can only be a solution to the original equation if $y=0$, which is invalid,
+since $(x,y)=(0,0)$ is undefined under the original equation.}
+\newpage
+
+\problem[5.2.6]{}
+Prove algebraically that 
+\begin{gather}
+  \abs{\Re(z)} \leq \abs{z};\;
+  \abs{\Im(z)} \leq \abs{z}
+  \label{eq:real-imaginary-inequality} \\
+  \abs{z_1 + z_2}^2 = \abs{z_1}^2 + \abs{z_2}^2 + 2\Re(z_1z_2^*)
+  \label{eq:complex-square-sum} \\
+  \abs{z_1 + z_2} \leq \abs{z_1} + \abs{z_2}
+  \label{eq:complex-sum} \\
+  \abs{z_1z_2} = \abs{z_1}\abs{z_2}
+  \label{eq:complex-product}
+\end{gather}
+
+\textbf{Solution.}
+For convenience, let's denote $z_n = \Re(z_n) + i\Im(z_n) = a_n + ib_n$.
+
+Both equations (\ref{eq:real-imaginary-inequality})
+ultimately express the same idea: the side of a right triangle 
+is smaller than hypotenuse, which can be algebraically expressed as 
+\begin{equation}
+  \abs{z}^2 = \Re(z)^2 + \Im(z)^2
+  \;\Rightarrow\;
+  \begin{cases}
+    \abs{z}^2 \geq \Re(z)^2 \\
+    \abs{z}^2 \geq \Im(z)^2
+  \end{cases}
+  \;\Rightarrow\;
+  \begin{cases}
+    \abs{z} \geq \abs{\Re(z)} \\
+    \abs{z} \geq \abs{\Im(z)}
+  \end{cases}
+\end{equation}
+
+The (\ref{eq:complex-square-sum}) can be derived with brute force:
+\begin{equation}
+  \begin{aligned}
+    \abs{z_1+z_2}^2 &= \abs{a_1 + a_2 + i\bigl(b + b\bigr)}^2 \\
+    &= \bigl(a_1 + a_2\bigr)^2 + \bigl(b_1 + b_2\bigr)^2 \\
+    &= \bigl[a_1^2 + b_1^2\bigr] + \bigl[a_2^2 + b_2^2\bigr]
+      + 2\bigl[a_1a_2 + b_1b_2\bigr] \\
+    &= \abs{z_1}^2 + \abs{z_2}^2 + 2\Re(z_1z_2^*)
+  \end{aligned}
+\end{equation}
+\textit{Note: For the last substitution we used $\Re[z_1z_2^*] 
+= \Re[(a_1+ib_1)(a_2+ib_2)] 
+= \Re[a_1a_2 - i^2 b_1b_2 + i(\dots)] 
+= a_1a_2 + b_1b_2 
+= \Re(z_1)\Re(z_2) + \Im(z_1)\Im(z_2)$}.
+
+The (\ref{eq:complex-sum}) can be shown by directly expressing the absolute values:
+\begin{equation}
+  \begin{aligned}
+    \abs{z_1 + z_2} &\leq \abs{z_1} + \abs{z_2} \\
+    \sqrt{\bigl(a_1 + a_2\bigr)^2 + \bigl(b_1 + b_2\bigr)^2} 
+      &\leq \sqrt{a_1^2 + b_1^2} + \sqrt{a_2^2 + b_2^2} \\
+    \bigl(a_1 + a_2\bigr)^2 + \bigl(b_1 + b_2\bigr)^2
+      &\leq \left[\sqrt{a_1^2 + b_1^2} + \sqrt{a_2^2 + b_2^2}\right]^2 \\
+    \bigl(a_1 + a_2\bigr)^2 + \bigl(b_1 + b_2\bigr)^2
+      &\leq (a_1^2 + b_1^2) + 2\sqrt{(a_1^2 + b_1^2)(a_2^2 + b_2^2)} + (a_2^2 + b_2^2) \\
+    0 &\leq 2\sqrt{(a_1^2 + b_1^2)(a_2^2 + b_2^2)} \\
+  \end{aligned}
+\end{equation}
+
+The (\ref{eq:complex-product}) is proved in a similar way.
+\begin{equation}
+  \begin{aligned}
+    \abs{z_1z_2} &= \abs{z_1}\abs{z_2} \\
+    \abs{(a_1+ib_1)(a_2+ib_2)} &= \abs{a_1+ib_1}\abs{a_2+ib_2} \\
+    \abs{(a_1a_2-b_1b_2) + i(a_1b_2+a_2b_1)} &= \abs{a_1+ib_1}\abs{a_2+ib_2} \\
+    (a_1a_2-b_1b_2)^2 + (a_1b_2+a_2b_1)^2 &= (a_1^2+b_1^2)(a_2^2+b_2^2) \\
+    a_1^2a_2^2 + b_1^2b_2^2 + a_1^2b_2^2+a_2^2b_1^2 &=
+    a_1^2a_2^2 + b_1^2b_2^2 + a_1^2b_2^2+a_2^2b_1^2
+  \end{aligned}
+\end{equation}
+\newpage
+
+\problem[5.3.2]{}
+For the following pairs of numbers, give their polar form, 
+their complex conjugates, their moduli, product, the quotient $z_1/z_2$, and 
+the complex conjugate of the quotient.
+
+\begin{alphabetize}
+\item $z_1 = \frac{1+i}{\sqrt{2}};\quad z_2 = \sqrt{3} - i$.\par
+\textbf{Solution.}
+First, express $z_n$-s in their Cartesian form,
+and then convert $(x_n, y_n) \to (r_n, \phi_n)$:
+\begin{equation}
+  \begin{array}{c;{2pt/1pt}c}
+    z_1 = \frac{1+i}{\sqrt{2}} \;\Rightarrow\;
+    (x_1, y_1) = (\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2})
+    &
+    z_2 = \sqrt{3} - i \;\Rightarrow\;
+    (x_2, y_2) = (\sqrt{3}, -1)
+    \\[1.2ex]
+    r_1 = \sqrt{x^2 + y^2} = 1 &
+    r_2 = \sqrt{x^2 + y^2} = 2 
+    \\[1.2ex]
+    \phi_1 = \arctan(\frac{y}{x}) = \frac{\pi}{4} &
+    \phi_2 = \arctan(\frac{y}{x}) = \frac{-\pi}{6}
+    \\[1.2ex]
+    \boxed{z_1 = \left( 1, \frac{\pi}{4} \right)_{\substack{\text{Polar}}}} &
+    \boxed{z_2 = \left( 2, \frac{-\pi}{6} \right)_{\substack{\text{Polar}}}}
+  \end{array}
+\end{equation}
+Complex conjugates just flip the sign of $\Im(z)$, as follows:
+$\boxed{z_1^* = \frac{1-i}{\sqrt{2}};\; z_2^* = \sqrt{3} + i}$.\par
+The moduli are the same as $r$, hence 
+$\boxed{\abs{z_1} = r_1 = 1;\; \abs{z_2} = r_2 = 2}$.\par
+The product is then 
+\begin{equation}
+  z_1z_2 = 
+  \left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i\right)
+  \left(\sqrt{3} - i\right) =
+  \boxed{
+  \frac{\sqrt{2}(\sqrt{3} + 1)}{2} +
+  i\left[\frac{\sqrt{2}(\sqrt{3} - 1)}{2}\right]}
+\end{equation}
+The quotient is 
+\begin{equation}
+  \begin{aligned}
+    z_1/z_2 
+    = \frac{\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i}{\sqrt{3} - i}
+    &= \frac{\left(\frac{\sqrt{2}}{2} + \frac{\sqrt{2}}{2}i\right)\left(\sqrt{3} + i\right)}
+      {\left(\sqrt{3} - i\right)\left(\sqrt{3} + i\right)} \\
+    &= \frac{\frac{\sqrt{6}}{2} - \frac{\sqrt{2}}{2} + 
+      i\left[\frac{\sqrt{2}}{2} + \frac{\sqrt6}{2}\right]}{3 + 1} \\
+    &= \boxed{\frac{\sqrt{6} - \sqrt{2}}{8} + i\left(\frac{\sqrt6 + \sqrt{2}}{8}\right)}
+  \end{aligned}
+\end{equation}
+And the quotient's conjugate is 
+$\boxed{(z_1/z_2)^* = \frac{\sqrt{6} - \sqrt{2}}{8} - i\left(\frac{\sqrt6 + \sqrt{2}}{8}\right)}$.
+
+\item $z_1 = \frac{3+4i}{3-4i};\; z_2 = \left[\frac{1+2i}{1-3i}\right]^2$.\par
+\textbf{Solution.}
+First, let's convert the $z_1$ and $z_2$ into a more readable form:
+\begin{equation*}
+  \begin{aligned}
+    z_1 
+    &= \frac{3+4i}{3-4i}
+    = \frac{(3+4i)^2}{(3-4i)(3+4i)}
+    = \frac{9+24i-16}{9+16}
+    = \frac{-7}{25} + \frac{24i}{25} \\
+    z_2 
+    &= \left[\frac{1+2i}{1-3i}\right]^2
+    = \left[\frac{(1+2i)(1+3i)}{(1-3i)(1+3i)}\right]^2
+    = \left[\frac{(1-6+5i)}{1+9}\right]^2
+    = \left[\frac{-1}{2} + \frac{i}{2}\right]^2
+    = \frac{-i}{2}
+  \end{aligned}
+\end{equation*}
+
+Now, we can express $z_n$-s in their Cartesian form,
+and then convert $(x_n, y_n) \to (r_n, \phi_n)$:
+\begin{equation}
+  \begin{array}{c;{2pt/1pt}c}
+    z_1 = \frac{-7}{25} + \frac{24i}{25} \;\Rightarrow\;
+    (x_1, y_1) = \left(\frac{-7}{25}, \frac{24}{25}\right)
+    &
+    z_2 = \frac{-i}{2} \;\Rightarrow\;
+    (x_2, y_2) = \left(0, \frac{-1}{2} \right)
+    \\[1.2ex]
+    r_1 = \sqrt{x^2 + y^2} = \sqrt{\frac{7^2 + 24^2}{25^2}} = 1 &
+    r_2 = \sqrt{x^2 + y^2} = \frac{1}{2}
+    \\[1.2ex]
+    \phi_1 = \arctan(\frac{y}{x}) = \arctan(\frac{-24}{7}) &
+    \phi_2 = \frac{-\pi}{2} 
+    \\[1.2ex]
+    \boxed{z_1 = \left( 1, \arctan(\frac{-24}{7}) \right)_{\substack{\text{Polar}}}} &
+    \boxed{z_2 = \left(\frac{1}{2}, \frac{-\pi}{2} \right)_{\substack{\text{Polar}}}}
+  \end{array}
+\end{equation}
+Complex conjugates just flip the sign of $\Im(z)$, as follows:
+$\boxed{z_1^* = \frac{-7}{25} - \frac{24i}{25};\; z_2^* = \frac{i}{2}}$.\par
+The moduli are the same as $r$, hence 
+$\boxed{\abs{z_1} = r_1 = 1;\; \abs{z_2} = r_2 = \frac{1}{2}}$.\par
+The product is then 
+\begin{equation}
+  z_1z_2 = 
+  \left(\frac{-7}{25} + \frac{24i}{25}\right)
+  \left(\frac{-i}{2}\right) =
+  \boxed{\frac{12}{25} + \frac{7i}{50}}
+\end{equation}
+The quotient is 
+\begin{equation}
+  \begin{aligned}
+    z_1/z_2 
+    = \frac{\frac{-7}{25} + \frac{24i}{25}}
+    {-i/2}
+    = \frac{\left(\frac{-7}{25} + \frac{24i}{25}\right)\left(i/2\right)}
+    {\left(-i/2\right)\left(i/2\right)}
+    = \frac{\frac{-12}{25} - \frac{7i}{50}}{1/4}
+    = \boxed{\frac{-48}{25} - \frac{14i}{25}}
+  \end{aligned}
+\end{equation}
+And the quotient's conjugate is 
+$\boxed{(z_1/z_2)^* = \frac{-48}{25} + \frac{14i}{25}}$.
+\end{alphabetize}
+\newpage
+
+\problem[5.3.5]{}
+Consider the following series
+\begin{equation}
+  e^{i\theta} + e^{3i\theta} + \dots + e^{(2n-1)i\theta}
+\end{equation}
+Sum the series, take the real and imaginary parts of both sides, and show that 
+\begin{align}
+  \cos(\theta) + \cos(3\theta) + \dots + \cos\bigl((2n-1)\theta\bigr) 
+  &= \frac{\sin(2n\theta)}{2\sin(\theta)} \\
+  \sin(\theta) + \sin(3\theta) + \dots + \sin\bigl((2n-1)\theta\bigr) 
+  &= \frac{\sin^2(n\theta)}{\sin(\theta)}
+\end{align}
+
+\textbf{Solution.}
+Let's denote the sum of the first $n$ elements as $S_n$. Then
+\begin{equation}
+  \begin{aligned}
+    [S_n]e^{2i\theta} 
+    &= [e^{i\theta} + e^{3i\theta} + \dots + e^{(2n-1)i\theta}]e^{2i\theta}
+    \\
+    [S_n]e^{2i\theta} 
+    &= e^{3i\theta} + e^{5i\theta} + \dots + e^{(2n+1)i\theta}
+    \\
+    [S_n]e^{2i\theta} 
+    &= S_{n} + e^{(2n+1)i\theta} - e^{i\theta}
+    \\
+    [S_n](e^{2i\theta}-1) 
+    &= e^{(2n+1)i\theta} - e^{i\theta}
+    \\
+    S_n &= \frac{e^{(2n+1)i\theta} - e^{i\theta}}{e^{2i\theta} - 1}
+  \end{aligned}
+\end{equation}
+Applying the Euler's formula to the both sides we obtain
+\begin{equation}
+  \begin{aligned}
+    e^{i\theta} + e^{3i\theta} + \dots + e^{(2n-1)i\theta}
+    &\;\Rightarrow\;
+    (\cos\theta + i\sin\theta) + 
+    \dots + \bigl(\cos([2n-1]\theta)+i\sin([2n-1]\theta)\bigr) 
+    \\
+    \frac{e^{(2n+1)i\theta} - e^{i\theta}}{e^{2i\theta}-1} 
+    &\;\Rightarrow\;
+    \frac{\bigl(\cos([2n+1]\theta)+i\sin([2n+1]\theta)\bigr) - \bigl(\cos(\theta)+i\sin(\theta)\bigr)}
+    {\cos(2\theta)+i\sin(2\theta)-1}
+  \end{aligned}
+\end{equation}
+The fraction can be simplified to 
+$ \frac{ \sin(2n\theta) + i\sin^2(n\theta) }{ 2\sin\theta } $
+as shown in (\ref{eq:simplification-1}).
+From there, we obtain
+\begin{equation}
+  \begin{gathered}
+   (\cos\theta + i\sin\theta) + 
+   \dots + \bigl(\cos([2n-1]\theta)+i\sin([2n-1]\theta)\bigr) 
+   = \frac{ \sin(2n\theta) + i\sin^2(n\theta) }{ 2\sin\theta }
+   \\
+   \bigl(\cos\theta + \dots + \cos([2n-1]\theta)\bigr) 
+   + i
+   \bigl(\sin\theta + \dots + \sin([2n-1]\theta)\bigr) 
+   = \frac{ \sin(2n\theta) + i\sin^2(n\theta) }{ 2\sin\theta }
+  \end{gathered}
+\end{equation}
+Equating the real parts of both sides, we obtain the equation for cosines;
+equating the imaginary parts yields the equation for sines:
+\begin{equation}
+   \boxed{
+     \begin{aligned}
+       \cos\theta + \dots + \cos([2n-1]\theta) 
+       &= \frac{ \sin(2n\theta) }{ 2\sin\theta }\\
+       \sin\theta + \dots + \sin([2n-1]\theta) 
+       &= \frac{ \sin^2(n\theta) }{ 2\sin\theta } 
+     \end{aligned}
+   }
+\end{equation}
+\newpage
+
+\problem[5.4.6]{}
+Consider a circuit in which $L$, $C$, and $R$ are connected in parallel 
+to a voltage source at frequency $\omega$. What is the impedance?
+
+\textbf{Solution.}
+The impedance of the resistor ($R$), capacitor ($C$), and inductor ($L$) is 
+\begin{equation*}
+  Z_R = R ;\quad
+  Z_C = \frac{1}{i\omega C} ;\quad
+  Z_L = i\omega L
+\end{equation*}
+We can use these values to find the total impedance,
+much like we would find total resistance:
+\begin{equation*}
+  \begin{aligned}
+    Z 
+    &= \left[\frac{1}{Z_R} + \frac{1}{Z_C} + \frac{1}{Z_L}\right]^{-1}
+    \\&= \left[\frac{1}{R} + i\omega C + \frac{1}{i\omega L}\right]^{-1}
+    \\&= \left[\frac{1}{R} + i\left( \omega C - \frac{1}{\omega L} \right)\right]^{-1}
+    \\&= \frac{\frac{1}{R} - i\left( \omega C - \frac{1}{\omega L} \right)}
+    {\left[\frac{1}{R} + i\left( \omega C - \frac{1}{\omega L} \right)\right]
+    \left[\frac{1}{R} - i\left( \omega C - \frac{1}{\omega L} \right)\right]}
+    \\&= \boxed{
+      \frac{r}{1+r^2\left(\omega c - \frac{1}{\omega L}\right)^2} 
+      - i\,\frac{r^2\left(\omega c - \frac{1}{\omega L}\right)}{1+r^2\left(\omega c - \frac{1}{\omega l}\right)^2} 
+    }
+  \end{aligned}
+\end{equation*}
+Then we can find $\abs{Z}$ as 
+\begin{equation*}
+    \abs{Z} 
+    = 
+    \sqrt{
+      \left[
+        \frac{r}
+        {1 + r^2\left(\omega c - \frac{1}{\omega L}\right)^2}
+      \right]^2 +
+      \left[
+        \frac{r^2\left(\omega c - \frac{1}{\omega L}\right)}
+        {1+r^2\left(\omega c - \frac{1}{\omega L}\right)^2}
+      \right]^2
+    }
+    = 
+    \frac{\sqrt{r^2 + r^4\left(\omega c - \frac{1}{\omega L}\right)}}
+    {1 + r^2\left(\omega c - \frac{1}{\omega L}\right)^2}
+\end{equation*}
+\newpage
+
+\problem[RLC]{}
+\begin{alphabetize}
+\item In the driven RLC circuit, at what $\omega$ is the current in the circuit at maximum?\par
+\textbf{Solution.}
+In a DC circuit the current is highest at lowest resistance;
+similarly, in an AC circuit the current is highest at lowest impedance 
+$\left( I_{\mt{max}} = \frac{V}{\abs{Z}_{\mt{min}}} \right)$.
+\begin{equation*}
+  \abs{Z}_{\mt{min}} 
+  = \sqrt{R^2 + \left(\omega_\mt{res} L - \frac{1}{\omega_\mt{res} C}\right)^2}
+  \;\Rightarrow\;
+  \boxed{\omega_\mt{res} = \sqrt{1/LC}}
+\end{equation*}
+
+\item The power dissipated in the RLC circuit 
+is equal to the power dissipated by the resistor.
+Find $\D{\omega}$ at FWHM (Full Width Half Max) 
+in terms of the elements $R$, $L$, and $C$ of the circuit.
+
+\textbf{Solution.}
+Given that $P \sim I^2$, we obtain $\frac{1}{2}$ the maximum power
+at $\frac{1}{\sqrt{2}}$ the maximum current.
+The maximum current is given by $I_\mt{max} = \frac{V_0}{\abs{Z}_\mt{min}}$
+and the desired current is then 
+\begin{equation*}
+  I_\mt{half\,p} 
+  = \frac{V_0}{\sqrt{2}\abs{Z}_\mt{min}} 
+  = \frac{V_0}{\abs{Z}_\mt{half\,p}}
+  \;\Rightarrow\; 
+  \sqrt{2}\abs{Z}_\mt{min} = \abs{Z}_\mt{half\,p}
+\end{equation*}
+The impedance of the RLC circuit is given by
+$\abs{Z} = \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}$, hence
+\begin{equation*}
+  \begin{aligned}
+    \sqrt{2}\abs{Z}_\mt{min} 
+    &= \abs{Z}_\mt{half\,p} 
+    \\
+    \sqrt{2}R
+    &= \sqrt{R^2 + \left(\omega_\mt{half\,p} L - \frac{1}{\omega_\mt{half\,p} C}\right)^2}
+    \\
+    2R^2
+    &= R^2 + \left(\omega_\mt{half\,p} L - \frac{1}{\omega_\mt{half\,p} C}\right)^2
+    \\
+    \pm R &= \left(\omega_\mt{half\,p} L - \frac{1}{\omega_\mt{half\,p} C}\right)
+  \end{aligned}
+\end{equation*}
+From here we get the following quadratic equation with four solutions
+\begin{equation*}
+  \omega^2L \mp R\omega - 1/C = 0
+  \;\Rightarrow\;
+  \begin{cases}
+    \omega_\mt{half\,p} = \frac{ R + \sqrt{R^2 + 4L/C}}{2L} \\
+    \omega_\mt{half\,p} = \frac{ R - \sqrt{R^2 + 4L/C}}{2L} \\
+    \omega_\mt{half\,p} = \frac{-R + \sqrt{R^2 + 4L/C}}{2L} \\
+    \omega_\mt{half\,p} = \frac{-R - \sqrt{R^2 + 4L/C}}{2L} \\
+  \end{cases}
+\end{equation*}
+Of these four solutions we are only interested in positive ones:
+\begin{equation*}
+    \omega_\mt{half\,p} = \frac{\pm R + \sqrt{R^2 + 4L/C}}{2L} \\
+\end{equation*}
+The $\D{\omega}$ is then the difference between the two solutions, 
+\begin{equation*}
+  \boxed{
+    \D{\omega} 
+    = \frac{R + \sqrt{R^2 + 4L/C}}{2L} - \frac{-R + \sqrt{R^2 + 4L/C}}{2L}
+    = \frac{R}{L}
+  }
+\end{equation*}
+\end{alphabetize}
+\newpage
+
+\section{Appendix}
+\renewcommand{\problemnumber}{Appendix}
+Simplification of the trig form of 
+$\frac{e^{(2n+1)i\theta} - e^{i\theta}}{e^{2i\theta} - 1}$
+looks as follows (some elementary steps are skipped):
+\begin{equation}
+  \begin{gathered}
+    \frac{
+      \bigl( \cos([2n+1]\theta) + i\sin([2n+1]\theta) \bigr) 
+      - ( \cos\theta + i\sin\theta )
+    }{
+      \cos(2\theta) + i\sin(2\theta) - 1
+    }
+    \\[1.5ex]
+    \frac{
+      \bigl( \cos([2n+1]\theta) - \cos\theta \bigr) 
+      + i \bigl( \sin([2n+1]\theta) - \sin\theta \bigr)
+    }{
+      -2\sin\theta ( \sin\theta - i\cos\theta )
+    }
+    \\[1.5ex]
+    \frac{
+      \bigl[
+        \bigl( \cos([2n+1]\theta) - \cos\theta \bigr) 
+        + i \bigl( \sin([2n+1]\theta) - \sin\theta \bigr)
+      \bigr] \cdot
+      \bigl[
+        \sin\theta + i\cos\theta
+      \bigr]
+    }{
+      -2\sin\theta ( \sin\theta - i\cos\theta ) \cdot ( \sin\theta + i\cos\theta )
+    }
+    \\[1.5ex]
+    \begin{multlined}
+      \frac{
+        \sin\theta \bigl( \cos([2n+1]\theta) - \cos\theta \bigr) 
+        - \cos\theta \bigl( \sin([2n+1]\theta) - \sin\theta \bigr)
+      }{
+        -2\sin\theta ( \sin^2\theta + \cos^2\theta )
+      } 
+      +\\ \qquad\qquad\qquad + i\;
+      \frac{
+        \cos\theta \bigl( \cos([2n+1]\theta) - \cos\theta \bigr) 
+        + \sin\theta \bigl( \sin([2n+1]\theta) - \sin\theta \bigr)
+      }{
+        -2\sin\theta ( \sin^2\theta + \cos^2\theta )
+      } 
+    \end{multlined}
+    \\[1.5ex]
+    \frac{
+      \sin\theta \cos([2n+1]\theta)
+      - \cos\theta \sin([2n+1]\theta)
+    }{ -2\sin\theta } 
+    + i\;
+    \frac{
+      \cos\theta \cos([2n+1]\theta)
+      + \sin\theta \sin([2n+1]\theta)
+      - 1
+    }{ -2\sin\theta } 
+    \\[1.5ex]
+    \frac{
+      \sin(2n\theta)
+    }{ 2\sin\theta } 
+    + i\;
+    \frac{
+      1 - \cos(2n\theta)
+    }{ 2\sin\theta } 
+    \\[1.5ex]
+    \frac{ \sin(2n\theta) + i\sin^2(n\theta) }{ 2\sin\theta } 
+  \end{gathered}
+  \label{eq:simplification-1}
+\end{equation}
+\end{document}

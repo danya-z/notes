@@ -1,0 +1,131 @@
+\documentclass{note}
+\usepackage{physics}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{MA266, Homework 8}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Section 2.2, Problem 17} % {{{
+In this problem use a computer system or a graphing calculator 
+to plot a slope field and/or enough solution curves to indicate
+the stability or instability of each critical point of 
+the given differential equation.
+\begin{equation}
+  \frac{dx}{dt} = x^2(x^2-4) 
+\end{equation} 
+%
+(Some of these critical points may be semistable)
+
+\textbf{Solution.} 
+We expect the differential equation to have three distinct critical points,
+corresponding to the roots of $x^2(x^2-4)$; i.e, $x = -2$, $0$, and $2$.
+
+\begin{figure}[h] % {{{
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$t$},
+      ylabel={$x$},
+      xmin=-2.9, xmax=2.9,
+      ymin=-2.9, ymax=2.9,
+      samples=200,
+      no markers,
+      width=10cm, height=10cm,
+      ]
+      % Equilibrium solutions (critical points)
+      \addplot[dashed, black, thick] coordinates {(-4,2) (4,2)};
+      \addplot[dashed, black, thick] coordinates {(-4,-2) (4,-2)};
+      \addplot[dashed, black, thick] coordinates {(-4,0) (4,0)};
+
+      % Family of solution curves: t = ln(|x-2|/|x+2|)/16 + 1/(4x) + C
+      \pgfplotsinvokeforeach{-2,-1.5,-1,-0.5,0,0.5,1,1.5,2}{
+        \addplot[blue, thin, domain=-4.95:-0.15, variable=\t, samples=200]
+          ({ln(abs((\t-2)/(\t+2)))/16 + 1/(4*\t) + #1}, {\t});
+      }
+      \pgfplotsinvokeforeach{-2,-1.5,-1,-0.5,0,0.5,1,1.5,2}{
+        \addplot[blue, thin, domain=0.15:4.95, variable=\t, samples=200]
+          ({ln(abs((\t-2)/(\t+2)))/16 + 1/(4*\t) + #1}, {\t});
+      }
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Family of solution curves for $\frac{dx}{dt} = x^2(x^2-4)$}
+\end{figure} % }}}
+
+We can use the sign changes of the differential $dx/dt$ to predict the critical points.
+The differential is positive on the intervals 
+$x \in (-\infty,-2)\cup(2,\infty)$ and negative on $x \in (-2,2)/\{0\}$. 
+
+Therefore, we expect $x=2$ to not be stable, as the differential 
+is positive above the point and negative below the point.
+We expect $x=0$ to be semistable, as the differential is negative above it, 
+but it stays negative below it.
+We expect $x=-2$ to be stable, as the differential is negative above it,
+and positive below it.
+% }}}
+\newpage
+\section{Section 2.2, Problem 19} % {{{
+The differential equation $\frac{dx}{dt} = \frac{1}{10}x(10-x) - h$ 
+models a logistic population with harvesting at rate $h$.
+Determine the dependence of the number of critical points on the parameter $h$,
+and then construct a bifurcation diagram like in the following figure:
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{/home/danya/notes/diffeq/images/sample-bifurcation-diagram.png}
+  \label{fig:sample-bifurcation-diagram}
+\end{figure}
+
+\textbf{Solution.}
+Critical points $x_0$ arise when the rate of change $\frac{dx}{dt}$ is zero:
+\begin{equation}
+  \frac{dx}{dt} = \frac{1}{10}x_0(10-x_0) - h = 0
+  \quad\Leftrightarrow\quad
+  x_0^2 - 10x_0 + 10h = 0
+  \label{eq:critical-points}
+\end{equation}
+The critical points $x_0$ then correspond to the roots of this quadratic equation.
+\begin{equation}
+  x_0 = \frac{10 \pm \sqrt{100 - 40h}}{2} = 5 \pm \sqrt{25-10h}
+\end{equation}
+The number of critical points can then be determined by $h$ as follows 
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{l|l}
+    $h > 2.5$ & No critical points
+    \\
+    $h = 2.5$ & $1$ Critical point
+    \\
+    $h < 2.5$ & $2$ Critical points
+  \end{tabular}
+\end{table}
+
+The bifurcation diagram can then be obtained from (\ref{eq:critical-points}) as 
+$h = x_0 - \frac{x_0^2}{10}$:
+
+\begin{figure}[h] % {{{
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      axis lines=middle,
+      xlabel={$h$},
+      ylabel={$x_0$},
+      xmin=-3.9, xmax=3.9,
+      ymin=-10.2, ymax=10.2,
+      samples=200,
+      no markers,
+      width=10cm, height=7.5cm,
+      ]
+      \addplot[dashed, black, thin] coordinates {(2.5,-10) (2.5,10)};
+      \addplot[dashed, black, thin] coordinates {(-4,5) (4,5)};
+      \addplot[black, thick, domain=-10:10, variable=\x, samples=200]
+        ({\x-\x*\x/10}, {\x});
+    \end{axis}
+  \end{tikzpicture}
+\end{figure} % }}}
+% }}}
+\end{document}

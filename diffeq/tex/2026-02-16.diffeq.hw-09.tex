@@ -1,0 +1,122 @@
+\documentclass{note}
+\usepackage{physics}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{subcaption}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\title{MA266, Homework 9}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Section 2.5, Problem 28} % {{{
+Use the improved Euler method with a computer system to find 
+the desired solution values for 
+\begin{equation}
+  y' = x + \frac{1}{2}y^2, \, y(-2)=0; \; y(2) = \que
+\end{equation}
+Start with step size $h=0.1$ and then use successively smaller step sizes 
+until successive values at $x=2$ agree rounded off to four decimal places.
+
+\textbf{Solution.}
+We will use the following implementation of the Euler method in Python:
+
+% Python code {{{
+\begin{lstlisting}[language=Python] 
+# y' = x + (1/2)y^2
+# y(-2) = 0
+# y(2) = ?
+
+def find_y_prime(x: float, y: float) -> float:
+  return (x + y**2 / 2)
+
+Y_INITIAL = 0
+X_INITIAL = -2
+X_FINAL   = 2
+STEP_SIZE = 0.1
+
+y = Y_INITIAL
+x = X_INITIAL
+dx = STEP_SIZE
+
+print("    x    |    y    ")
+while (x <= X_FINAL):
+  print("%9.5f|%9.5f" % (x, y))
+  y += dx * find_y_prime(x, y)
+  x += dx
+\end{lstlisting}
+% }}}
+
+By varying the \verb|STEP_SIZE| constant we will get different projections. 
+
+\begin{table}[ht]
+  \centering
+  \begin{subtable}[t]{0.3\textwidth}
+    \centering
+    \begin{tabular}{c | c}
+      x & y \\
+      \hline
+      1.80000 & 0.83086 \\
+      1.90000 & 1.04537 \\
+      2.00000 & 1.29001 \\
+    \end{tabular}
+    \caption{Step size of 0.1}
+  \end{subtable}
+  \hfill
+  \begin{subtable}[t]{0.3\textwidth}
+    \centering
+    \begin{tabular}{c | c}
+      x & y \\
+      \hline
+      1.99980 & 1.46250 \\
+      1.99990 & 1.46281 \\
+      2.00000 & 1.46311 \\
+    \end{tabular}
+    \caption{Step size of 0.0001}
+  \end{subtable}
+  \hfill
+  \begin{subtable}[t]{0.3\textwidth}
+    \centering
+    \begin{tabular}{c | c}
+      x & y \\
+      \hline
+      1.99998 & 1.46323 \\
+      1.99999 & 1.46326 \\
+      2.00000 & 1.46329
+    \end{tabular}
+    \caption{Step size of 0.00001}
+  \end{subtable}
+  \caption{Predicted values for different step sizes}
+\end{table}
+
+For \verb|STEP_SIZE = 0.1| the last predicted values of $y$ don't agree
+to the desired degree, so we will increase the \verb|STEP_SIZE| to \verb|0.0001|,
+but even then the last values don't agree to four decimal places.
+The final decrease to the step size of \verb|0.00001| finally makes the final values agree.
+\end{document}

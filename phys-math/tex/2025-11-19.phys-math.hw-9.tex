@@ -1,0 +1,452 @@
+\documentclass{problemset}
+\usepackage{physics}
+\usepackage[f]{esvect}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{arrows.meta, 3d, angles, positioning, calc}
+
+\DeclarePairedDelimiter{\mabs}{\lvert}{\rvert}
+\newcommand{\babs}[1]{\bigl\lvert #1 \bigr\rvert}
+
+\title{PHYS306. Homework 9}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{Spherical Coordinate System}
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>={Stealth}]
+    % Define point P in Cartesian coordinates, and its spherical coordinates
+    \def\px{2} \def\py{2.6} \def\pz{2.6}
+    \pgfmathsetmacro{\rhoP}{sqrt(\px*\px + \py*\py + \pz*\pz)}
+    \pgfmathsetmacro{\phiP}{atan2(\px,\pz)} % angle in xz plane from z-axis
+    \pgfmathsetmacro{\thetaP}{acos(\py/\rhoP)} % angle from y-axis
+
+    % Axis and planes
+    \draw[->] (0,0,0) -- (3.2,0,0) node [right] {$y$};
+    \draw[->] (0,0,0) -- (0,3.2,0) node [left] {$z$};
+    \draw[->] (0,0,0) -- (0,0,3.2) node [left] {$x$};
+    \filldraw[opacity=.2, fill=green]
+      (0,0,0) -- (0,3,0) -- (0,3,3) -- (0,0,3);
+    \filldraw[opacity=.2, fill=blue]
+      (0,0,0) -- (3,0,0) -- (3,3,0) -- (0,3,0);
+    \filldraw[opacity=.2, fill=red]
+      (0,0,0) -- (3,0,0) -- (3,0,3) -- (0,0,3);
+
+    % Key points as nodes
+    \coordinate (o)  at (0,0,0) {};
+    \coordinate (a)  at (\py, \pz, \px) {};
+    \coordinate (ax) at (\py, \pz, 0) {};
+    \coordinate (ay) at (0, \pz, \px) {};
+    \coordinate (az) at (\py, 0, \px) {};
+
+    % Display and connect key points
+    \node (title) at (a) [above] {$P$};
+    \fill[black] (o) circle (1.5pt);
+    \fill[black] (a) circle (2pt);
+    \fill[black] (ax) circle (1pt);
+    \fill[black] (ay) circle (1pt);
+    \fill[black] (az) circle (1pt);
+    \draw[thick] (o) -- (a) node [midway, left] {$r$};
+    \draw[dotted, semithick] (a) -- (ax);
+    \draw[dotted, semithick] (a) -- (ay);
+    \draw[dotted, semithick] (a) -- (az);
+    \draw[dashed, semithick] (o) -- (ay);
+
+    %% Angles in their respective planes
+    % Theta
+    \begin{scope}[
+      plane x={(1,0,0)},
+      plane y={( 0, {cos(\phiP)}, {sin(\phiP)} )},
+      canvas is plane,
+      ]
+      \draw[thick] (0,0) +(0:0.7) 
+        arc [radius=0.7, start angle=0, delta angle = \thetaP];
+      \node at (\thetaP/2:1) {$\theta$};
+    \end{scope}
+    % Phi
+    \begin{scope}[canvas is yz plane at x=0]
+      \draw[thick] (0,0) +(0:0.6) 
+        arc [radius=0.6, start angle=0, delta angle=\phiP];
+      \node at (\phiP/2:1) {$\phi$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Coordinates of Point $P$ in a Spherical Coordinate System}
+  \label{fig:spherical-coordinate-system}
+\end{figure}
+Define a spherical coordinate system as illustrated in the figure,
+where $r$ is the distance to the origin,
+$\theta$ is the angle about $y$, 
+and $\phi$ is the angle in the $xz$ plane.
+\begin{alphabetize}
+\item What is the range of the angles $\theta$ and $\phi$?\par
+  \textbf{Solution.}
+  Depending on how we want to define this coordinate system,
+  we can set different ranges for $r$, $\theta$, and $\phi$.
+  However, it is conventional to set 
+  $r\in[0,\infty)$, $\theta\in[0,\pi]$, and $\theta\in[0,2\pi)$.
+  Other $2\pi$ intervals like $(-\pi,\pi]$ are also conventional for $\theta$.
+\item Give the $x$, $y$, and $z$ coordinates in terms of $r$, $\theta$, and $\phi$.\par
+  \textbf{Solution.}
+  We will use trigonometric identities to project
+  the point $P$ onto the axis of interest:
+  \begin{equation}
+    x = r\sin\theta\sin\phi \qquad
+    y = r\cos\theta \qquad
+    z = r\sin\theta\cos\phi
+  \end{equation}
+  Here, $\theta$ is used to project $r$ onto either the $y$-axis or the $xz$ plane;
+  in the latter case we use $\phi$ to further project onto $x$ or $z$.
+  
+\item Draw in the figure $\hat{r}$, $\hat{\theta}$, and $\hat{\phi}$ at the point $P$.\par
+  \textbf{Solution.} $\hat{r}$ behaves as expected, 
+  and $\hat{\phi}$ and $\hat{\theta}$ lay tangent to their respective arches:
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>={Stealth}]
+    % Define point P in Cartesian coordinates, and its spherical coordinates
+    \def\px{1.2} \def\py{1.5} \def\pz{1.7}
+    \pgfmathsetmacro{\rhoP}{sqrt(\px*\px + \py*\py + \pz*\pz)}
+    \pgfmathsetmacro{\phiP}{atan2(\px,\pz)} % angle in xz plane from z-axis
+    \pgfmathsetmacro{\thetaP}{acos(\py/\rhoP)} % angle from y-axis
+
+    % Axis and planes
+    \draw[->] (0,0,0) -- (3.2,0,0) node [right] {$y$};
+    \draw[->] (0,0,0) -- (0,3.2,0) node [left] {$z$};
+    \draw[->] (0,0,0) -- (0,0,3.2) node [left] {$x$};
+    \filldraw[opacity=.2, fill=green]
+      (0,0,0) -- (0,3,0) -- (0,3,3) -- (0,0,3);
+    \filldraw[opacity=.2, fill=blue]
+      (0,0,0) -- (3,0,0) -- (3,3,0) -- (0,3,0);
+    \filldraw[opacity=.2, fill=red]
+      (0,0,0) -- (3,0,0) -- (3,0,3) -- (0,0,3);
+
+    % Key points as nodes
+    \coordinate (o)  at (0,0,0) {};
+    \coordinate (a)  at (\py, \pz, \px) {};
+    \coordinate (ay) at (0, \pz, \px) {};
+
+    % Display and connect key points
+    \node (title) at (a) [above] {$P$};
+    \fill[black] (o) circle (1.5pt);
+    \fill[black] (a) circle (2pt);
+    \draw[dashed] (o) -- (a); 
+
+    % Sphere 
+    \begin{scope}[canvas is xy plane at z=0]
+      \draw[dashed] (\rhoP,0) 
+        arc [radius=\rhoP, start angle=0, delta angle=90];
+    \end{scope}
+    \begin{scope}[canvas is yz plane at x=0]
+      \draw[dashed] (\rhoP,0) 
+        arc [radius=\rhoP, start angle=0, delta angle=90];
+    \end{scope}
+    \begin{scope}[canvas is xz plane at y=0]
+      \draw[dashed] (\rhoP,0) 
+        arc [radius=\rhoP, start angle=0, delta angle=90];
+    \end{scope}
+
+    % Unit vectors lie in their respective planes
+    %% Theta. Y-axis and P plane
+    \begin{scope}[
+      plane x={(1,0,0)},
+      plane y={( 0, {cos(\phiP)}, {sin(\phiP)} )},
+      canvas is plane,
+      ]
+      \draw[dashed] (\rhoP,0)
+        arc [radius=\rhoP, start angle=0, delta angle = 90] 
+        -- (0,0);
+      \draw[thick, ->] (\rhoP,0) -- (\rhoP,1.3)
+      node[above=0.1, inner sep=0.1pt, fill=blue!20] {$\hat{\theta}$};
+    \end{scope}
+    %% Phi. ZX plane
+    \begin{scope}[canvas is yz plane at x=0]
+      \draw[thick, ->] (\rhoP,0) -- (\rhoP,1.3)
+      node[left] {$\hat{\phi}$};
+    \end{scope}
+    %% r
+    \draw[thick, ->] (0,0,0) -- (1.2*\py/\rhoP, 1.2*\pz/\rhoP, 1.2*\px/\rhoP)
+      node[above] {$\hat{r}$};
+  \end{tikzpicture}
+\end{figure}
+\end{alphabetize}
+
+\newpage
+\problem{Parametric Equation}
+Find the parametric equation of a line passing through the pair of points 
+$A = (1,0,1)$ and $B = (-1,1,0)$.
+
+\textbf{Solution.}
+We must first find the vector connecting the two points
+\begin{equation}
+  \vv{AB} = (\vv{OB} - \vv{OA}) 
+  = \langle -1,1,0 \rangle - \langle 1,0,1 \rangle 
+  = \langle -2, 1, -1 \rangle
+\end{equation}
+Where $\vv{OA}$ and $\vv{OB}$ are the vectors from the origin to the corresponding points.
+Now, if we place the origin of this vector onto the point $A$, we will have the 
+vector pointing from $A$ to $B$. Scaling it by $t$ will give us the parametric 
+equation we are looking for:
+\begin{equation}
+  f = \vv{OA} + t\vv{AB} 
+  = \langle 1,0,1 \rangle + t\langle -2, 1, -1 \rangle
+  = \langle 1-2t,t,1-t \rangle
+\end{equation}
+
+\newpage
+\problem{Parallelogram}
+Vectors $\vv{A}$ and $\vv{B}$ are (adjacent) sides of a parallelogram,
+vectors $\vv{C}$ and $\vv{D}$ are its diagonals,
+and $\theta$ is the angle between $\vv{A}$ and $\vv{B}$.
+Show that both following equations hold:
+\begin{gather}
+  \babs{\vv{C}}^2 + \babs{\vv{D}}^2 = 2\left(\babs{\vv{A}}^2 + \babs{\vv{B}}^2\right) 
+    \label{eq:diagonal-sum} \\
+  \babs{\vv{C}}^2 - \babs{\vv{D}}^2 = 4 \babs{\vv{A}} \babs{\vv{B}} \cos\theta
+    \label{eq:diagonal-diff}
+\end{gather}
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>={Stealth},
+    parallelogram/.pic={
+      \coordinate (a) at (0,0);
+      \coordinate (b) at (\px,0);
+      \coordinate (c) at ({\px+\py*cos(\ptheta)}, {\py*sin(\ptheta)});
+      \coordinate (d) at ({\py*cos(\ptheta)}, {\py*sin(\ptheta)});
+    }]
+    \def\px{1.5} \def\py{2} \def\ptheta{50}
+    
+    % Left: Full parallelogram
+    \pic at (-4,0) {parallelogram};
+    \draw[thick] (a) -- 
+      node[below] {$a$} (b) -- (c) -- (d) --
+      node[above] {$b$}  cycle;
+    \draw[semithick] (-4+0.3,0) 
+      arc [radius=0.3, start angle=0, delta angle = \ptheta];
+    \node at ($(-4,0)+(\ptheta/2:0.5)$) {$\theta$};
+    
+    % Arrow between the full parallelogram and its "components"
+    \node at (-0.6, {\py*sin(\ptheta)/2}) {$\boldsymbol\Rightarrow$};
+    
+    % Middle: Basis vectors
+    \pic at (0,0) {parallelogram};
+    \draw[dotted] (a) -- (b) -- (c) -- (d) -- cycle;
+    \draw[semithick, ->] (a) -- (b) 
+      node [right, inner sep=0.1pt, fill=white] {$\vv{A}$};
+    \draw[semithick, ->] (a) -- (d) 
+      node [right, inner sep=0.1pt, fill=white] {$\vv{B}$};
+    \draw[semithick] (0.3,0) 
+      arc [radius=0.3, start angle=0, delta angle = \ptheta];
+    \node at (\ptheta/2:0.5) {$\theta$};
+    
+    % Right: Diagonals
+    \pic at (3,0) {parallelogram};
+    \draw[dotted] (a) -- (b) -- (c) -- (d) -- cycle;
+    \draw[semithick, ->] (a) -- (c)
+      node [right, inner sep=0.1pt, fill=white] {$\vv{C}$};
+    \draw[semithick, ->] (b) -- (d)
+      node [left=0.1, inner sep=0.1pt, fill=white] {$\vv{D}$};
+  \end{tikzpicture}
+\end{figure}
+
+\textbf{Solution.}
+The diagonals of the parallelogram can be expressed 
+as a sum or a difference of the side vectors:
+\begin{equation}
+    \vv{C} = \vv{A} + \vv{B};\quad
+    \vv{D} = \vv{B} - \vv{A} 
+\end{equation}
+By applying the square property of the dot product $\vv{S}^2 = \mabs{\vv{S}}^2$
+and its distributive property  
+$\vv{S} \cdot (\vv{V}+\vv{W}) = \vv{S}\cdot\vv{V} + \vv{S}\cdot\vv{W}$,
+we can show the expression (\ref{eq:diagonal-sum})  
+to be true:
+\begin{equation}
+  \begin{aligned}
+    \mabs{\vv{C}}^2 + \mabs{\vv{D}}^2
+    &= \mabs{(\vv{A}+\vv{B})}^2 + \mabs{(\vv{A}-\vv{B})}^2
+    \\&= (\vv{A}+\vv{B})^2 + (\vv{A}-\vv{B})^2
+    \\&= (\vv{A}^2 + 2[\vv{A}\cdot\vv{B}] + \vv{B}^2) 
+    + (\vv{A}^2 - 2[\vv{A}\cdot\vv{B}] + \vv{B}^2)
+    \\&= 2(\vv{A}^2 + \vv{B}^2)
+    \\&= 2(\mabs{\vv{A}}^2 + \mabs{\vv{B}}^2)
+  \end{aligned}
+\end{equation}
+Similarly, for (\ref{eq:diagonal-diff}), we will use the same properties, 
+but will also note that $\vv{A}\cdot\vv{B} = \mabs{\vv{A}}\mabs{\vv{B}}\cos\theta$
+\begin{equation}
+  \begin{aligned}
+    \mabs{\vv{C}}^2 - \mabs{\vv{D}}^2
+    &= \mabs{(\vv{A}+\vv{B})}^2 - \mabs{(\vv{A}-\vv{B})}^2
+    \\&= (\vv{A}+\vv{B})^2 - (\vv{A}-\vv{B})^2
+    \\&= (\vv{A}^2 + 2[\vv{A}\cdot\vv{B}] + \vv{B}^2) 
+    - (\vv{A}^2 - 2[\vv{A}\cdot\vv{B}] + \vv{B}^2)
+    \\&= 4[\vv{A}\cdot\vv{B}]
+    \\&= 4\mabs{\vv{A}}\mabs{\vv{B}}\cos\theta
+  \end{aligned}
+\end{equation}
+\qed
+
+\newpage
+\problem{Levi-Civita Tensor}
+\begin{alphabetize}
+\item Use the Levi-Civita tensor to prove 
+  \begin{equation}\label{dot-cross-permutations}
+    \vv{A} \cdot (\vv{B} \times \vv{C}) = 
+    \vv{C} \cdot (\vv{A} \times \vv{B}) = 
+    \vv{B} \cdot (\vv{C} \times \vv{A}) 
+  \end{equation}
+  \textbf{Solution.}
+  First, let us establish the following notation 
+  \begin{gather}
+    \hat{x} = e_1,\quad\hat{y} = e_2,\quad\hat{z} = e_3 \\
+    \vv{A} = \langle a_1, a_2, a_3 \rangle;\quad
+    \vv{B} = \langle b_1, b_2, b_3 \rangle;\quad
+    \vv{C} = \langle c_1, c_2, c_3 \rangle
+  \end{gather}
+  Then we can express 
+  $\vv{A} \cdot (\vv{B} \times \vv{C})$, 
+  $\vv{C} \cdot (\vv{A} \times \vv{B})$, and
+  $\vv{B} \cdot (\vv{C} \times \vv{A})$ 
+  using the Levi-Civita symbol:
+  \begin{align}
+    \vv{A} \cdot (\vv{B} \times \vv{C}) 
+    &= \vv{A} \cdot (e_i\cdot\varepsilon_{ijk}b_jc_k)
+    = \varepsilon_{ijk}a_ib_jc_k
+    \\
+    \vv{C} \cdot (\vv{A} \times \vv{B}) 
+    &= \vv{C} \cdot (e_k\cdot\varepsilon_{kij}a_ib_j)
+    = \varepsilon_{kij}a_ib_jc_k 
+    \\
+    \vv{B} \cdot (\vv{C} \times \vv{A}) 
+    &= \vv{B} \cdot (e_j\cdot\varepsilon_{jki}c_ka_i)
+    = \varepsilon_{jki}a_ib_jc_k
+  \end{align}
+  Note that $\varepsilon_{ijk}$, $\varepsilon_{kij}$, and $\varepsilon_{jki}$ are the same 
+  by definition (they are even permutations of one another), 
+  and therefore the following equation holds:
+  \begin{equation}
+    \vv{A} \cdot (\vv{B} \times \vv{C}) 
+    = \vv{C} \cdot (\vv{A} \times \vv{B}) 
+    = \vv{B} \cdot (\vv{C} \times \vv{A}) 
+    = \varepsilon_{ijk}a_ib_jc_k
+  \end{equation}
+  \qed
+
+\item Draw a parallelepiped based on the vectors $\vv{A}$, $\vv{B}$, and $\vv{C}$.
+  Use it to prove (\ref{dot-cross-permutations}) geometrically.\par
+  \textbf{Solution.} The expressions like $\vv{A} \cdot (\vv{B} \times \vv{C})$ 
+  are often used to find the volume of a parallelepiped defined by 
+  $\vv{A}, \vv{B}, \vv{C}$.
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+      \begin{scope}[
+        scale=0.9,
+        >={Stealth},
+        x={(3.5,0cm)},
+        y={({cos(20)*1.5cm},{sin(20)*1.5cm})},
+        z={({cos(65)*2cm},{sin(65)*2cm})},
+        line join=round,semithick
+        ]
+        \fill (0,0,0) circle (1pt) 
+          node[below left=0.02, circle, inner sep=0pt, fill=white] {$O$};
+        \draw[dashed] (0,1,0) -- (1,1,0) -- (1,0,0);
+        \draw[dashed] (0,0,1) -- (0,1,1) -- (1,1,1) -- (1,0,1) -- cycle;
+        \draw[dashed] (1,0,0) -- (1,0,1);
+        \draw[dashed] (0,1,0) -- (0,1,1);
+        \draw[dashed] (1,1,0) -- (1,1,1);
+        \draw[thick,->] (0,0,0) -- (1,0,0)
+          node [below=0.1, circle, inner sep=0pt, fill=white] {$\vv{A}$};
+        \draw[thick,->] (0,0,0) -- (0,1,0)
+          node [above=0.1, circle, inner sep=0pt, fill=white] {$\vv{B}$};
+        \draw[thick,->] (0,0,0) -- (0,0,1)
+          node [left=0.02, circle, inner sep=0pt, fill=white] {$\vv{C}$};
+      \end{scope}
+    \end{tikzpicture}
+  \end{figure}\par
+  It is easy to show that $\vv{A} \cdot (\vv{B} \times \vv{C})$ expresses the volume,
+  since $\vv{B} \times \vv{C}$ expresses the area of the corresponding base:
+  \begin{equation}
+    \mabs{\vv{B} \times \vv{C}} = \mabs{\vv{B}}\mabs{\vv{C}}\sin\theta_{BC} = S_{BC}
+  \end{equation}
+  Then taking the dot product multiplies the area of the base 
+  by the hight of the parallelepiped 
+  \begin{equation}
+    \vv{A} \cdot (\vv{B} \times \vv{C}) 
+    = \mabs{\vv{A}}\mabs{\vv{B} \times \vv{C}}\cos\theta_{[A\angle BC]}
+    = h_{A}S_{BC} = V_{ABC}
+  \end{equation}
+  Similarly $\vv{C} \cdot (\vv{A} \times \vv{B})$,
+  and $\vv{B} \cdot (\vv{C} \times \vv{A})$ 
+  produce the same result. 
+  As long as $\vv{A}$, $\vv{B}$, $\vv{C}$ follow the right hand rule, 
+  the multiplication produces the volume $V_{ABC}$. 
+  Otherwise, it produces the negative volume $-V_{ABC}$.
+  \qed
+\end{alphabetize}
+
+\newpage
+\problem{Another Levi-Civita Tensor}
+\begin{alphabetize}
+\item Use the Levi-Civita tensor to prove 
+  \begin{equation}
+    \vv{A} \times (\vv{B} \times \vv{C}) = 
+    (\vv{A} \cdot \vv{C})\vv{B} -
+    (\vv{A} \cdot \vv{B})\vv{C}
+  \end{equation}
+  \textbf{Solution.}
+  First, let us establish the following notation 
+  \begin{gather}
+    \hat{x} = e_1,\quad\hat{y} = e_2,\quad\hat{z} = e_3 \\
+    \vv{A} = \langle a_1, a_2, a_3 \rangle;\quad
+    \vv{B} = \langle b_1, b_2, b_3 \rangle;\quad
+    \vv{C} = \langle c_1, c_2, c_3 \rangle
+  \end{gather}
+  Then we can express 
+  $\vv{A}\times(\vv{B}\times\vv{C})$
+  using the Levi-Civita symbol.
+  \begin{equation}
+    \begin{aligned}
+      \vv{A}\times(\vv{B}\times\vv{C}) 
+      &= \vv{A} \times (e_i \cdot \varepsilon_{ijk}b_jc_k)
+      \\&= e_n \cdot \varepsilon_{nmi} a_m [\varepsilon_{ijk}b_jc_k]
+      \\&= e_n \cdot \varepsilon_{nmi}\varepsilon_{ijk} [a_mb_jc_k]
+      \\&= e_n \cdot \varepsilon_{nmi}\varepsilon_{jki} [a_mb_jc_k]
+      \\&= e_n \cdot 
+      (\delta_{nj}\delta_{mk}-\delta_{nk}\delta_{mj}) [a_mb_jc_k]
+      \\&= 
+      e_n \delta_{nj}\delta_{mk}(a_mb_jc_k)
+      - e_n \delta_{nk}\delta_{mj}(a_mb_jc_k) 
+    \end{aligned}
+  \end{equation}
+  Since multiplying by $\delta_{xy}$ enforces that $x=y$ in a given term,
+  we can simplify the expression as follows:
+  \begin{equation}
+    \begin{aligned}
+      \vv{A}\times(\vv{B}\times\vv{C}) 
+      &= e_n \delta_{nj}\delta_{mk}(a_mb_jc_k)
+      - e_n \delta_{nk}\delta_{mj}(a_mb_jc_k) 
+      \\&= 
+      e_j(a_kb_jc_k) - e_k(a_jb_jc_k) 
+      \\&= 
+      (a_kc_k)\vv{B} - (a_jb_j)\vv{C} 
+      \\&= 
+      (\vv{A} \cdot \vv{C})\vv{B} - (\vv{A} \cdot \vv{B})\vv{C} 
+    \end{aligned}
+  \end{equation}
+  \qed
+
+\item Give values to the following tensor elements:
+  \[
+    \begin{gathered}
+      \varepsilon_{123} = \varepsilon_{231} = \varepsilon_{312} = 1 \\
+      \varepsilon_{331} = \varepsilon_{211} = 0 \\
+      \varepsilon_{ijk}\delta_{jk} = 0 \\
+      \varepsilon_{ijk}\varepsilon_{ijk} = 6
+    \end{gathered}
+  \]
+\end{alphabetize}
+
+\end{document}

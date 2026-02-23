@@ -1,0 +1,46 @@
+\documentclass{note}
+
+\title{STAT350. Sample Distributions}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Parameters and Statistics}
+In statistics we study \textbf{parameters of populations}, 
+but since we can't really study whole populations, we use 
+\textbf{statistics of samples}. 
+
+Now, suppose we computed statistics of 50 different samples. 
+How do we compile all that information? 
+What would that information even look like?
+
+The \textbf{population distribution} of a random variable $X$ 
+describes how values of $X$ correspond to the whole population.
+E.g, random variable $X=-1$ for men and $X=1$ for women. 
+The population distribution could be $f_X(-1) = 0.45$ and $f_X(1) = 0.54$, 
+hence the population is $45\%$ men and $54\%$ women ($1\%$ other). 
+
+For independent $X_i$-s of identical distributions $f_X(x)$ with finite $\mu$ and $\sigma$
+the \textbf{statistic} $\bar{X}$ is an average of said variables and is itself random:
+\begin{equation*}
+  \boxed{
+  \bar{X} = \frac{1}{n} \sum_{i=1}^n X_i 
+  \quad\Longrightarrow\quad
+  \begin{aligned}
+    \mu_{\bar{X}} &= \frac{1}{n} \sum_{i=1}^n \mu_X = \mu_X \\
+    \sigma_{\bar{X}}^2 &= \frac{1}{n^2} \sum_{i=1}^n \sigma_X^2 = \frac{\sigma_X^2}{n}
+  \end{aligned}}
+\end{equation*}
+We can use this to find the statistic of any given normal distribution $X$
+\begin{equation*}
+  \bar{X} = N\left(\mu_X, \frac{\sigma_X}{\sqrt{n}}\right)
+\end{equation*}
+
+\section{Central Limit Theorem}
+For a large enough $n$, the statistic of \textbf{any} given distribution $X$
+can be approximated by a normal distribution:
+\begin{equation*}
+  \bar{X} = N\left(\mu_X, \frac{\sigma_X}{\sqrt{n}}\right)
+\end{equation*}
+
+\end{document}

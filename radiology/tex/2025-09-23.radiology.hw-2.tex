@@ -1,0 +1,476 @@
+\documentclass{problemset}
+\usepackage[version=4]{mhchem}
+\usepackage{physics}
+\usepackage{siunitx}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\title{HSCI312. Homework 2}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{}
+A proton is accelerated so that it has a kinetic energy equal to \qty{5.0}{GeV}. 
+\begin{alphabetize}
+  \item Compute the speed of the particle relative to the speed of light.
+
+  \item Compute the mass of an electron, 
+    travelling at the same speed as the proton from part (a), 
+    as measured by a stationary observer. 
+    Report the mass of the electron in units of \unit{MeV/}$c^2$.
+\end{alphabetize}
+
+\solution
+Assume relativistic approximation.
+We will use the following equations:
+\begin{align}
+  &\gamma = (1-v^2/c^2)^{-1/2} 
+  = (1-\beta^2)^{-1/2} 
+    && \text{Def-n of the Lorentz factor} 
+    \label{eq:lorentz-1}\\
+  &K = (\gamma-1)m_0c^2 
+    && \text{Kinetic energy expressed from }mc^2
+    \label{eq:kinetic-1}
+\end{align}
+Where the variables are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Unit \\
+    \hline
+    $c$ & Speed of light & \unit{m/s} \\
+    $v$ & Speed of particle & \unit{m/s} \\
+    $\gamma$ & Lorentz factor & N/A \\
+    $m_0$ & Rest mass of particle & \unit{kg} \\
+    $K$ & Kinetic energy of particle & \unit{J}
+  \end{tabular}
+\end{table}
+The variables we know/want to find are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Measure \\
+    \hline
+    $c$ & Speed of light & \qty{3.00e8}{m/s} \\
+    $v_i$ & Speed of particle $i$ & ? \\
+    $\beta_p$ & Speed coeff. of proton $v_p/c$ & \textbf{To be found} \\
+    $m_{0,p}$ & Rest mass of proton & \qty{1.67e-27}{kg} \\
+    $m_{0,e}$ & Rest mass of electron & \qty{9.11e-31}{kg} \\
+    $m_{e}$ & Mass of electron in lab. frame & \textbf{To be found} \\
+    $K_p$ & Kinetic energy of proton & \qty{5.0}{GeV} = \qty{8.0e-9}{J}
+  \end{tabular}
+\end{table}
+(\textit{Note: for universal constants like $c$ or $m_{0,p}$ more sig. fig-s (around 20) is used in computations})
+
+For (a), we can find the desired $\beta_p$ from the Lorentz factor,
+which itself can be expressed from (\ref{eq:kinetic-1}):
+\begin{equation}
+  \gamma_p 
+  = \frac{K_p}{m_{0,p}c^2} + 1 
+  = \frac{\qty{8.0e-9}{J}}{\qty{1.67e-17}{kg}(\qty{3.00e8}{m/s})^2} + 1 
+  = 54.2
+  \label{eq:found-lorenz-1}
+\end{equation}
+This is relatively high, so we should expect $\beta$ around $1$:
+\begin{equation}
+  \gamma_p = (1-\beta_p^2)^{-1/2} 
+  \quad\Rightarrow\quad
+  \beta_p = \sqrt{1-\frac{1}{\gamma_p^2}}
+  = \sqrt{1-\frac{1}{54.2^2}} 
+  = \boxed{0.99983}
+\end{equation}
+If the electron moves at the same velocity, 
+it has the same $\beta_e = \beta_p = \beta$ (by definition of $\beta$)
+and the same $\gamma_e = \gamma_p = \gamma$ (evident from \ref{eq:lorentz-1}),
+hence the kinetic energy can be found from (\ref{eq:kinetic-1}) 
+as
+\begin{equation}
+  K_e 
+  = (\gamma - 1)m_{0,e}c^2 
+  = K_p \cdot \frac{m_{0,e}}{m_{0,p}} 
+  = \qty{5.0}{GeV} \cdot \frac{\qty{9.11e-31}{kg}}{\qty{1.67e-27}{kg}}
+  = \qty{2.7e-3}{GeV} 
+  = \boxed{\qty{2.7}{MeV}}
+\end{equation}
+Here, to simplify our calculations and minimize error we plugged in the symbolic form 
+of $\gamma$ we found in (\ref{eq:found-lorenz-1}). 
+\newpage
+%Done
+
+\problem{}
+In accordance with the Bohr Atomic Model for hydrogen, 
+an excited electron in a hydrogen atom stabilizes 
+from orbital $n = 6$ to orbital $n = 4$, emitting a photon. 
+The same atom undergoes another de-excitation photon emission 
+from $n = 4$ to $n = 2$.\par
+What is the total amount of energy lost by the system (in \unit{eV}) after the two events? 
+Use $R_H = \qty{1.1e7}{m^{-1}}$ and give your answer to two decimal places.
+
+\solution
+Assume all the energy gains and losses are "accounted for." 
+We will use the following equation:
+\begin{align} 
+  &E = hcR_H\left[n_f^{-2} - n_i^{-2}\right]
+  &&\text{Energy of photon emitted}
+  \label{eq:energy-photon-emitted-2}
+\end{align}
+Note, this equation describes the energy of the photon emitted 
+when the atom moves from $n_i$ energy level to $n_f$.
+Negative energy indicates that the photon was absorbed rather than emitted.
+Where the variables are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Unit \\
+    \hline
+    $E$ & Energy of photon emitted & \unit{J} \\
+    $h$ & Planck constant & \unit{J.s} \\
+    $c$ & Speed of light & \unit{m/s} \\
+    $R_H$ & Rydberg constant & \unit{m^{-1}} \\
+    $n_i$ & Initial atom energy level & N/A \\
+    $n_f$ & Final atom energy level & N/A \\
+  \end{tabular}
+\end{table}
+The variables we know/want to find are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Measure \\
+    \hline
+    $E_{net}$ & Total energy lost & \textbf{To be found} \\
+    $h$ & Planck constant & \qty{6.63e-34}{J.s} \\
+    $c$ & Speed of light & \qty{3.00e8}{m/s} \\
+    $R_H$ & Rydberg constant & \qty{1.1e7}{m^{-1}}
+  \end{tabular}
+\end{table}
+(\textit{Note: for universal constants more sig. fig-s are used in computations})
+
+Since the energy of the system (atom + emitted photon) is conserved, we know that
+the amount of energy atom loses is the same as the energy emitted in the form of a photon.
+Hence, the total energy of the photons emitted is the energy we are looking for:
+\begin{equation}
+  \begin{aligned}
+    E_{net} 
+    &= E_\mt{emitted\,6\to4} + E_\mt{emitted\,4\to2} \\
+    &= hcR_H\left[4^{-2} - 6^{-2}\right]
+    + hcR_H\left[2^{-2} - 4^{-2}\right] \\
+    &= hcR_H\left[2^{-2} - 6^{-2}\right] \\
+    &= (\qty{6.63e-34}{J.s})(\qty{3.00e8}{m/s})(\qty{1.1e7}{m^{-1}})[1/4-1/36] \\
+    &= \qty{4.86e-19}{J} 
+    = \boxed{\qty{3.03}{eV}}
+  \end{aligned}
+\end{equation}
+\newpage
+%Done
+
+\problem{}
+\begin{alphabetize}
+\item What photon energy (in \unit{eV}) is required to excite an electron 
+  in a hydrogen atom from the 3-rd ($n=4$) excited state to 7-th ($n=8$) excited state?
+\item Compute the momentum of the photon in units of \unit{neV/(m/s)}.
+\end{alphabetize}
+
+\solution
+Assume all the energy gains and losses are "accounted for". 
+We will use the following equations:
+\begin{align}
+  &E = hcR_H\left[n_f^{-2} - n_i^{-2}\right]
+    &&\text{Energy of photon emitted/absorbed}
+    \label{eq:energy-photon-emitted-3} \\
+  &E = pc
+    &&\text{Relativistic momentum-energy for photons}
+    \label{eq:momentum-energy-relative-3}
+\end{align}
+Note, the equation (\ref{eq:energy-photon-emitted-3}) describes the energy of the photon emitted 
+when the atom moves from $n_i$ energy level to $n_f$.
+Negative energy indicates that the photon was absorbed rather than emitted.
+Where the variables are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Unit \\
+    \hline
+    $E$ & Energy of photon absorbed & \unit{J} \\
+    $h$ & Planck constant & \unit{J.s} \\
+    $c$ & Speed of light & \unit{m/s} \\
+    $R_H$ & Rydberg constant & \unit{m^{-1}} \\
+    $n_i$ & Initial atom energy level & N/A \\
+    $n_f$ & Final atom energy level & N/A \\
+    $p$ & Photon momentum in lab FOR & \unit{kg.m/s} \\
+  \end{tabular}
+\end{table}
+The variables we know/want to find are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Measure \\
+    \hline
+    $E_{net}$ & Energy of photon absorbed & \textbf{To be found} \\
+    $p$ & Photon momentum in lab FOR & \textbf{To be found} \\
+    $h$ & Planck constant & \qty{6.63e-34}{J.s} \\
+    $c$ & Speed of light & \qty{3.00e8}{m/s} \\
+    $R_H$ & Rydberg constant & \qty{1.1e7}{m^{-1}} \\
+    $n_i$ & Initial atom energy level & 4 \\
+    $n_f$ & Final atom energy level & 8 \\
+  \end{tabular}
+  \quad
+  $\left(\text{\parbox{10em}
+  {Note: for universal const. more sig. fig-s are used in computations}}\right)$
+\end{table}
+
+We can use modified (\ref{eq:energy-photon-emitted-3}) to find the energy of the 
+photon absorbed (not emitted) by adding a minus sign as follows:
+\begin{equation}
+  \begin{aligned}
+    E &= -hcR_H\left[n_f^{-2} - n_i^{-2}\right] \\
+      &= -(\qty{6.63e-34}{J.s}) (\qty{3.00e8}{m/s}) (\qty{1.1e7}{m^{-1}})
+        [1/64 - 1/16] \\
+      &= -\underbrace{\qty{13.6}{eV}}
+      _{\substack{\text{common}\\\text{approx.}}}\cdot[-3/64] 
+      = \boxed{\qty{0.638}{eV}}
+  \end{aligned}
+\end{equation}
+
+The momentum of this photon can be found through the 
+momentum-energy relation (\ref{eq:momentum-energy-relative-3}):
+\begin{equation}
+  p = E/c 
+  = (\qty{0.638}{eV})/(\qty{3.00e8}{m/s})
+  = \qty{2.13e-9}{eV/(m/s)} 
+  = \boxed{\qty{2.13}{neV/(m/s)}}
+\end{equation}
+\newpage
+%Done
+
+\problem{}
+At what energy will a photon lose a maximum of 40\% 
+of its initial energy in Compton scattering?
+
+\solution{}
+Assume all energy gain/loss is "accounted for."
+We will use the following equations:
+\begin{align}
+  &\Delta E_\mt{max} 
+  = E\left[1-\frac{1}{1+2E/(m_ec^2)}\right]
+  && \text{Max. energy loss}
+  \label{eq:max-energy-loss-4}
+\end{align}
+Here, the variables are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Unit \\
+    \hline 
+    $E$ & Initial energy of photon & \unit{J} \\
+    $\Delta E$ & Energy photon lost & \unit{J} \\
+    $m_e$ & Electron rest mass & \unit{kg} \\
+    $c$ & Speed of light & \unit{m/s}
+  \end{tabular}
+\end{table}
+The variables that we know/want to find are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Measure \\
+    \hline
+    $E$ & Initial energy of photon & \textbf{To be found} \\
+    $k$ & Fraction of $E$ lost: $\frac{\Delta E_{max}}{E}$ & $40\% = 0.4$ \\
+    $m_e$ & Electron rest mass & \qty{9.11e-31}{kg} \\
+    $c$ & Speed of light & \qty{3.00e8}{m/s}
+  \end{tabular}
+  \quad$\left(\text{\parbox{10em}
+  {Note: for universal const. more sig. fig-s are used in computations}}\right)$
+\end{table}
+
+By rearranging (\ref{eq:max-energy-loss-4}) we can express 
+the initial energy in terms of variables that we know:
+\begin{equation}
+\begin{aligned}
+  \Delta E_\mt{max} 
+  &= E\left[1-\frac{1}{1+2E/(m_ec^2)}\right]
+  \\
+  k
+  &= 1-\frac{1}{1+2E/(m_ec^2)}
+  \\
+  \frac{1}{1+2E/(m_ec^2)}
+  &= 1 - k
+  \\
+  1 + 2E/(m_ec^2)
+  &= \frac{1}{1 - k}
+  \\
+  2E/(m_ec^2) &= \frac{k}{1 - k}
+  \\
+  E &= \frac{km_ec^2}{2(1 - k)}
+  \\
+  E &= \frac{0.4(\qty{9.11e-31}{kg})(\qty{3.00e8}{m/s})^2}{2(1-0.4)}
+  \\
+  E &= \qty{2.73e-14}{J}= \boxed{\qty{1.71e5}{eV}}
+\end{aligned}
+\end{equation}
+%Done
+
+\problem{}
+A \qty{10.0}{MeV} photon loses \qty{3}{MeV} of energy in a Compton scatter. 
+\begin{alphabetize}
+\item Find the scattering angle (in degrees) 
+\item Find the momentum of the scattered electron. 
+  Report answer in \unit{eV/(m/s)}.
+\end{alphabetize}
+
+\solution{}
+Assume all energy gain/loss is "accounted for." 
+We will use the following equations:
+\begin{align}
+  &E' = \frac{E}{1+E(1-\cos\theta)/m_ec^2}
+  &&\text{Energy after Compton Scattering} 
+  \label{eq:energy-compton-scattering-5} \\
+  &E' = pc
+    &&\text{Relativistic momentum-energy for photons}
+    \label{eq:momentum-energy-relative-5}
+\end{align}
+Here, the variables are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Unit \\
+    \hline 
+    $E$ & Initial energy of photon & \unit{J} \\
+    $E'$ & Final energy of photon & \unit{J} \\
+    $p$ & Final momentum of photon & \unit{kg.m/s} \\
+    $\theta$ & Scattering angle & \unit{rad} \\
+    $m_e$ & Electron rest mass & \unit{kg} \\
+    $c$ & Speed of light & \unit{m/s}
+  \end{tabular}
+\end{table}
+The variables that we know/want to find are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Measure \\
+    \hline
+    $E$ & Initial energy of photon & \qty{10.0}{MeV} \\
+    $\Delta E$ & Energy photon lost: $E-E'$ & \qty{3}{MeV} \\
+    $p$ & Final momentum of photon & \textbf{To be found} \\
+    $\theta$ & Scattering angle & \textbf{To be found} \\
+    $m_e$ & Electron rest mass & \qty{0.511}{MeV}$/c^2$ \\
+    $c$ & Speed of light & \qty{3.00e8}{m/s}
+  \end{tabular}
+  \quad$\left(\text{\parbox{10em}
+  {Note: for universal const. more sig. fig-s are used in computations}}\right)$
+\end{table}
+
+Finding the scattering angle $\theta$ comes down to expressing it 
+through equation (\ref{eq:energy-compton-scattering-5}):
+\begin{equation}
+  \begin{aligned}
+    E' &= \frac{E}{1+E(1-\cos\theta)/m_ec^2} 
+    \\
+    1+E(1-\cos\theta)/m_ec^2 &= \frac{E}{E'}
+    \\
+    1-\cos\theta &= \frac{E-E'}{EE'}m_ec^2
+    \\
+    \cos\theta &= 1-\frac{E-E'}{EE'}m_ec^2
+  \end{aligned}
+\end{equation}
+By plugging in the values and taking arccos we can find the angle:
+\begin{equation}
+  \begin{aligned}
+    \cos\theta &= 1-\frac{\qty{3}{MeV}}{\qty{10}{MeV}\cdot\qty{7}{MeV}}\qty{0.511}{MeV} \\
+    \cos\theta &= 0.978 \Rightarrow
+    \boxed{\theta = 12.0\si{\degree}}
+  \end{aligned}
+\end{equation}
+The momentum can be just found from (\ref{eq:momentum-energy-relative-5}):
+\begin{equation}
+  p = E'/c 
+  = \qty{7.0}{MeV}/\qty{3.00e8}{m/s} 
+  = \qty{2.3e-8}{MeV}/c^2 = \boxed{\qty{0.023}{eV}/c^2}
+\end{equation}
+\newpage
+%Done
+
+\problem{}
+Use the liquid drop model to estimate the mass (in \unit{u}) 
+and binding energy per nucleon (\unit{MeV/nucl}) for an atom of \ce{^234Ra}. 
+Compare the mass of \ce{^234Ra} determined with the liquid drop model to the 
+mass listed in Appendix B from the textbook
+(report the \% difference between the two estimates; 
+use the value from Appendix B in the denominator).
+
+\solution
+The general equation for the atomic mass under liquid drop model is
+\begin{equation}
+  M(\ce{_Z^A X}) 
+  = ZM(\ce{_1^1H}) + (A-Z)m_n - \frac{1}{c^2}\left[  
+    a_vA - a_sA^{2/3} - a_c \frac{Z^2}{A^{1/3}} - a_a \frac{(A-2Z)^2}{A} - \frac{a_p}{\sqrt{A}}
+  \right]
+\end{equation}
+And the total binding energy can be found as 
+\begin{equation}
+  BE(\ce{_Z^A X}) 
+  = a_vA - a_sA^{2/3} - a_c \frac{Z^2}{A^{1/3}} - a_a \frac{(A-2Z)^2}{A} - \frac{a_p}{\sqrt{A}}
+\end{equation}
+Here, the variables are:\par
+\begin{table}[h]
+  \begin{tabular}{c|l|l}
+    Symbol & Description & Value and Unit\\
+    \hline 
+    $M(\ce{_Z^A X})$ & Mass of atom & \textbf{To be found}, \unit{u} \\
+    $BE(\ce{_Z^A X})$ & Binding Energy of atom & \textbf{To be found}, \unit{MeV} \\
+    $A$ & Mass number & $234$ \\
+    $Z$ & Atomic number & $88$ \\
+    $M(\ce{_1^1H})$ & Hydrogen mass & \qty{938.78}{MeV}$/c^2$ \\
+    $m_n$ & Neutron mass & \qty{939.57}{MeV}$/c^2$ \\
+    $c$ & Speed of light & \qty{3.00e8}{m/s} \\
+    $a_v$ & Empirical constant & \qty{15.835}{MeV} \\
+    $a_s$ & Empirical constant & \qty{18.33}{MeV} \\
+    $a_c$ & Empirical constant & \qty{0.714}{MeV} \\
+    $a_a$ & Empirical constant & \qty{23.20}{MeV} \\
+    $a_p$ & Empirical constant & \qty{-11.2}{MeV}
+  \end{tabular}
+\end{table}
+The values we know were merged into this same table.
+
+We can plug them into the equation to get
+\begin{equation}
+\begin{aligned}
+  M(\ce{_88^234 Ra}) 
+  &= ZM(\ce{_1^1H}) + (A-Z)m_n - \frac{1}{c^2}\left[  
+    a_vA - a_sA^{2/3} - a_c \frac{Z^2}{A^{1/3}} - a_a \frac{(A-2Z)^2}{A} - \frac{a_p}{\sqrt{A}}
+  \right] \\
+  &= 88(\qty{938.78}{MeV}/c^2) + 146(\qty{939.57}{MeV}/c^2) - \frac{1}{c^2}\cdot\\ 
+  &\qquad\cdot\left[
+  \begin{multlined}
+    234(\qty{15.835}{MeV}) - 234^{2/3}(\qty{18.33}{MeV}) - \frac{88^2}{234^{1/3}}(\qty{0.714}{MeV}) - \\
+    - \frac{58^2}{234}(\qty{23.20}{MeV}) - \frac{\qty{-11.2}{MeV}}{\sqrt{234}}
+  \end{multlined}
+  \right]\\
+  &= (\qty{2.1801e5}{MeV}/c^2)\cdot\left(\frac{\qty{1}{u}}{\qty{931.5}{MeV}/c^2}\right)
+  \approx \boxed{\qty{234.04}{u}}
+\end{aligned}
+\end{equation}
+The part of our equation in square brackets indicated the total binding energy:
+\begin{equation}
+\begin{aligned}
+  BE(\ce{_88^234 Ra}) 
+  &= 
+  a_vA - a_sA^{2/3} - a_c \frac{Z^2}{A^{1/3}} - a_a \frac{(A-2Z)^2}{A} - \frac{a_p}{\sqrt{A}}
+  \\&=
+  \left[\begin{multlined}
+    234(\qty{15.835}{MeV}) - 234^{2/3}(\qty{18.33}{MeV}) - \frac{88^2}{234^{1/3}}(\qty{0.714}{MeV}) -\\
+    - \frac{58^2}{234}(\qty{23.20}{MeV}) - \frac{\qty{-11.2}{MeV}}{\sqrt{234}}
+  \end{multlined}\right]
+  \\&= \qty{1779}{MeV}
+\end{aligned}
+\end{equation}
+To find the binding energy \textit{per nucleon} we just divide 
+the total by the number of nucleons ($A$):
+\begin{equation}
+  BE(\ce{_88^234 Ra})_\text{per-nucleon}
+  =
+  BE(\ce{_88^234 Ra})/A
+  =
+  \qty{1779}{MeV}/\qty{234}{nucl}
+  =
+  \boxed{\qty{7.60}{MeV/nucl}}
+\end{equation}
+Comparing the mass we found earlier to the value from the textbook 
+$M_0(\ce{_88^234 Ra}) = \qty{234.050550}{u}$ the \% difference is
+(by definition)
+\begin{equation}
+  \frac{\abs{M_0(\ce{_88^234 Ra})-M(\ce{_88^234 Ra})}}{M_0(\ce{_88^234 Ra})}
+  = \frac{\abs{\qty{234.050550}{u}-\qty{234.04}{u}}}{\qty{234.050550}{u}}
+  = 0.000034411 = \boxed{0.0034411\%}
+\end{equation}
+%Done
+\end{document}

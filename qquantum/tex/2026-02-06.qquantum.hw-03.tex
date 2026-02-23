@@ -1,0 +1,404 @@
+\documentclass{problemset}
+
+\title{PHYS360, Homework 3}
+\author{Danya Zh}
+\date{\today}
+\usepackage{comment}
+
+\newcommand{\bv}[1]{\boldsymbol{ #1 }}
+\newcommand{\sub}[1]{$_{\text{#1}}$}
+
+\begin{document}
+\problem[7]{} % {{{
+Determine the column vectors representing the states $\ket{H}$ and $\ket{V}$ 
+using the states $\ket{L}$ and $\ket{R}$ as a basis.
+
+\textbf{Solution.}
+Without proof we state that $\ket{L}$ and $\ket{R}$ can be expressed as follows
+\begin{equation}
+  \begin{aligned}
+    \ket{L} &= \frac{1}{\sqrt{2}}\bigl(\ket{H} + i\ket{V}\bigr) \\
+    \ket{R} &= \frac{1}{\sqrt{2}}\bigl(\ket{H} - i\ket{V}\bigr)
+  \end{aligned}
+\end{equation}
+%
+Then, by taking conjugate of the inner product we obtain the following
+\begin{equation}
+  \begin{aligned}
+    \braket{L|H} = \braket{H|L}^* 
+    &= \frac{1}{\sqrt{2}}
+    ,\quad&
+    \braket{L|V} = \braket{V|L}^* 
+    &= \frac{-i}{\sqrt{2}}
+    \\
+    \braket{R|H} = \braket{H|R}^* 
+    &= \frac{1}{\sqrt{2}}
+    ,\quad&
+    \braket{R|V} = \braket{V|R}^* 
+    &= \frac{i}{\sqrt{2}}
+  \end{aligned}
+\end{equation}
+%
+Which allows us to write down 
+\begin{equation}
+  \begin{aligned}
+    \ket{H} 
+    &= \begin{pmatrix} \braket{L|H} \\ \braket{R|H} \end{pmatrix}_C 
+    &&= \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}_C 
+    \\
+    \ket{V} 
+    &= \begin{pmatrix} \braket{L|V} \\ \braket{R|V} \end{pmatrix}_C
+    &&= \frac{1}{\sqrt{2}} \begin{pmatrix} -i \\ i \end{pmatrix}_C
+  \end{aligned}
+\end{equation}
+
+% }}}
+%
+\problem[8]{} % {{{
+Verify that the vectors you found in the problem 7 are orthogonal.
+
+\textbf{Solution.}
+$\ket{H}_C$ and $\ket{V}_C$ are orthogonal, iff their inner product is zero.
+\begin{equation}
+  \begin{aligned}
+    \braket{H|V} 
+    &=
+    \left[\frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}_C\right]^*
+    \frac{1}{\sqrt{2}}\begin{pmatrix} -i \\ i \end{pmatrix}_C
+    \\&=
+    \frac{1}{2} \begin{pmatrix} 1 & 1 \end{pmatrix}_C
+    \begin{pmatrix} -i \\ i \end{pmatrix}_C
+    \\&=
+    \frac{1}{2}(-i + i) 
+    \\&= 0
+  \end{aligned}
+\end{equation}
+The inner product is zero, therefore the states must be orthogonal.
+\newline\qed
+% }}}
+%
+\newpage
+\problem[10]{} % {{{
+Work out the matrix representation of the projection operators 
+$\hat{P}_{H} = \ket{H}\bra{H}$ and $\hat{P}_{V} = \ket{V}\bra{V}$ 
+using the states $\ket{L}$ and $\ket{R}$ as a basis.
+Check that the relationships $\hat{P}_H^2 = \hat{P}_H$, $\hat{P}_V^2 = \hat{P}_V$,
+and $\hat{P}_V\hat{P}_H = \hat{P}_H\hat{P}_V = 0$ are satisfied using these matrix representations.
+
+\textbf{Solution.}
+By definition, the matrix representation of the horizontal projection operator is 
+\begin{equation}
+  \hat{P}_H = 
+  \begin{pmatrix}
+    \braket{L|\hat{P}_H|L} &
+    \braket{L|\hat{P}_H|R} \\
+    \braket{R|\hat{P}_H|L} &
+    \braket{R|\hat{P}_H|R}
+  \end{pmatrix}_C
+  \label{eq:hor-projection-c}
+\end{equation}
+%
+The $\hat{P}_H\ket{L}$ and $\hat{P}_H\ket{R}$ can be obtained by isolating the 
+$\ket{H}$ component from the expressions of $\ket{L}$ and $\ket{R}$ in the $HV$ basis:
+\begin{equation}
+  \begin{aligned}
+    \ket{L} &= \frac{1}{\sqrt{2}}\bigl(\ket{H} + i\ket{V}\bigr) 
+    \quad\Rightarrow\quad
+    \hat{P}_H\ket{L} = \frac{1}{\sqrt{2}}\ket{H}
+    \\
+    \ket{R} &= \frac{1}{\sqrt{2}}\bigl(\ket{H} - i\ket{V}\bigr)
+    \quad\Rightarrow\quad
+    \hat{P}_H\ket{R} = \frac{1}{\sqrt{2}}\ket{H}
+  \end{aligned}
+  \label{eq:hor-coeffs-simplified}
+\end{equation}
+%
+Plugging the results of (\ref{eq:hor-coeffs-simplified}) into 
+(\ref{eq:hor-projection-c}) we obtain
+\begin{equation}
+  \begin{aligned}
+    \hat{P}_H 
+    &= 
+    \begin{pmatrix}
+      \braket{L|\hat{P}_H|L} &
+      \braket{L|\hat{P}_H|R} \\
+      \braket{R|\hat{P}_H|L} &
+      \braket{R|\hat{P}_H|R}
+    \end{pmatrix}_C
+    \\&= 
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+      \braket{L|H} & \braket{L|H} \\
+      \braket{R|H} & \braket{R|H}
+    \end{pmatrix}_C
+    \\&= 
+    \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+      \braket{H|L}^* & \braket{H|L}^* \\
+      \braket{H|R}^* & \braket{H|R}^* 
+    \end{pmatrix}_C
+    \\&= 
+    \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}_C
+  \end{aligned}
+\end{equation}
+%
+We will follow the similar procedure working with $\hat{P}_V$.
+Its matrix representation is 
+\begin{equation}
+  \hat{P}_V = 
+  \begin{pmatrix}
+    \braket{L|\hat{P}_V|L} &
+    \braket{L|\hat{P}_V|R} \\
+    \braket{R|\hat{P}_V|L} &
+    \braket{R|\hat{P}_V|R}
+  \end{pmatrix}_C
+  \label{eq:vert-projection-c}
+\end{equation}
+%
+The $\hat{P}_V\ket{L}$ and $\hat{P}_V\ket{R}$ can be obtained by isolating the 
+$\ket{V}$ component from the expressions of $\ket{L}$ and $\ket{R}$ in the $HV$ basis:
+\begin{equation}
+  \begin{aligned}
+    \ket{L} &= \frac{1}{\sqrt{2}}\bigl(\ket{H} + i\ket{V}\bigr) 
+    \quad\Rightarrow\quad
+    \hat{P}_V\ket{L} = \frac{i}{\sqrt{2}}\ket{V}
+    \\
+    \ket{R} &= \frac{1}{\sqrt{2}}\bigl(\ket{H} - i\ket{V}\bigr)
+    \quad\Rightarrow\quad
+    \hat{P}_V\ket{R} = \frac{-i}{\sqrt{2}}\ket{V}
+  \end{aligned}
+  \label{eq:vert-coeffs-simplified}
+\end{equation}
+%
+Plugging the results of (\ref{eq:vert-coeffs-simplified}) into 
+(\ref{eq:vert-projection-c}) we obtain
+\begin{equation}
+  \begin{aligned}
+    \hat{P}_V 
+    &= 
+    \begin{pmatrix}
+      \braket{L|\hat{P}_V|L} & \braket{L|\hat{P}_V|R} \\
+      \braket{R|\hat{P}_V|L} & \braket{R|\hat{P}_V|R}
+    \end{pmatrix}_C
+    \\&= 
+    \frac{i}{\sqrt{2}}
+    \begin{pmatrix}
+      \braket{L|V} & -\braket{L|V} \\
+      \braket{R|V} & -\braket{R|V}
+    \end{pmatrix}_C
+    \\&= 
+    \frac{i}{\sqrt{2}}
+    \begin{pmatrix}
+      \braket{V|L}^* & -\braket{V|L}^* \\
+      \braket{V|R}^* & -\braket{V|R}^* 
+    \end{pmatrix}_C
+    \\&= 
+    \frac{i}{2} \begin{pmatrix} 
+      i^* & -i^* \\ 
+      (-i)^* & -(-i)^* 
+    \end{pmatrix}_C
+    \\&= 
+    \frac{i}{2} \begin{pmatrix} 
+      -i & \phantom{-}i \\ 
+      \phantom{-}i & -i 
+    \end{pmatrix}_C
+    \\&= 
+    \frac{1}{2} \begin{pmatrix} 
+      \phantom{-}1 & -1 \\ 
+      -1 & \phantom{-}1 
+    \end{pmatrix}_C
+  \end{aligned}
+\end{equation}
+%
+To summarize, we found that 
+\begin{equation}
+  \begin{aligned}
+    \hat{P}_H &= 
+    \frac{1}{2} \begin{pmatrix} 
+      1 & 1 \\ 
+      1 & 1 
+    \end{pmatrix}_C
+    \\
+    \hat{P}_V &=
+    \frac{1}{2} \begin{pmatrix} 
+      \phantom{-}1 & -1 \\ 
+      -1 & \phantom{-}1 
+    \end{pmatrix}_C
+  \end{aligned}
+\end{equation}
+The matrices are consistent with the given properties. 
+Projecting twice along the same axis is equivalent to a single projection:
+\begin{equation}
+  \begin{gathered}
+    \hat{P}_H^2 = 
+    \frac{1}{4} \begin{pmatrix} 
+      1 & 1 \\ 
+      1 & 1 
+    \end{pmatrix}_C
+    \begin{pmatrix} 
+      1 & 1 \\ 
+      1 & 1 
+    \end{pmatrix}_C
+    = \frac{1}{2} \begin{pmatrix} 
+      1 & 1 \\ 
+      1 & 1 
+    \end{pmatrix}_C
+    = \hat{P}_H
+    \\
+    \hat{P}_V^2 = 
+    \frac{1}{4} \begin{pmatrix} 
+      \phantom{-}1 & -1 \\
+      -1 & \phantom{-}1
+    \end{pmatrix}_C
+    \begin{pmatrix} 
+      \phantom{-}1 & -1  \\
+      -1 & \phantom{-}1  
+    \end{pmatrix}_C
+    = \frac{1}{2} \begin{pmatrix} 
+      \phantom{-}1 & -1 \\ 
+      -1 & \phantom{-}1
+    \end{pmatrix}_C
+    = \hat{P}_V
+  \end{gathered}
+\end{equation}
+%
+Projecting along one direction, and then the other results in a zero
+\begin{equation}
+  \begin{gathered}
+    \hat{P}_H\hat{P}_V = 
+    \frac{1}{4} \begin{pmatrix} 
+      1 & 1 \\ 
+      1 & 1 
+    \end{pmatrix}_C
+    \begin{pmatrix} 
+      \phantom{-}1 & -1 \\ 
+      -1 & \phantom{-}1 
+    \end{pmatrix}_C
+    = 0
+    \\
+    \hat{P}_V\hat{P}_H = 
+    \frac{1}{4} \begin{pmatrix} 
+      \phantom{-}1 & -1 \\
+      -1 & \phantom{-}1
+    \end{pmatrix}_C
+    \begin{pmatrix} 
+      1 & 1  \\
+      1 & 1  
+    \end{pmatrix}_C
+    = 0
+  \end{gathered}
+\end{equation}
+\newline\qed
+% }}}
+%
+
+\begin{comment}
+\newpage
+\problem[15]{} % {{{
+Find the eigenvalues and eigenstates of $\hat{R}_p(\theta)$.
+
+\textbf{Solution.}
+The matrix representation of $\hat{R}_p(\theta)$ is
+\begin{equation}
+  \hat{R}_p(\theta) = 
+  \begin{pmatrix}
+    \cos\theta & -\sin\theta \\
+    \sin\theta & \cos\theta
+  \end{pmatrix}_{HV}
+\end{equation}
+%
+The eigenvalues satisfy the following equation
+\begin{equation}
+  \begin{aligned}
+    \begin{vmatrix}
+      \cos\theta - \lambda & -\sin\theta \\
+      \sin\theta & \cos\theta - \lambda
+    \end{vmatrix}
+    &= 0 
+    \\
+    (\cos\theta - \lambda)^2 + \sin^2\theta 
+    &= 0
+    \\
+    \lambda^2 - 2\lambda\cos\theta + 1 
+    &= 0
+  \end{aligned}
+\end{equation}
+By the quadratic formula, the eigenvalues are
+\begin{equation}
+  \lambda 
+  = \frac{4\cos\theta \pm \sqrt{4\cos^2\theta - 4}}{2}
+  = 2\cos\theta \pm \sin\theta
+  \;\Rightarrow\;
+  \begin{cases}
+    \lambda_1 = 2\cos\theta + \sin\theta \\
+    \lambda_2 = 2\cos\theta - \sin\theta
+  \end{cases}
+\end{equation}
+%
+The eigenstates $\ket{\lambda_1}$ can be found as the solution to the following system
+\begin{equation}
+  (\hat{R}_p(\theta) - \lambda_1 \hat{1}) \ket{\lambda_1}
+  = \begin{pmatrix}
+    -\cos\theta - \sin\theta & -\sin\theta \\
+    \sin\theta & -\cos\theta - \sin\theta 
+  \end{pmatrix} \begin{pmatrix}
+    \braket{H|\lambda_1} \\
+    \braket{V|\lambda_1}
+  \end{pmatrix}
+  = 0
+\end{equation}
+%
+This leads us to the following linear system:
+\begin{equation}
+  \begin{cases}
+    -(\cos\theta + \sin\theta)\braket{H|\lambda_1} 
+    - (\sin\theta)\braket{V|\lambda_1} = 0 \\
+    (\sin\theta)\braket{H|\lambda_1} 
+    - (\cos\theta + \sin\theta)\braket{V|\lambda_1} = 0
+  \end{cases}
+\end{equation}
+The first equation allows us to express 
+$\braket{V|\lambda_1} = -(\cot\theta + 1)\braket{H|\lambda_1}$.
+Substituting into the second equation we obtain
+\begin{equation}
+  \begin{aligned}
+    &(\sin\theta)\braket{H|\lambda_1} 
+    - (\cos\theta + \sin\theta)\braket{V|\lambda_1} = 0
+    \\
+    &(\sin\theta)\braket{H|\lambda_1} 
+    + (\cos\theta + \sin\theta)(\cot\theta + 1)\braket{H|\lambda_1} = 0
+    \\
+    &[
+      2\cos\theta + 2\sin\theta + \cos^2\theta/\sin\theta
+    ]\braket{H|\lambda_1} = 0
+    \\
+    &\left[
+      \frac{\sin2\theta + \sin^2\theta + 1}{\sin\theta}
+    \right]\braket{H|\lambda_1} = 0
+  \end{aligned}
+\end{equation}
+
+% }}}
+%
+\newpage
+\problem[16]{} % {{{
+Prove that the eigenvalues of a Hermitian operator are real.
+
+\textbf{Solution.}
+% }}}
+%
+\newpage
+\problem[20]{} % {{{
+Prove that for a Hermitian operator $\hat{O}$, it is possible to express a function 
+of $\hat{O}$, denoted $f(\hat{O})$, as 
+\begin{equation}
+  f(\hat{O}) = \sum_i f(\lambda_i) \ket{\lambda_i}\bra{\lambda_i}
+\end{equation}
+Here the $\lambda_i$ are the eigenvalues of $\ket{O}$,
+and the $\ket{\lambda_i}$ are the corresponding eigenstates.
+
+\textbf{Solution.}
+% }}}
+%
+\end{comment}
+\end{document}

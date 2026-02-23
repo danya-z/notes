@@ -1,0 +1,69 @@
+\documentclass{note}
+
+\title{PHYS306. Taylor polynomial}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{In the previous lectures}
+Defined functions, limits, basic limit properties, 
+derivatives, basic derivative properties. 
+
+Having defined $\ln$ as the $\int_1^x \frac{1}{x}$
+we've derived the conventional properties of the logarithm and $e$.
+
+\section{Taylor's polynomial}
+Let's look at some function $F$ expressed as a polynomial:
+\[
+  F(x) = a_0 + a_1x + a_2x^2 + \dots + a_nx^n
+\]
+We can get the coefficients of this polynomial by 
+looking at the derivatives of the function.
+\[
+  F^{(n)}(0) = n!a_n
+\]
+Which allows us to express the function as an Euler's sum:
+\[
+  \sum_{n=0}^{\infty} \frac{F^{(n)}(x=0)}{n!}x^n
+\]
+The general form of this expression is known as the Taylor expansion:
+\[
+  F(x) = \sum_{n=0}^{\infty} \frac{F^{(n)}(x_0)}{n!}(x-x_0)^n
+\]
+We can use it to approximate values.
+For example, let's approximate $e$.
+\[
+\begin{aligned}
+  e &= \frac{e^0}{0!} + \frac{e^0}{1!} + \frac{e^0}{2!} + \frac{e^0}{3!} + \frac{e^0}{4!}\\ 
+  &= 1 + 1 + 1/2 + 1/6 + 1/24 + 1/120 \\
+  &= 2.7167 \text{ (this is pretty good)}
+\end{aligned}
+\]
+What about approximating functions, like logarithm?
+In the example below we try to approximate it around the point $x = 1$.
+\[
+\begin{aligned}
+  \ln(x) &= \sum_{n=0}^\infty \frac{\ln^{(n)}(1)}{n!}(x-1)^n \\
+        &= \sum_{n=0}^\infty (-1)^{n+1}\frac{(n-1)!}{n!x^n}(x-1)^n \\
+        &= \sum_{n=0}^\infty \frac{(-1)^{n+1}}{nx^n}(x-1)^n \\
+\end{aligned}
+\]
+From this form we can derive the well-known approximation for log:
+\[
+  \ln(x+1) = 
+  \sum_{n=1}^\infty \frac{(-1)^{n-1}x^n}{n} =
+  x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \dots
+\]
+Note, that this only converges for $x\in[-1,1]$.
+
+\subsection{Application to physics}
+Consider a potential function $V(x)$. Let's approximate:
+\[
+  V(x) = V(x_0) + V^{'}(x_0)(x-x_0) + V^{''}(x_0)(x-x_0)^2 + \dots
+\]
+Now, at the local extrema $x_0$ this approximation becomes:
+\[
+  V(x) = V(x_0) + V^{''}(x_0)(x-x_0)^2 + \dots
+\]
+Which is kind of cool. Right?
+\end{document}

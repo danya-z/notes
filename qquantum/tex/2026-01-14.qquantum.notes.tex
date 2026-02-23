@@ -1,0 +1,1631 @@
+\documentclass{note}
+\usepackage{booktabs}
+
+\title{PHYS360, Notes}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Classical Polarization} % {{{
+\subsection{Definition}
+Consider a E\&M plane wave, travelling in the $z$-axis.
+Splitting it into its $x$ and $y$ components we obtain
+\begin{equation}
+  \bm{E} = E_x\bm{u}_x + E_y\bm{u}_y
+  \label{eq:field-split-xy}
+\end{equation}
+where 
+\begin{equation}
+  \begin{cases}
+    E_x = E_{0x} \cos(kz - \omega t) \\
+    E_y = E_{0y} \cos(kz - \omega t + \phi)
+  \end{cases}
+  \label{eq:field-components-trigonometric-form}
+\end{equation}
+Note that these two components differ in amplitude and phase.
+We will attempt to describe these relative differences by \textit{polarization}.
+To do so, we will have to rewrite the field equation in a way that isolates the component differences (relative amplitude and phase).
+
+First, let's rewrite the components from (\ref{eq:field-components-trigonometric-form})
+in an exponential form:
+\begin{equation}
+  \begin{cases}
+    E_x = E_{0x} e^{i(kz - \omega{t})} \\
+    E_y = E_{0y} e^{i(kz - \omega{t} + \phi)}
+  \end{cases}
+  \label{eq:field-components-exponential-form}
+\end{equation}
+Substitute it into the field equation (\ref{eq:field-split-xy}) we obtain
+\begin{equation}
+  \begin{aligned}
+    \bm{E} 
+    &= E_x\bm{u}_x + E_y\bm{u}_y
+    \\&= 
+    E_{0x} e^{i(kz - \omega{t})} \bm{u}_x + 
+    E_{0y} e^{i(kz - \omega{t} + \phi)} \bm{u}_y
+    \\&= E_{0} e^{i(kz - \omega{t})} 
+    \left[
+      \frac{E_{0x}}{E_0} \bm{u}_x 
+      +\frac{E_{0y}}{E_0} e^{i\phi} \bm{u}_y 
+    \right]
+  \end{aligned}
+\end{equation}
+%
+The square bracket term is what we are after. 
+It is a unit vector we shall call "polarization vector" or "Jones vector".
+It describes the relationship between $E_x$ and $E_y$.
+\begin{equation}
+  \bm{\varepsilon} \equiv 
+  \left[
+    \frac{E_{0x}}{E_0} \bm{u}_x 
+    + \frac{E_{0y}}{E_0} e^{i\phi} \bm{u}_y 
+  \right]
+\end{equation}
+Note that this vector is, in general, complex.
+It also defines the following relationship:
+\begin{equation}
+  \bm{E} = E_0e^{i(kz-\omega t)} \bm{\varepsilon}
+\end{equation}
+From those two facts, we can derive that the light's optical intensity 
+does not oscillate:
+\begin{equation}
+  \begin{aligned}
+    I 
+    &\equiv \abs{\bm{E}}^2 = \bm{E} \cdot \bm{E}^*
+    \\&= 
+    (E_0e^{-i(kz-\omega t)} \varepsilon) \cdot
+    (E_0e^{-i(kz-\omega t)} \varepsilon^*) 
+    \\&=
+    E_0^2
+  \end{aligned}
+\end{equation}
+
+\subsection{Special Cases: Linear and Circular Polarization}
+Consider a special case of zero phase shift $\phi = 0$.
+In this case the polarization vector is real, and is equal to
+\begin{equation}
+  \bm{\varepsilon} =
+  \left[
+    \frac{E_{0x}}{E_0} \bm{u}_x 
+    + \frac{E_{0y}}{E_0} \bm{u}_y 
+  \right]
+\end{equation}
+Due to $\bm{E} = E_0e^{i(kz-\omega t)} \bm{\varepsilon}$,
+at any point in time and space the field vector will point along the same line, 
+at an angle $\theta = \atan(\frac{E_{0y}}{E_{0x}})$ to the $x$-axis. 
+In this special case, we say that the light is linearly polarized.
+
+Similarly, in the special case of $\phi = \pi/2$ and $E_{0x} = E_{0y}$ 
+the polarization vector is 
+\begin{equation}
+  \bm{\varepsilon} = \frac{1}{\sqrt{2}} (\bm{u}_x + i\bm{u}_y)
+\end{equation}
+And the wave components are simply
+\begin{equation}
+  E_x = \frac{E_0}{\sqrt{2}} \cos(\omega t),\quad
+  E_y = \frac{E_0}{\sqrt{2}} \sin(\omega t)
+\end{equation}
+Resulting in a full rotation of the polarization vector 
+each oscillation period. 
+In this special case, we say that the light is circularly polarized. 
+Note that there are two types of circular polarization: 
+right-circular, and left-circular (named after the appropriate hand mnemonics).
+% }}}
+
+\newpage
+\section{Transforming Polarization} % {{{
+\subsection{Birefringence}
+Before covering birefringence, let's cover the behavior of conventional media like glass and water. 
+Such media have an index of refraction associated with them, $n = c/v$.
+Refraction causes phase shift, which is typically only dependent on the frequency of the light (this effect is called dispersion), 
+\ul{but not on the polarization or direction of propagation}.
+The media for which this property holds are called \textit{isotropic}.
+
+In \textit{anisotropic} media the index of refraction depends on the polarization.
+Birefringent materials are a subset of such media. 
+They are crystalline in structure, having one or more preferred direction in space.
+Light polarized in one direction will have a different refraction index
+to a light polarized in another direction.
+Due to that property, birefringent materials can "decompose" light into two perpendicularly polarized waves. 
+We will study birefringent properties among other things.
+
+\subsection{Linear Polarizers}
+A linear polarizer has a preferred direction of polarization,
+called the \textit{transmission axis}. 
+It will only transfer the light polarized in said direction.
+Let's explicitly write down the field transmitted by such a polarizer.
+First, consider the following incident wave with arbitrary polarization:
+\begin{equation}
+  \bm{E}_i = E_0e^{i(kz-\omega t)} \bm{\varepsilon}
+\end{equation}
+Say the transmission axis points along the direction of $\bm{u}_\theta$,
+where $\theta$ is the angle between the transmission axis and the horizontal 
+axis.\footnote{
+  We will refer to the $x$-axis as horizontal, and the $y$-axis as vertical
+}
+Then the transmitted field is
+\begin{equation}
+  \bm{E}_t 
+  = (\bm{E}_i \cdot \bm{u}_\theta) \bm{u}_\theta
+  = E_0 e^{i(kz-\omega t)} (\bm{\varepsilon} 
+  \cdot \bm{u}_\theta) \bm{u}_\theta
+\end{equation}
+As expected, the transmitted field is linearly polarized along $\bm{u}_\theta$,
+and the amplitude is reduced by a factor of $\bm{\varepsilon} \cdot \bm{u}_\theta$.
+It is easy to see that the intensity of linearly polarized light decreases by 
+the factor of $\cos^2(\theta-\psi)$, where $\psi$ is the light's polarization angle.
+For a circularly polarized light, the field amplitude is reduced by a factor of 
+$\frac{1}{\sqrt{2}}$, and the intensity by the factor of $\frac{1}{2}$,
+independent of the direction of the polarizer axis.
+
+\subsection{Linearity of Polarization}
+Let's consider the polarization vectors $\bm{\varepsilon}_H = \bm{u}_x$
+and $\bm{\varepsilon}_V = \bm{u}_y$ the "basis" polarization vectors.
+Then, we can express common polarization vectors as follows:
+% Table of Polarization Vectors {{{
+\begin{table}[ht]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{} l l @{}}
+    \toprule
+    \textbf{Polarization} & \textbf{Jones Vector} \\
+    \midrule
+    Horizontal
+    & $\bm{\varepsilon}_H
+    = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ \\
+    Vertical
+    & $\bm{\varepsilon}_V
+    = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ \\
+    Linear, angle $\theta$
+    & $\bm{\varepsilon}_\theta
+    = \begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}$ \\
+    Left-circular
+    & $\bm{\varepsilon}_L
+    = \dfrac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ i \end{pmatrix}$ \\
+    Right-circular
+    & $\bm{\varepsilon}_R
+    = \dfrac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ -i \end{pmatrix}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Common polarization vectors}
+  \label{tab:polarization-vectors}
+\end{table}
+% }}}
+
+We already know that optical elements can modify polarization. 
+It just so happens that such transformations are often linear,
+which allows us to express them as matrices. 
+We will call such matrices Jones matrices, and denote them with a symbol $\bar{J}$.
+Table \ref{tab:jones-matrices} presents a list of common optical elements
+and their Jones matrices.
+% Table of Jones Matrices {{{
+\begin{table}[ht]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{} l l @{}}
+    \toprule
+    \textbf{Optical Element} & \textbf{Jones Matrix} \\
+    \midrule
+    Horizontal polarizer
+    & $\bar{J}_H
+    = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ \\
+    Vertical polarizer
+    & $\bar{J}_V
+    = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ \\
+    Linear polarizer, angle $\theta$
+    & $\bar{J}_\theta
+    = \begin{pmatrix}
+      \cos^2\theta & \cos\theta\sin\theta \\
+      \cos\theta\sin\theta & \sin^2\theta
+    \end{pmatrix}$ \\
+    Half-wave plate, fast axis $\theta$
+    & $\bar{J}_{\lambda/2,\theta}
+    = \begin{pmatrix}
+      \cos2\theta & \sin2\theta \\
+      \sin2\theta & -\cos2\theta
+    \end{pmatrix}$ \\
+    Quarter-wave plate, fast axis $\theta$
+    & $\bar{J}_{\lambda/4,\theta}
+    = \begin{pmatrix}
+      \cos^2\theta + i\sin^2\theta & (1-i)\sin\theta\cos\theta \\
+      (1-i)\sin\theta\cos\theta & \cos^2\theta+i\cos^2\theta
+    \end{pmatrix}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Common Jones matrices}
+  \label{tab:jones-matrices}
+\end{table}
+% }}}
+
+Now, since all of these transformations are linear,
+we can simply combine them via matrix multiplication.
+If light passes through polarizer with Jones matrix $\bar{J}_1$ and then $\bar{J}_2$,
+then the resulting polarization is going to be as follows:
+\begin{equation}
+  \bm{\varepsilon}_{out} = \bar{J}_2\bar{J}_1 \bm\varepsilon_{in}
+\end{equation}
+
+\subsection{Eigenvalues} % {{{
+In addition to matrix multiplication, 
+the linear model of polarizers inherits eigenvalues from linear algebra,
+with many polarizers having their eigenvectors and eigenvalues.
+For example, for a simple $45^\circ$ polarizer, the eigenvalues can be found as
+the solutions to $\det(\bar{J}_{45^\circ} - \lambda \bar{I}) = 0$:
+\begin{equation}
+  \begin{vmatrix}
+    (\frac{1}{2} - \lambda) & \frac{1}{2} \\
+    \frac{1}{2} & (\frac{1}{2} - \lambda)
+  \end{vmatrix} = 0
+  \qquad\Longleftrightarrow\qquad
+  \lambda(\lambda-1) = 0
+\end{equation}
+By considering the two eigenvalues $\lambda_a = 0$ and $\lambda_b = 1$, 
+we get two systems to solve, and two sets of eigenvectors:
+\begin{equation}
+  \begin{aligned}
+    \lambda_a = 0 \colon & 
+    \begin{pmatrix}
+      \frac{1}{2} & \frac{1}{2} \\
+      \frac{1}{2} & \frac{1}{2}
+    \end{pmatrix} 
+    \begin{pmatrix} \alpha \\ \beta \end{pmatrix} = 0 
+    &&\Rightarrow\; 
+    \alpha = -\beta
+    &&\Rightarrow\;
+    \bm{\varepsilon}_a = \frac{\pm 1}{\sqrt{2}} \begin{pmatrix} -1 \\ 1 \end{pmatrix}
+    \\
+    \lambda_b = 1 \colon & 
+    \begin{pmatrix}
+      \frac{-1}{2} & \frac{1}{2} \\
+      \frac{1}{2} & \frac{-1}{2}
+    \end{pmatrix} 
+    \begin{pmatrix} \alpha \\ \beta \end{pmatrix} = 0 
+    &&\Rightarrow\; 
+    \alpha = \beta
+    &&\Rightarrow\;
+    \bm{\varepsilon}_b = \frac{\pm 1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}
+  \end{aligned}
+\end{equation}
+Upon closer investigation, both solutions make sense. 
+Linearly polarized fields, aligned with the polarizer will pass through unchanged
+(hence the eigenvalue of 1),
+and the ones "perpendicular to the polarizer" will be completely absorbed
+(hence the eigenvalue of 0).
+% }}}
+% }}}
+
+\newpage
+\section{Polarization Interferometer} % {{{
+\subsection{The naive approach}
+Consider a linearly polarized light with
+$\bm{\varepsilon} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}$, 
+that is incident on the following system of two horizontal-vertical polarizers, 
+each denoted PA$_{\text{HV}}$:
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{"interferometer-model.png"}
+  \label{fig:interferometer-model}
+\end{figure}
+
+Consider PA$_{\text{HV}}$ to be a combination of a vertical and horizontal polarizer,
+with an added quirk.
+One of the split beams will have a longer pathlength, 
+introducing a phase shift of $\psi$ to it.
+This can be expressed in the Jones matrix as
+\begin{equation}
+  \bar{J}_{HV} = \bar{J}_V + \bar{J}_\psi\bar{J}_H
+  = 
+  \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}
+  +
+  \begin{pmatrix} e^{i\psi} & 0 \\ 0 & 1 \end{pmatrix}
+  \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}
+  =
+  \begin{pmatrix} e^{i\psi} & 0 \\ 0 & 1 \end{pmatrix}
+\end{equation}
+%
+Passing through both polarizers, the beam is split, phase shifted, and recombined.
+The system achieves the goal of changing the polarization,
+but relies on a major pathlength difference to introduce the phase shift. 
+Highly localized lasers, cannot afford this luxury. 
+
+\subsection{Better approach}
+Now, to avoid introducing major pathlength difference,
+let us consider the following system:
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{"interferometer-better.png"}
+  \label{fig:interferometer-better}
+\end{figure}
+
+The main difference here is the half-wave plate in the middle, 
+that rotates $\bm{\varepsilon}$ by $90^\circ$, 
+turning horizontal polarization into vertical and vice versa. 
+Then, any pathlength difference introduced by the first PA$_\text{HV}$ 
+will be compensated by the second one.
+
+When the system is "as described", the path lengths are the same, 
+and there is no interference. 
+But if we rotate either PA$_\text{HV}$ by a small angle, 
+we will introduce a \textit{small} change in path lengths, 
+which is enough to cause a phase shift of $\phi$.
+\begin{equation}
+  \begin{aligned}
+    \bar{J}
+    &= 
+    \bar{J}_\phi \bar{J}_{\lambda/2} \bar{J}_V 
+    + \bar{J}_{\lambda/2} \bar{J}_H
+    \\&= 
+    \begin{pmatrix} e^{i\phi} & 0 \\ 0 & 1 \end{pmatrix}
+    \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+    \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}
+    + 
+    \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+    \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}
+    \\&= 
+    \begin{pmatrix} 0 & e^{i\phi} \\ 0 & 0 \end{pmatrix}
+    + \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}
+    \\&=
+    \begin{pmatrix} 0 & e^{i\phi} \\ 1 & 0 \end{pmatrix}
+  \end{aligned}
+\end{equation}
+Having found the system's Jones matrix, we can find how it changes a beam:
+\begin{equation}
+  \bm{\varepsilon}_\mt{out}
+  = \bar{J} \bm{\varepsilon}_\mt{in}
+  = \frac{1}{\sqrt{2}} 
+  \begin{pmatrix} 0 & e^{i\phi} \\ 1 & 0 \end{pmatrix}
+  \begin{pmatrix} 1 \\ 1 \end{pmatrix}
+  = \frac{1}{\sqrt{2}}
+  \begin{pmatrix} e^{i\phi} \\ 1 \end{pmatrix}
+\end{equation}
+%
+Now, to complete the system, let us mount a $45^\circ$ polarizer to the end,
+splitting the beam once again to obtain signal modulation.
+Recall that the $45^\circ$ polarizer's Jones matrix is
+\begin{equation}
+  \bar{J}_{45^\circ} = \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}
+\end{equation}
+%
+The polarization of the $+45^\circ$ polarized output beam is then
+\begin{equation}
+  \bm{\varepsilon}_\mt{final}
+  = \bar{J}_{45^\circ} \; \bm{\varepsilon}_\mt{out}
+  = \frac{1}{2\sqrt{2}}
+  \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}
+  \begin{pmatrix} e^{i\phi} \\ 1 \end{pmatrix}
+  = \frac{1}{2\sqrt{2}}
+  \begin{pmatrix} e^{i\phi} + 1 \\ e^{i\phi} + 1 \end{pmatrix}
+  = \frac{e^{i\phi} + 1}{2\sqrt{2}}
+  \begin{pmatrix} 1 \\ 1 \end{pmatrix}
+  = \frac{e^{i\phi} + 1}{2}
+  \bm{\varepsilon}_\mt{in}
+\end{equation}
+Now, we can calculate the intensity of this beam as 
+\begin{equation}
+  \begin{aligned}
+    I_\mt{final} &= I_\mt{in} \abs{\frac{1+e^{i\phi}}{2}}^2
+    \\&= I_\mt{in} \left[ \frac{(1+e^{i\phi}) + (1+e^{-i\phi})}{4} \right]
+    \\&= I_\mt{in} \left[ \frac{2 + e^{i\phi} + e^{-i\phi}}{4} \right]
+    \\&= I_\mt{in} \left[ \frac{1 + \cos\phi}{2} \right]
+  \end{aligned}
+\end{equation}
+%
+When the phase is adjusted to $\phi = 0$, we observe constructive interference, 
+and all of the incident light is output through the $+45^\circ$ output port.
+When the plate is adjusted to $\phi = \pi$, the beams interfere destructively, 
+and all of the incident light is output through the $-45^\circ$ output port instead.
+% }}}
+
+\newpage
+\section{Representing and Modifying Quantum State} % {{{
+\subsection{Quantum State} % {{{
+In the quantum realm, we analyse individual photons, rather than electromagnetic waves.
+The polarization is then conveyed by the photon's quantum state;
+it generally denoted $\ket{\psi}$, and is often referred to as the wave function,
+wave vector, or state vector. 
+
+\ul{Quantum state $\ket{\psi}$ is a vector quantity, 
+which belong to \textit{Hilbert space}, and not to $\C^2$
+}, as opposed to polarization vectors $\bm{\varepsilon}$.
+
+What is \textit{Hilbert space}? 
+In our case it is a space of objects that satisfies the properties described below.
+
+\begin{alphabetize}
+  \item The state vectors are decomposable into the \textit{basis states}:
+    $\ket{H}$ and $\ket{V}$. 
+    In addition to that, $\ket{H}$ and $\ket{V}$ correspond to the basis vectors
+    $\bm{\varepsilon}_H$ and $\bm{\varepsilon}_V$.
+    \begin{equation}
+      \ket{\psi} = c_H\ket{H} + c_V\ket{V}, \quad  \text{where $c_H, c_V \in \C$}
+    \end{equation}
+    
+  \item For each state vector denoted \textit{ket} $\ket{\psi}$, 
+    there is an "conjugate" denoted \textit{bra} $\bra{\psi}$.
+    \begin{equation}
+      \bra{\psi} = \ket{\psi}^*
+    \end{equation}
+
+  \item The "conjugate" of a state vector is a "conjugate" of its components:
+    \begin{equation}
+      \begin{aligned}
+        \ket{\psi} &= c_H\ket{H} + c_V\ket{V} \\
+        \bra{\psi} &= c_H^*\bra{H} + c_V^*\bra{V}
+      \end{aligned}
+    \end{equation}
+
+  \item There is an inner product defined for all pairs of bra and ket 
+    (\textit{bra-ket}):
+    \begin{equation}
+      \braket{\psi_1 | \psi_2} = c_0, \text{ where $c_0 \in \C$}
+    \end{equation}
+    
+  \item The inner product of unit vectors corresponds to orthogonality:
+    \begin{equation}
+      \begin{aligned}
+        \braket{H|H} = \braket{V|V} = 1 \\
+        \braket{H|V} = \braket{V|H} = 0
+      \end{aligned}
+    \end{equation}
+\end{alphabetize}
+
+From these rules, we can derive the following
+\begin{equation}
+  \braket{H|\psi} 
+  = \braket{H|c_H|H} + \braket{H|c_V|V} = c_H\braket{H|H} + c_V\braket{H|V} 
+  = c_H 
+\end{equation}
+In other words, state vector's coefficients can be found as
+\begin{equation}
+  \ket{\psi} = c_H\ket{H} + c_V\ket{V} 
+  \;\Rightarrow\;
+  \begin{cases}
+    c_H = \braket{H|\psi} \\
+    c_V = \braket{V|\psi}
+  \end{cases}
+\end{equation}
+
+Since any state vector can be decomposed, we can express state vectors in general as 
+a vector in $\C^2$
+\begin{equation}
+  \ket{\psi}
+  = \begin{pmatrix} c_H \\ c_V \end{pmatrix}_{HV}
+  = \begin{pmatrix} \braket{H|\psi} \\ \braket{V|\psi} \end{pmatrix}_{HV}
+  \label{eq:HV-basis}
+\end{equation}
+While (\ref{eq:HV-basis}) expresses $\ket{\psi}$ in the $HV$ basis,
+we can express it in any other basis 
+(e.g, with $\braket{+45|\psi}$ and $\braket{-45|\psi}$).
+
+In addition to that, we usually write kets as column vectors, and bras as row vectors:
+\begin{equation}
+  \bra{\psi} 
+  = \begin{pmatrix} c_H^* & c_V^* \end{pmatrix}_{HV}
+  = \begin{pmatrix} \braket{H|\psi}^* & \braket{V|\psi}^* \end{pmatrix}_{HV}
+  = \begin{pmatrix} \braket{\psi|V} & \braket{\psi|H} \end{pmatrix}_{HV}
+\end{equation}
+% }}}
+\subsection{Modifying Quantum State} % {{{
+Quantum mechanical transformation of state is represented by \textbf{operators},
+which are denoted with a "hat" ($\hat{\phantom{x}}$) symbol:
+\begin{equation}
+  \hat{O} \ket{\psi_1} = \ket{\psi_2}
+\end{equation}
+%
+Operators are \textit{linear}: they satisfy additivity and homogeneity,
+but not necessarily commutativity. 
+Mathematically, we can express that array of properties as
+\begin{align}
+  \hat{O}(c\ket{\psi_1}) &= c\hat{O}\ket{\psi_1}
+  \\
+  \bigl(\hat{O}_1 + \hat{O}_2\bigr) \ket{\psi} 
+  &= \hat{O}_1\ket{\psi} + \hat{O}_2\ket{\psi}
+  \\
+  \hat{O} \bigl(\ket{\psi_1} + \ket{\psi_2}\bigr) 
+  &= \hat{O}\ket{\psi_1} + \hat{O}\ket{\psi_2}
+  \\
+  \hat{O}_2\bigl(\hat{O}_1\ket{\psi}\bigr) 
+  &= \bigl(\hat{O}_2\hat{O}_1\bigr)\ket{\psi}
+  \\ 
+  \hat{O}_2\hat{O}_1 &\neq \hat{O}_1\hat{O}_2
+\end{align}
+%
+In addition to that, we define a \textbf{function of the operator} in terms of its 
+power series representation. For example, the exponent of an operator is defined as
+\begin{equation}
+  e^{\hat{O}} \equiv \sum_{n=0}^{\infty} \frac{1}{n!} \hat{O}^n,
+  \text{ where }\hat{O}^n = \underbrace{\hat{O}\hat{O}\dotsm\hat{O}}_{n\;\mt{terms}}
+\end{equation}
+
+In discussing operators we will often refer to a \textbf{rotation operator}:
+it describes a right-handed rotation through an angle of $\theta$ about the given 
+axis $\bm{u}$. Such operator is denoted $\hat{R}(\theta,\bm{u})$. 
+
+We will often assume rotation about the axis of propagation, 
+simplifying the notation to $\hat{R}_p(\theta)$.
+To give a simple example, a $45^\circ$ rotation operator, applied to 
+a horizontally polarized photon is denoted as follows:
+\begin{equation}
+  \hat{R}_p(45^\circ) \ket{H} = \ket{+45}
+\end{equation}
+% }}}
+\subsection{Adjoint Operators} % {{{
+Bra vectors can be modified by operators just like ket vectors:
+\begin{equation}
+  \bra{\psi_1}\hat{O} = \bra{\psi_2}
+\end{equation}
+However, one cannot assume that effects of an operator on a ket vector 
+will be the same if applied to a bra vector.
+It \textbf{can't be}, for example that $\bra{H} \hat{R}_p(45^\circ) = \bra{+45}$,
+since then we get a contradiction
+\begin{equation}
+  \begin{aligned}
+    \braket{H|\hat{R}_p(45^\circ) \hat{R}_p(45^\circ)|H}
+    &= \left[\bra{H}\hat{R}_p(45^\circ)\right] \left[\hat{R}_p(45^\circ)\ket{H}\right]
+    &&= \braket{+45|+45} 
+    &&= 1
+    \\
+    \braket{H|\hat{R}_p(45^\circ) \hat{R}_p(45^\circ)|H}
+    &= \bra{H}\left[\hat{R}_p(45^\circ) \hat{R}_p(45^\circ)\ket{H}\right]
+    &&= \braket{H|V} 
+    &&= 0
+  \end{aligned}
+\end{equation}
+%
+In order to obtain the equivalent result when operating on the bra vector,
+we need to use an \textbf{adjoint operator}, denoted with a dagger ($\dagger$):
+\begin{equation}
+  \bra{H} \hat{R}_p^\dag(45^\circ) = \bra{+45}
+\end{equation}
+%
+The adjoint operators have the following property:
+\begin{equation}
+  (\hat{O}_1\hat{O}_2)^\dag
+  =
+  \hat{O}_2^\dag \hat{O}_1^\dag
+\end{equation}
+% }}}
+\subsection{Unitary and Inverse Operators} % {{{
+Consider a wave state $\psi_1$ and an operator $\hat{U}$ that (in general) conserves 
+the normalization of state; meaning that $\hat{U}\ket{\psi_1} = \ket{\psi_2}$ 
+is normalized. Then it must hold that
+\begin{equation}
+  \left[\bra{\psi_1}\hat{U}^\dag\right] \left[\hat{U}\ket{\psi_1}\right] 
+  = \braket{\psi_2|\psi_2} = 1
+\end{equation}
+%
+By regrouping we obtain
+\begin{equation}
+  \bra{\psi_1} \left[\hat{U}^\dag \hat{U}\ket{\psi_1}\right] 
+  = \braket{\psi_1|\psi_3} = 1
+\end{equation}
+%
+The above equality holds only if $\ket{\psi_3} = \ket{\psi_1}$, and therefore
+\begin{equation}
+  \psi_1 = \psi_3 = \hat{U}^\dag \hat{U} \ket{\psi_1}
+\end{equation}
+%
+From this we will conclude that
+\begin{equation}
+  \hat{U}^\dag \hat{U} = \hat{U}\hat{U}^\dag = \hat{1}
+\end{equation}
+where $\hat{1}$ is the identity operator, which has no effect on the state.
+
+Note that this proof assumes that the normalization of state is preserved.
+\ul{Not all operators have this property}, but some (like the rotation operator) do.
+We shall call these \textbf{unitary operators} and denote them $\hat{U}$.
+% }}}
+\subsection{Projection Operators} % {{{
+A horizontal plate polarizer transforms $\ket{\psi}$ into $\ket{H}$ with certain probability, and we can describe that transformation by an operator.
+With $\ket{\psi} = c_H\ket{H} + c_V\ket{V}$ it is useful to define it as 
+\begin{equation}
+  \hat{P}_H \ket{\psi} = c_H \ket{H}
+  \label{eq:horizontal-projection}
+\end{equation}
+We shall call this operator \textbf{projection operator} onto $\ket{H}$.
+Looking more carefully at equation (\ref{eq:horizontal-projection}), we see that
+\begin{equation}
+  \begin{aligned}
+    \hat{P}_H 
+    &= c_H \ket{H} 
+    \\&= \ket{H} c_H
+    \\&= \ket{H} \braket{H|\psi}
+    \\&= \bigl(\ket{H} \bra{H}\bigr) \ket{\psi}
+  \end{aligned}
+\end{equation}
+Which allows us to write down an equation,
+that might seem quite confusing at first glance:
+\begin{equation}
+  \boxed{
+    \hat{P}_\psi = \ket{\psi}\bra{\psi}
+  }
+\end{equation}
+This ket-bra is not an inner product, but rather an \textbf{outer product},
+which produces an \textbf{operator}.
+Let us not dwell on that mathematical novelty,
+but rather return to the topic of projection.
+In the $HV$-basis we can write an arbitrary state $\ket{\psi}$ as
+\begin{equation}
+  \begin{aligned}
+    \ket{\psi} 
+    &= c_H\ket{H} + c_V\ket{V}
+    \\&= \ket{H}c_H + \ket{V}c_V
+    \\&= \ket{H}\braket{H|\psi} + \ket{V}\braket{V|\psi}
+    \\&= \bigl(\ket{H}\bra{H} + \ket{V}\bra{V}\bigr) \ket{\psi}
+    \\&= \bigl(\hat{P}_H + \hat{P}_V \bigr) \ket{\psi}
+  \end{aligned}
+\end{equation}
+From which we see that 
+\begin{equation}
+  \hat{P}_H + \hat{P}_V = \hat{1}
+\end{equation}
+The sum of projections onto the basis is equal to the identity.
+This will hold for any basis; 
+if the states $\ket{\psi_j}$ form an orthogonal basis, then
+\begin{equation}
+  \sum \hat{P}_{\psi_j}
+  = \sum \ket{\psi_j}\bra{\psi_j}
+  = \hat{1}
+\end{equation}
+% }}}
+\subsection{Matrix Representation of Operators} % {{{
+To ease some of future discussion, let's use indicies to denote the basis states:
+\begin{equation}
+  \ket{H} = \ket{HV_1}, \; 
+  \ket{V} = \ket{HV_2}
+\end{equation}
+Similarly, we will adopt the index notation for the projections on the basis state:
+\begin{equation}
+  \psi_j = \braket{HV_j|\psi}
+\end{equation}
+%
+This allows us to express any arbitrary state in Euler's notation as
+\begin{equation}
+  \ket{\psi} 
+  = \psi_1 \ket{HV_1} + \psi_2 \ket{HV_2} 
+  = \sum \psi_j \ket{HV_j},
+\end{equation}
+%
+Now we have a convenient way to denote state using matrix notation:
+\begin{equation}
+  \ket{\psi}
+  = \begin{pmatrix} \braket{H|\psi} \\ \braket{V|\psi} \end{pmatrix}_{HV}
+  = \begin{pmatrix} \psi_1 \\ \psi_2 \end{pmatrix}_{HV}
+\end{equation}
+%
+But what about matrix representation of the operators?
+Let's consider an arbitrary transformation of an arbitrary state, as described by
+\begin{equation}
+  \ket{\varphi} = \hat{O}\ket{\psi}
+\end{equation}
+How can we express the column representation of $\ket{\varphi}$ 
+from the column representation of $\ket{\psi}$?
+We know stat 
+\begin{equation}
+  \begin{aligned}
+    \varphi_i 
+    &= \braket{HV_i|\varphi} 
+    \\&= \braket{HV_i|\hat{O}|\psi} 
+    \\&= \braket{HV_i|\hat{O}\hat{1}|\psi}
+    \\&= \bra{HV_i}\hat{O}
+    \left(
+      \sum_j \ket{HV_j}\bra{HV_j}
+    \right)
+    \ket{\psi}
+    \\&= \sum_j 
+    \braket{HV_i|\hat{O}|HV_j}
+    \braket{HV_j|\psi}
+    \\&= \sum_j \braket{HV_i|\hat{O}|HV_j} \psi_j
+  \end{aligned}
+\end{equation}
+%
+The term on the left motivates us to define a new term that is (in general) complex
+\begin{equation}
+  O_{ij} \equiv \braket{HV_i|O|HV_j}
+\end{equation}
+%
+This term (called a \textbf{matrix element}) allows us to represent an 
+operator as a matrix
+\begin{equation}
+  \hat{O} = \begin{pmatrix}
+    O_{11} & O_{12} \\
+    O_{21} & O_{22}
+  \end{pmatrix}_{HV}
+\end{equation}
+%
+For example, with this knowledge we can represent
+the projection operator $\hat{P}_H$ in the $HV$-basis.
+\begin{equation}
+  \begin{aligned}
+    \hat{P}_H 
+    &= 
+    \begin{pmatrix}
+      \braket{HV_1|\hat{P}_H|HV_1} &
+      \braket{HV_1|\hat{P}_H|HV_2} 
+      \\
+      \braket{HV_2|\hat{P}_H|HV_1} &
+      \braket{HV_2|\hat{P}_H|HV_2}
+    \end{pmatrix}_{HV}
+    \\&= 
+    \begin{pmatrix}
+      \braket{H|\hat{P}_H|H} & \braket{H|\hat{P}_H|V} 
+      \\
+      \braket{V|\hat{P}_H|H} & \braket{V|\hat{P}_H|V}
+    \end{pmatrix}_{HV}
+    \\&= 
+    \begin{pmatrix}
+      \braket{H|H} & \braket{H|0} 
+      \\
+      \braket{V|H} & \braket{V|0}
+    \end{pmatrix}_{HV}
+    \\&=
+    \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}_{HV}
+  \end{aligned}
+\end{equation}
+% }}}
+\subsection{Changing Bases} % {{{
+We have mainly discussed the $HV$-basis, 
+but nothing stops us from applying many of the ideas we have derived so far 
+to different orthogonal bases. 
+
+It would be useful to first derive the conversions between different bases.
+This can be done with a simple exercise in algebra,
+converting one representation into the other:
+\begin{equation}
+  \ket{\psi} = \psi_H \ket{H} + \psi_V \ket{V}
+  \quad\rightarrow\quad
+  \ket{\psi} = \psi_{+45} \ket{+45} + \psi_{-45} \ket{-45}
+\end{equation}
+The conversion is simple if we know the relationship between the basis sets. 
+Namely, in this case
+\begin{equation}
+  \begin{aligned}
+    \ket{+45} &= \frac{1}{\sqrt{2}} \bigl(\ket{H} + \ket{V}\bigr) \\
+    \ket{-45} &= \frac{1}{\sqrt{2}} \bigl(\ket{H} - \ket{V}\bigr)
+  \end{aligned}
+\end{equation}
+We shall skip some of the algebra to get to the insightful results.
+We will use the core properties of the inner product and the unit operator
+to obtain the corresponding probability density:
+\begin{equation}
+  \begin{aligned}
+    \psi_{+45} 
+    &= \braket{+45|\psi}
+    \\&= \braket{+45|\hat{1}|\psi}
+    \\&= \bra{+45}
+    \Bigl(
+      \ket{H}\bra{H} + \ket{V}\bra{V}
+    \Bigr)
+    \ket{\psi}
+    \\&= 
+    \braket{+45|H}\braket{H|\psi} + \braket{+45|V}\braket{V|\psi}
+    \\&= 
+    \braket{+45|H}\psi_H + \braket{+45|V}\psi_V
+    \\&= 
+    \frac{1}{\sqrt{2}}\bigl(\psi_H + \psi_V\bigr)
+  \end{aligned}
+\end{equation}
+And similarly, for the other probability density
+\begin{equation}
+  \begin{aligned}
+    \psi_{-45} 
+    &= \braket{-45|\psi}
+    \\&= 
+    \braket{-45|H}\braket{H|\psi} + \braket{-45|V}\braket{V|\psi}
+    \\&= 
+    \braket{-45|H}\psi_H + \braket{-45|V}\psi_V
+    \\&= 
+    \frac{1}{\sqrt{2}}\bigl(\psi_H - \psi_V\bigr)
+  \end{aligned}
+\end{equation}
+% }}}
+\subsection{Deriving Adjoint Operators} % {{{
+Recall that, by definition, if 
+$\hat{O}\ket{\psi} = \ket{\psi'}$ then $\bra{\psi}\hat{O}^\dag = \bra{\psi'}$. 
+This allows us to express the matrix elements of $\hat{O}^\dag$ in terms of 
+the matrix elements of $\hat{O}$:
+\begin{equation}
+  \begin{aligned}
+    O_{ij}^\dag 
+    &= \braket{\psi_i|\hat{O}^\dag|\psi_j}
+    \\&= \braket{\psi_i'|\psi_j}
+    \\&= \braket{\psi_j|\psi_i'}^* 
+    \quad \bigl(\text{b.c }\braket{a|b} = \braket{b|a}^*\bigr)
+    \\&= \braket{\psi_j|\hat{O}|\psi_i}^*
+    \\&= O_{ji}^*
+  \end{aligned}
+\end{equation}
+% }}}
+\subsection{Hermitian Operators} % {{{
+There are special \textbf{self-adjoint} or \textbf{Hermitian} operators, for which 
+\begin{equation}
+  \hat{O} = \hat{O}^\dag
+  \;\Rightarrow\;
+  O_{ij} = O_{ij}^\dag
+  \;\Rightarrow\;
+  O_{ij} = O_{ji}^*
+\end{equation}
+It is given here without proof that 
+\begin{enumerate}
+  \item The eigenvalues $\lambda_i$ of Hermitian operators are real
+  \item The eigenstates $\ket{\lambda_i}$ of Hermitian operators form an orthonormal basis.
+\end{enumerate}
+This allows us to express a Hermitian operator through its eigenstates and eigenvalues:
+\begin{equation}
+  \hat{1} = \sum_i \ket{\lambda_i}\bra{\lambda_i}
+  \quad\Rightarrow\quad
+  \hat{O} = \hat{O}\sum_i \ket{\lambda_i}\bra{\lambda_i} 
+  = \sum_i \lambda_i \ket{\lambda_i}\bra{\lambda_i} 
+\end{equation}
+This is frequently a useful way to express a Hermitian operator.
+% }}}
+\subsection{Polarization Operators} % {{{
+We will define a so-called $HV$-polarization operator;
+it will help us give numerical values to different polarizations.
+Polarization operator is denoted $\hat{\wp}_{HV}$ via a complete set of basis states:
+\begin{equation}
+  \begin{cases}
+    \hat{\wp}_{HV}\ket{H} = (+1)\ket{H}, \\
+    \hat{\wp}_{HV}\ket{V} = (-1)\ket{V}
+  \end{cases}
+\end{equation}
+Which allows us to express said operator in the two following forms:
+\begin{equation}
+  \hat{\wp}_{HV} = (+1)\ket{H}\bra{H} + (-1)\ket{V}\bra{V} = 
+  \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\end{equation}
+This is a Hermitian operator that will prove to be very useful in the future chapters.
+% }}}
+% }}}
+
+\newpage
+\section{Measuring State in Quantum Mechanics} % {{{
+\subsection{Fundamental Postulates} % {{{ 
+\begin{enumerate}
+  \item At any time $t$, the state of a physical system is specified by $\ket{\psi}$.
+  \item Any physically measurable quantity is represented by an observable.
+    Every observable $O$ has a corresponding Hermitian operator $\hat{O}$.
+  \item Any measurement of an observable produces an eigenvalue of that observable's operator $\hat{O}$
+    (i.e, measurement of $\ket{\psi}$ is $\lambda_i$).
+  \item Any measurement of an observable collapses the observed state $\ket{\psi}$
+    to an eigenstate $\ket{\psi_i}$ of that observable's operator $\hat{O}$
+    (i.e, measurement collapses $\ket{\psi}$ to $\ket{\lambda_i}$).
+\end{enumerate}
+% }}}
+\subsection{Measuring Polarization} % {{{
+Let's try to measure the "average polarization" of an arbitrary state 
+$\ket{\psi} = c_H\ket{H} + c_V\ket{V}$ passing though PA$_{HV}$,
+where both outputs (horizontal and vertical) are setup with photon detectors. 
+Say, the horizontal detector, when triggered, will produce a $+1$ response,
+and the negative one will produce a $-1$ response.
+
+The probabilities of detecting a given signal are
+\begin{equation}
+  \begin{gathered}
+    P\bigl(+1|\ket{\psi}\bigr) = P\bigl(H|\ket{\psi}\bigr) 
+    = \abs{\braket{H|\psi}}^2 = \abs{c_H}^2
+    \\
+    P\bigl(-1|\ket{\psi}\bigr) = P\bigl(V|\ket{\psi}\bigr) 
+    = \abs{\braket{V|\psi}}^2 = \abs{c_V}^2
+  \end{gathered}
+\end{equation}
+And the expectation value of the said measurement can be found as
+\begin{equation}
+  \bigl(+1\bigr) P\bigl(+1|\ket{\psi}\bigr) 
+  + \bigl(-1\bigr) P\bigl(-1|\ket{\psi}\bigr)
+  = \abs{c_H}^2 - \abs{c_V}^2
+\end{equation}
+%
+The same result can be obtained by calculating $\bra{\psi}\hat{\wp}_{HV}\ket{\psi}$, as
+\begin{equation}
+  \begin{aligned}
+    \bra{\psi}\hat{\wp}_{HV}\ket{\psi} 
+    &= \bra{\psi} \bigl[
+      (+1)\ket{H}\bra{H} + (-1)\ket{V}\bra{V}
+    \bigr] \ket{\psi}
+    \\&= (+1)\abs{\braket{H|\psi}}^2 + (-1)\abs{\braket{V|\psi}}^2
+    \\&= \abs{c_H}^2 - \abs{c_V}^2
+  \end{aligned}
+\end{equation}
+In general, this is how we will calculate the expectation values of operators.
+% }}}
+\subsection{Expectation Values} % {{{
+In general, we call the quantity $\braket{\hat{O}} \equiv \braket{\psi|\hat{O}|\psi}$
+the expectation value of $O$. 
+Said value is equal to the average we'd obtain from measuring $O$,
+given the system is prepared in the state $\ket{\psi}$.
+
+Having defined expectation values, we can also define the variance as 
+\begin{equation}
+  \begin{aligned}
+    \D{O}^2 &= 
+    \left\langle
+      \bigl(\hat{O} - \braket{\hat{O}}\bigr)^2
+    \right\rangle
+    \\&=
+    \left\langle
+      \hat{O}^2 - 2\langle\hat{O}\rangle\hat{O} + \langle\hat{O}\rangle^2
+    \right\rangle
+    \\&=
+    \langle\hat{O}^2\rangle 
+    - 2\langle\hat{O}\rangle\langle\hat{O}\rangle
+    + \langle\hat{O}\rangle^2
+    \\&=
+    \langle\hat{O}^2\rangle - \langle\hat{O}\rangle^2
+  \end{aligned}
+\end{equation}
+And the standard deviation is the square root of the variance: 
+$\D{O} = \sqrt{ \langle\hat{O}^2\rangle - \langle\hat{O}\rangle^2 }$.
+% }}}
+\subsection{Commutation and Indeterminacy} % {{{
+In general operators don't commute, $\hat{A}\hat{B} \neq \hat{B}\hat{A}$,
+which motivates us to define a \textbf{commutator} operator:
+\begin{equation}
+  \comm{\hat{A}, \hat{B}} \equiv \hat{A}\hat{B} - \hat{B}\hat{A}
+\end{equation}
+The commutator will help us derive the uncertainty principle as follows.
+
+Consider observables $A$ and $B$ with corresponding Hermitian operators.
+We make a series of measurements of $A$ of 
+a system prepared in the state $\ket{\psi}$. 
+The uncertainty in such a measurement is expressed as a standard deviation $\D{A}$,
+the square root of the variance:
+\begin{equation}
+  \begin{aligned}
+    \D{A}^2 
+    &= 
+    \left\langle 
+      \bigl( \hat{A} - \langle\hat{A} \rangle\bigr)^2
+    \right\rangle
+    \\&= 
+    \bra{\psi}
+      \bigl( \hat{A} - \langle\hat{A} \rangle\bigr)^2
+    \ket{\psi}
+    \\&= 
+    \bra{\psi}
+      \bigl( \hat{A} - \langle\hat{A} \rangle\bigr)^\dag
+      \bigl( \hat{A} - \langle\hat{A} \rangle\bigr)
+    \ket{\psi}
+  \end{aligned}
+\end{equation}
+Let us simplify this expression by defining a new state:
+\begin{equation}
+  \ket{a} = \bigl( \hat{A} - \langle\hat{A} \rangle\bigr) \ket{\psi}
+\end{equation}
+This allows us to express the variance as $\D{A}^2 = \braket{a|a}$.
+Similarly, we can do the same for the measurements of $B$, as
+$\ket{b} = \bigl( \hat{B} - \langle\hat{B} \rangle\bigr) \ket{\psi}$,
+and $\D{B}^2 = \braket{b|b}$.
+
+The Cauchy–Schwarz inequality gives a relationship between the two inner products
+\begin{equation}
+  \braket{a|a}\braket{b|b} \geq \abs{\braket{a|b}}^2
+\end{equation}
+Back substituting the variance we obtain the following
+\begin{equation}
+  \begin{aligned}
+    \D{A}^2\D{B}^2 &\geq \abs{\braket{a|b}}^2
+    \\
+    \D{A}\D{B} &\geq \abs{\braket{a|b}}
+    \\
+    \D{A}\D{B} &\geq 
+    \sqrt{
+      \Bigl[\Re\bigl(\braket{a|b}\bigr)\Bigr]^2 
+      + \Bigl[\Im\bigl(\braket{a|b}\bigr)\Bigr]^2
+    }
+    \\
+    \D{A}\D{B} &\geq \abs{\Im\bigl(\braket{a|b}\bigr)}
+  \end{aligned}
+\end{equation}
+%
+We can use the relationship between the inner product and its complex conjugate 
+to write down the following
+\begin{equation}
+  \Im\bigl(\braket{a|b}\bigr)
+  =
+  \frac{\braket{a|b} - \braket{a|b}^*}{2i}   
+  =
+  \frac{\braket{a|b} - \braket{b|a}}{2i}
+\end{equation}
+Therefore
+\begin{equation}
+  \begin{aligned}
+    \D{A}\D{B} &\geq \abs{\Im\bigl(\braket{a|b}\bigr)}
+    \\
+    \D{A}\D{B} &\geq \abs{\frac{ \braket{a|b} - \braket{b|a} }{2i}}
+    \\
+    \D{A}\D{B} &\geq \frac{1}{2} \abs{ \braket{a|b} - \braket{b|a} }
+  \end{aligned}
+  \label{eq:inequality_inner_product_form}
+\end{equation}
+%
+Let us now find $\braket{a|b}$ as follows
+\begin{equation}
+  \begin{aligned}
+    \braket{a|b} 
+    &=
+    \bra{\psi} \bigl( \hat{A} - \langle\hat{A} \rangle\bigr)^\dag
+    \bigl( \hat{B} - \langle\hat{B} \rangle\bigr) \ket{\psi}
+    \\&= 
+    \left\langle
+      \bigl( \hat{A} - \langle\hat{A}\rangle\bigr)
+      \bigl( \hat{B} - \langle\hat{B}\rangle\bigr) 
+    \right\rangle
+    \\&= 
+    \left\langle
+       \hat{B}\hat{A} - \hat{B}\langle\hat{A}\rangle 
+       - \langle\hat{B}\rangle\hat{A} + \langle\hat{B}\rangle\langle\hat{A}\rangle
+    \right\rangle
+    \\&= 
+    \langle\hat{A}\hat{B}\rangle 
+    - \langle\hat{A}\rangle\langle\hat{B}\rangle
+  \end{aligned}
+\end{equation}
+Substituting into (\ref{eq:inequality_inner_product_form}) yields the final form
+\begin{equation}
+  \begin{aligned}
+    \D{A}\D{B} &\geq \frac{1}{2} \abs{ \braket{a|b} - \braket{b|a} }
+    \\
+    \D{A}\D{B} &\geq \frac{1}{2}
+    \abs{
+      \bigl(
+        \langle\hat{A}\hat{B}\rangle 
+        - \langle\hat{A}\rangle\langle\hat{B}\rangle
+      \bigr)
+      - \bigl(
+        \langle\hat{B}\hat{A}\rangle 
+        - \langle\hat{B}\rangle\langle\hat{A}\rangle
+      \bigr)
+    }
+    \\
+    \D{A}\D{B} &\geq \frac{1}{2}
+    \abs{ \bigl\langle\hat{A}\hat{B} - \hat{B}\hat{A}\bigr\rangle }
+  \end{aligned}
+\end{equation}
+Finally, we recognize the commutator in the last line
+\begin{equation}
+  \boxed{
+    \D{A}\D{B} \geq \frac{1}{2}\abs{
+      \bigl\langle\comm{\hat{A},\hat{B}}\bigr\rangle
+    }
+  }
+  \label{eq:indeterminacy}
+\end{equation}
+This is an inherent property of quantum measurements,
+which we will call \textbf{indeterminacy relation}.
+There is a lower bound on the product of uncertainties in the measurements of 
+two observables which is set by the expectation value of the commutator.
+% }}}
+% }}}
+
+\newpage
+\section{Spin} % {{{
+So far we have explored quantum properties of observables looking at polarization,
+an effect that in many respects can be explained classically. 
+Let us now explore a purely quantum quantity called spin;
+which will allow us to finally appreciate the math that we have introduced so far.
+\subsection{Stern-Gerlach Experiment} % {{{
+First, consider a magnetic dipole with some magnetic moment $\bm{\mu}$.
+The potential energy of said dipole in an external magnetic field $\bm{B}$ is 
+$V = -\bm{\mu}\cdot\bm{B} = -\mu B\cos\theta$, 
+where $\theta$ is the angle between the magnetic moment vector and the field vector.
+The force on the dipole can be simply found as the gradient of said potential:
+\begin{equation}
+  \bm{F} = -\nabla{V} = \nabla(\bm{\mu}\cdot\bm{B}) \quad\Rightarrow\quad
+  F_z = \mu_z \frac{\partial B}{\partial z}
+\end{equation}
+%
+Let us now consider a path with a strong $\frac{\partial B}{\partial z}$.
+If we send an electron beam in the $x$ direction through this path, 
+what would be the expected path they take?
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\textwidth]{stern-gerlach.png}
+  \caption{Stern-Gerlach Experimental Setup}
+  \label{fig:stern-gerlach}
+\end{figure}
+
+Depending on the individual particle's $\mu_z$ 
+some particles will be forced up, some down,
+and most will have no significant deviation at all.
+Perhaps we would see a Gaussian distribution of some sort, but no.
+In reality we observe half the electrons moving up, and half moving down,
+with no in-between, almost like $\mu_z$ is fixed to $+1$ or $-1$.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\textwidth]{stren-gerlach-results.png}
+  \caption{The Resulting Distributions of the Stern-Gerlach Experiment}
+  \label{fig:stren-gerlach-results}
+\end{figure}
+
+The "discrete" results we are observing are explained by a quantum property, 
+we call \textbf{spin}, denoted $\bm{S}$. 
+The magnetic moment is proportional to said property:
+\begin{equation}
+  \boxed{
+    \bm{\mu} = \gamma \bm{S}
+  }
+\end{equation}
+Here, the proportionality constant $\gamma$ is called a \textbf{gyromagnetic ratio}, 
+and it plays a major role in some quantum applications.
+% }}}
+\subsection{Spin as a Quantum Property} % {{{
+The experimental setup we have just explored is a perfect machine for measuring spin,
+and we will call it "spin analyser" or SA;
+the analyser's field orientation will be specified with an index (e.g, SA$_z$).
+
+Arranging a few analysers together we can obtain the following setup 
+that tests "persistence" of spin and its orthogonality:
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.6\textwidth]{spin-experiment-1.png}
+  \caption{Spin Experiment 1}
+  \label{fig:spin-experiment-1}
+\end{figure}
+
+In this setup the first SA$_z$ prepares the electrons 
+to be spin up along the $z$ direction.
+In this $\ket{+z}$ state, the electrons will always emerge out of the second SA$_z$.
+There is no probability that they will emerge in state $\ket{-z}$,
+which means that $\ket{+z}$ and $\ket{-z}$ are orthogonal to each other:
+\begin{equation}
+  \braket{-z|+z} = 0
+\end{equation}
+Even though in $\R^3$ vectors pointing "up" and "down" are parallel, 
+in our Hilbert space they are orthogonal. But what about other directions?
+
+Our choice of $z$ is arbitrary, so it is safe to say that
+we observe the same orthogonality for other directions: 
+$\braket{-x|+x}=\braket{-y|+y}=0$.
+Stacking SAs of different orientations (like in fig.~\ref{fig:spin-experiment-2}), 
+however, yields new and exciting results.
+The $\ket{x}$, $\ket{y}$, and $\ket{z}$ state are not orthogonal, 
+but rather behave much like $\ket{H}$ and $\ket{+45}$ did in our past experiments:
+\begin{equation}
+  \abs{\braket{x|y}}^2 = \abs{\braket{y|z}}^2 = \abs{\braket{z|x}}^2 = 1/2
+\end{equation}
+So what are the specifics? What can we say about the measurable and its operator? 
+Can we observe interference like we did with polarization? 
+To answer those questions we will have to add some formalism.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.5\textwidth]{spin-experiment-2.png}
+  \caption{Spin Experiment 2}
+  \label{fig:spin-experiment-2}
+\end{figure}
+% }}}
+\subsection{Spin Operators} % {{{
+Measuring the $v$-component of spin via SA$_v$ corresponds to the 
+observable we denote $S_v$ and its Hermitian operator $\hat{S}_v$. 
+The eigenvalues of said operators are always $\pm \frac{\hbar}{2}$, 
+and experiment 1 indicates that the corresponding eigenstates are $\ket{\pm v}$
+\begin{equation}
+  \hat{S}_v \ket{+v} = \frac{\hbar}{2}\ket{+v}, \quad
+  \hat{S}_v \ket{-v} = \frac{-\hbar}{2}\ket{-v}
+\end{equation}
+%
+These eigenstates form an orthonormal basis we can express as vectors:
+\begin{equation}
+  \ket{+v} \equiv \begin{pmatrix} 1 \\ 0 \end{pmatrix}_v\quad
+  \ket{-v} \equiv \begin{pmatrix} 0 \\ 1 \end{pmatrix}_v
+\end{equation}
+
+The specific matrix representations of $\hat{S}_x$, $\hat{S}_y$, and $\hat{S}_z$
+depends on your choice of basis; we will use $\ket{\pm z}$. 
+The matrix representation is then $\hat{S}_v = \frac{\hbar}{2} \bm{\bar{\sigma}}_v$,
+where $\bm{\bar{\sigma}}_v$ is one of the Pauli matrices:
+\begin{equation}
+  \boxed{
+    \hat{S}_x = \frac{\hbar}{2} \begin{pmatrix}
+      0 & 1 \\ 1 & 0
+    \end{pmatrix}_z\qquad
+    \hat{S}_y = \frac{\hbar}{2} \begin{pmatrix}
+      0 & -i \\ i & 0
+    \end{pmatrix}_z\qquad
+    \hat{S}_z = \frac{\hbar}{2} \begin{pmatrix}
+      1 & 0 \\ 0 & -1
+    \end{pmatrix}_z
+  }
+\end{equation}
+%
+Do these operators commute? Let's check
+\begin{equation}
+  \begin{aligned}
+    \comm{\hat{S}_x, \hat{S}_y}
+    &= 
+    \hat{S}_x\hat{S}_y - \hat{S}_y\hat{S}_x
+    \\&= 
+    \frac{\hbar^2}{4} 
+    \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}_z
+    \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}_z
+    -
+    \frac{\hbar^2}{4} 
+    \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}_z
+    \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}_z
+    \\&= 
+    \frac{\hbar^2}{4} 
+    \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}_z
+    -
+    \frac{\hbar^2}{4} 
+    \begin{pmatrix} -i & 0 \\ 0 & i \end{pmatrix}_z
+    \\&= 
+    \frac{\hbar^2}{2} 
+    \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}_z
+    \\&= 
+    i\frac{\hbar^2}{2} 
+    \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}_z
+    \\&= 
+    i\hbar \left(\frac{\hbar}{2} \bm{\bar{\sigma}}_z\right)
+  \end{aligned}
+\end{equation}
+Which means 
+\begin{equation}
+  \comm{\hat{S}_x, \hat{S}_y} = i\hbar \hat{S}_z
+\end{equation}
+The same relationship remains true for cyclic permutations of $x$, $y$, and $z$;
+flipping the order of operators introduces a minus sign.
+
+Since the operators don't commute, the measurements of spin components must 
+obey indeterminacy relation (\ref{eq:indeterminacy}), meaning that 
+\begin{equation}
+  \D{S_x}\D{S_y} \geq \frac{\hbar}{2}\abs{\braket{\hat{S}_z}}
+\end{equation}
+% }}}
+% }}}
+
+\newpage
+\section{Paired Measurements} % {{{
+\subsection{The Product State} % {{{
+The \textit{product state}, aka the \textit{tensor product},
+aka the \textit{outer product}, denoted with the $\otimes$ symbol 
+can describe either
+\begin{itemize}
+  \item Several aspects of a particle's state; $\ket{H} \otimes \ket{+z}$,
+  \item The state of several particles at once; $\ket{\psi_1} \otimes \ket{\psi_2}$.
+\end{itemize}
+In other words, any two states (of one or two particles) 
+can be linearly combined via the product state:
+\begin{equation}
+  \ket{a} \otimes \ket{b} 
+  = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} 
+  \otimes \begin{pmatrix} b_1 \\ b_2 \end{pmatrix} 
+  \equiv \begin{pmatrix} a_1b_1 \\ a_1b_2 \\ a_2b_1 \\ a_2b_2 \end{pmatrix}
+\end{equation}
+We will often omit $\otimes$ and combine the terms when working with product state:
+\begin{equation}
+  \ket{a} \otimes \ket{b} = \ket{a}\ket{b} = \ket{a,b} = \ket{ab} 
+\end{equation}
+%
+For example, the horizontally polarized photon, in the spin up state $\ket{+z}$
+can be denoted as:
+\begin{equation}
+  \ket{+z} \otimes \ket{H} = \ket{+z,H} = 
+  \begin{pmatrix} 1 \\ 0 \end{pmatrix}_z
+  \otimes \begin{pmatrix} 1 \\ 0 \end{pmatrix}_{HV}
+  =
+  \begin{pmatrix}
+    1 \times 1 \\
+    1 \times 0 \\
+    0 \times 1 \\
+    0 \times 0
+  \end{pmatrix}
+  = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix}
+\end{equation}
+%
+The paired state is represented by a 4-element matrix,
+therefore operators must also be 4~by~4. 
+
+Let's look at an example of one such operator -- the beam splitter, $BS$.
+This operator will split the input state $\ket{U_s}$ into
+the upper path $\ket{U}$ and lower path $\ket{L}$, which are orthogonal to each other,
+and therefore can be represented by the following vectors:
+\begin{equation}
+  \ket{U} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}_\mt{path} \quad
+  \ket{L} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}_\mt{path}
+\end{equation}
+The beam splitter then transforms the input state as
+\begin{equation}
+  BS\ket{U_s} 
+  = \frac{1}{\sqrt{2}} \bigl(-\ket{U} + \ket{L}\bigr) 
+\end{equation}
+This allows us to express $BS$ as the following matrix:
+\begin{equation}
+  BS = \begin{pmatrix}
+    \braket{U|BS|U} & \braket{L|BS|U} \\
+    \braket{U|BS|L} & \braket{L|BS|L} 
+  \end{pmatrix}_\mt{path}
+  = \frac{1}{\sqrt{2}} \begin{pmatrix} -1 & 1 \\ 1 & 1 \end{pmatrix}_\mt{path}
+\end{equation}
+Similarly, we can extend the operator to transform the product 
+states like $\ket{UV}$ as
+\begin{equation}
+  BS\,\ket{UV} = \frac{1}{\sqrt{2}} \bigl(-\ket{UV} + \ket{LV}\bigr)
+\end{equation}
+The extended matrix representation is 
+\begin{equation}
+  \begin{multlined}
+    BS = \begin{pmatrix}
+      \braket{UV|BS|UV} & \braket{UH|BS|UV} & \braket{LV|BS|UV} & \braket{LH|BS|UV} \\
+      \braket{UV|BS|UH} & \braket{UH|BS|UH} & \braket{LV|BS|UH} & \braket{LH|BS|UH} \\
+      \braket{UV|BS|LV} & \braket{UH|BS|LV} & \braket{LV|BS|LV} & \braket{LH|BS|LH} \\
+      \braket{UV|BS|LH} & \braket{UH|BS|LH} & \braket{LV|BS|LH} & \braket{LH|BS|LH}
+    \end{pmatrix}
+    \\= \frac{1}{\sqrt{2}} \begin{pmatrix}
+      -1 &  0 & 1 & 0 \\
+      0  & -1 & 0 & 1 \\
+      1  &  0 & 1 & 0 \\
+      0  &  1 & 0 & 1
+    \end{pmatrix}_{\mt{path,HV}}
+  \end{multlined}
+\end{equation}
+
+% }}}
+\subsection{No Cloning Theorem} % {{{
+Quantum mechanics prohibits us from cloning state, and here we will demonstrate why.
+In short, quantum measurements collapse the state, 
+making capture state as a whole impossible; 
+the only thing we can clone is the state's individual eigenstate components.
+
+Imagine a cloning operator $\hat{U}_c$ that transforms given product state as follows
+\begin{equation}
+  \hat{U}_c \ket{\psi}_1 \ket{\mt{Blank}}_2
+  = \ket{\psi}_1\ket{\psi}_2
+  \label{eq:cloning-defined}
+\end{equation}
+If we let $\ket{\psi} = \alpha\ket{0}_1 + \beta\ket{1}_1$, then
+we can rewrite equation (\ref{eq:cloning-defined}) as
+\begin{equation}
+  \begin{aligned}
+    \hat{U}_c \ket{\psi}_1 \ket{\mt{Blank}}_2
+    &=
+    \hat{U}_c \bigl(\alpha\ket{0}_1 + \beta\ket{1}_1\bigr) \otimes \ket{\mt{Blank}}_2 
+    \\&=
+    \alpha \hat{U}_c \ket{0}_1\ket{\mt{Blank}}_2 
+    + \beta \hat{U}_c \ket{1}_1 \ket{\mt{Blank}}_2 
+    \\&=
+    \alpha\ket{0}_1\ket{0}_2 
+    + \beta\ket{1}_1 \ket{1}_2 
+  \end{aligned}
+\end{equation}
+This is not the same as $\ket{\psi}_1\ket{\psi}_2$;
+simply by decomposing our signal into its components we have shown that 
+cloning is not possible. 
+We can clone the eigenstates, but we cannot clone states in general,
+as any measurement will collapse them.
+    
+% }}}
+% }}}
+
+\newpage
+\section{Angular Momentum and Rotation} % {{{
+\subsection{Commuting Operators have Simultaneous Eigenbasis} % {{{
+Consider the Hermitian operators $\hat{A}$ and $\hat{B}$. 
+We will denote their eigenstates as follows
+\begin{equation}
+  \hat{A}\ket{a_i} = a_i\ket{a_i},\text{ and }
+  \hat{B}\ket{b_i} = b_i\ket{b_i}
+\end{equation}
+Since $\hat{A}$ is Hermitian, its eigenstates $\ket{a_i}$ form an orthonormal basis.
+Similarly, $\ket{b_i}$ form an orthonormal basis.
+
+It is given without proof that \textbf{iff} the operators commute, 
+meaning $\comm{\hat{A}, \hat{B}} = 0$, then 
+\begin{equation}
+  \hat{A} \ket{b_i} = a_j \ket{b_i},\text{ and }
+  \hat{B} \ket{a_n} = b_m \ket{a_n}
+\end{equation}
+%
+In addition to that, it is given without proof that, unlike their non-commutative 
+counterparts\footnote{See the indeterminacy relation, \autoref{eq:indeterminacy}},
+\textbf{commutative operators can be simultaneously measured}.
+% }}}
+\subsection{Total Angular Momentum} % {{{
+We can combine the spin component operators to create a "spin vector" operator:
+\begin{equation}
+  \bm{\hat{S}} = \hat{S}_x\bm{u}_x + \hat{S}_y\bm{u}_y + \hat{S}_z\bm{u}_z
+\end{equation}
+In addition to the angular momentum associated with spin, $\bm{\hat{S}}$, 
+particles can have angular momentum associated with motion, $\bm{\hat{L}}$;
+in quantum mechanics such momentum is called \textit{orbital angular momentum}. 
+
+The total angular momentum $\bm{\hat{J}}$ is then the sum of its parts
+\begin{equation}
+  \begin{aligned}
+    \bm{\hat{J}} 
+    &= \bm{\hat{S}} + \bm{\hat{L}}
+    \\&= \hat{J}_x\bm{u}_x + \hat{J}_y\bm{u}_y + \hat{J}_z\bm{u}_z
+  \end{aligned}
+\end{equation}
+%
+The components of $\bm{\hat{J}}$ satisfy the same commutation relations
+as the components of $\bm{\hat{S}}$:
+\begin{equation}
+  \comm{\hat{J}_x, \hat{J}_y} = i\hbar \hat{J}_z,\quad
+  \comm{\hat{J}_y, \hat{J}_z} = i\hbar \hat{J}_x,\quad
+  \comm{\hat{J}_z, \hat{J}_x} = i\hbar \hat{J}_y
+\end{equation}
+The components don't commute, which is fairly inconvenient;
+we would like to have the ability to measure components of $\bm{J}$ simultaneously.
+Quantum cannot be tricked, we will not be able to measure several components at the same time, but there is a compromise.
+% }}}
+\subsection{The \texorpdfstring{$\bm{\hat{J}^2}$}{J squared} operator} % {{{
+% TODO
+% }}}
+\subsection{Photon Spin} % {{{
+We have established total angular momentum $\hat{J} = \hat{L} + \hat{S}$, 
+and we have also shown how $\hat{J}^2$ is, in practice, often more useful.
+Let us inspect spin more closely by setting $\hat{L} = 0$. Then
+\begin{align}
+  \hat{S}_z \ket{s, m_s} &= m_s\hbar\ket{s,m_0} \\
+  \hat{S}^2 \ket{s, m_s} &= s(s+1)\hbar^2\ket{s,m_0}
+\end{align}
+Converting to matrix form
+\begin{equation}
+  \hat{S}_z = \begin{pmatrix}
+    \braket{1,1|\hat{S}_z|1,1} &
+    \braket{1,1|\hat{S}_z|1,0} &
+    \braket{1,1|\hat{S}_z|1,-1} \\
+    \braket{1,0|\hat{S}_z|1,1} &
+    \braket{1,0|\hat{S}_z|1,0} &
+    \braket{1,0|\hat{S}_z|1,-1} \\
+    \braket{1,-1|\hat{S}_z|1,1} &
+    \braket{1,-1|\hat{S}_z|1,0} &
+    \braket{1,-1|\hat{S}_z|1,-1}
+  \end{pmatrix}
+  =
+  \hbar \begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 0 & 0 \\
+    0 & 0 & -1
+  \end{pmatrix}
+\end{equation}
+%
+Similar derivation can be done for the other components. 
+\begin{equation}
+  \hat{S}_x =
+  \frac{\hbar}{2} \begin{pmatrix}
+    0 & 1 & 0 \\
+    1 & 0 & 1 \\
+    0 & 1 & 0
+  \end{pmatrix};\quad
+  \hat{S}_y =
+  \frac{\hbar}{2} \begin{pmatrix}
+    0 & -i & 0 \\
+    i & 0 & i \\
+    0 & i & 0
+  \end{pmatrix};\quad
+  \hat{S}_z =
+  \hbar \begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 0 & 0 \\
+    0 & 0 & -1
+  \end{pmatrix}
+\end{equation}
+%
+How is this useful? Consider we want to rotate the photon
+from $z$ direction to the $x$ direction.
+\begin{equation}
+  \hat{R}(d\theta, \bm{u}_z) \ket{+z} 
+  = \ket{\psi}
+  = \ket{+z} - ic\ket{-z}\,d\theta
+\end{equation}
+In classical mechanics we have 
+\begin{equation}
+  \hat{R}(d\theta, \bm{u}_z) 
+  = \hat{1} - i\hat{G}_x\,d\theta
+\end{equation}
+Where $\hat{G}_x$ is the generating function.
+In quantum mechanics, the generating function can be expressed as
+\begin{equation}
+  \hat{G}_x = \frac{\hat{J}_x}{\hbar}
+\end{equation}
+Which allows us to write down
+\begin{equation}
+  \hat{R}(d\theta, \bm{u}_z) 
+  = \hat{1} - i\frac{\hat{J}_x}{\hbar}\,d\theta
+\end{equation}
+By requiring that $\hat{R}(\theta + d\theta) = \hat{R}(\theta)\hat{R}(d\theta)$
+we obtain 
+\begin{equation}
+  \frac{d\hat{R}(\theta)}{d\theta} 
+  = \frac{\hat{R}(\theta+d\theta) - \hat{R}(\theta)}{d\theta}
+  = \frac{-i}{\hbar}\hat{J}_x R(\theta)
+\end{equation}
+All this effort in obtaining this differential equation leads to conclude that 
+\begin{equation}
+  \boxed{
+    \hat{R}(\theta, \bm{u}_x) = e^{-i\theta\hat{J}_x/\hbar}
+  }
+\end{equation}
+This operator both unitary and Hermitian, as expected.
+
+Let us apply this operator to something we know. 
+For example, left-circularly polarized light:
+\begin{equation}
+  \hat{R}(\theta, \bm{u}_z) \ket{L} 
+  = e^{-i\theta}\ket{L}
+  = e^{-i\theta\hat{J}_z/\hbar}\ket{L}
+\end{equation}
+This leads us to conclude that \textbf{circularly polarized light is an eigenstate 
+of the angular momentum operator and has a spin of one}, as
+\begin{equation}
+  \boxed{
+    \hat{J}_z\ket{L} = \hbar\ket{L}
+  }
+\end{equation}
+% }}}
+% }}}
+
+\newpage
+\section{Ladder Operator}
+\textit{Ladder operators}, aka \textit{raising and lowering operators}, aka
+\textit{creation and annihilation operators} are often used in QM 
+as the main operators for incrementing/decrementing a quantum number of a system.
+Note that, despite a common misconception, "to change the state of a particle
+with the creation/annihilation operators requires the use of \textit{both}.
+An annihilation operator is used to remove a particle from the initial state
+and a creation operator is used to add a particle to the final state."
+
+Consider the following operators:
+\begin{equation}
+  \begin{cases}
+    \hat{J}^2 \ket{\alpha, m} = \alpha \hbar \ket{\alpha, m} \\
+    \hat{J}_z \ket{\alpha, m} = m\hbar \ket{\alpha, m}
+  \end{cases}
+\end{equation}
+We have previously shown that the two operators commute.
+Let us prove that $\alpha \geq m^2$.
+\begin{equation}
+  \begin{aligned}
+    \braket{\hat{J}^2} &= \braket{\hat{J}_x^2} 
+    + \braket{\hat{J}_y^2} + \braket{\hat{J}_z^2}
+    \\
+    \alpha \hbar &= \braket{\hat{J}_x^2} + \braket{\hat{J}_y^2} + m^2\hbar^2
+  \end{aligned}
+\end{equation}
+The claim ($\alpha \geq m^2$) will be proven if we show that 
+$\braket{\hat{J}_x^2} + \braket{\hat{J}_y^2}  \geq 0$.
+This is easy to show as
+\begin{equation}
+  \braket{\hat{J}_x^2} 
+  = \bigl(\bra{\alpha,m}\hat{J}^\dag_x\bigr)\bigl(\hat{J}_x\ket{\alpha,m}\bigr)
+  \geq 0
+\end{equation}
+This proves that $\alpha \geq m^2$.
+
+Now let us introduce the ladder operators
+\begin{equation}
+  \boxed{
+    \hat{J}_\pm = \hat{J}_x \pm i\hat{J}_y
+  }
+\end{equation}
+Due to the dual-axis nature of this definition, we can show that 
+\begin{equation}
+  \comm{\hat{J}_z, \hat{J}_\pm} 
+  = \hat{J}_z\hat{J}_\pm - \hat{J}_\pm\hat{J}_x
+  = \pm \hbar \hat{J}_\pm
+  \quad\Rightarrow\quad
+  \hat{J}_z\hat{J}_+
+  = \hat{J}_+\hat{J}_x +  \hbar \hat{J}_\pm
+\end{equation}
+Now, if we take a $\ket{\psi} = \hat{J}_+ \ket{\alpha,m}$ then
+\begin{equation}
+  \begin{aligned}
+    \hat{J}_z \ket{\psi} 
+    &= \hat{J}_z\hat{J}_+ \ket{\alpha, m}
+    \\&= \bigl(\hat{J}_+\hat{J}_x +  \hbar\hat{J}_\pm\bigr) \ket{\alpha, m}
+    \\&= \hat{J}_+\hat{J}_x \ket{\alpha, m}
+    + \hbar\hat{J}_\pm \ket{\alpha, m}
+    \\&= (m+1)\hbar \hat{J}_+\ket{\alpha,m}
+    \\&= (m+1)\hbar \ket{\psi}
+  \end{aligned}
+\end{equation}
+The raising operator with $\hat{J}_z$ increments the eigenvalue!
+Similar derivation can be done for $\hat{J}_-$.
+\end{document}

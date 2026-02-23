@@ -1,0 +1,676 @@
+\documentclass{note}
+\usepackage{listings} % {{{
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=t,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+% }}}
+
+\title{PHYS360, Homework 4}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Problem BB84.} % {{{
+This problem was readily done using Excel.
+Feel free to use any other programming medium
+\begin{alphabetize}
+  \item Generate a string of one hundred random \verb|0|’s and \verb|1|’s.
+    Label these “Alice’s bits”.
+
+  \item Generate a string of one hundred random \verb|S|’s and \verb|H|’s, 
+    corresponding to a random selection of the Standard basis ($\ket{H}$ and $\ket{V}$)
+    or the Hadamard basis ($\ket{+45}$ and $\ket{-45}$) 
+    for each of the photons that Alice sent. Label these “Alice’s bases”.
+
+  \item Now Bob measures the polarization of these photons. 
+    Generate a different string of one hundred random \verb|S|’s and \verb|H|’s,
+    corresponding to a random selection of the Standard basis or the Hadamard basis
+    for each one of Bob’s measurements.
+
+  \item Now compute the string of bits (\verb|0|’s and \verb|1|’s) 
+    that Bob might measure; some of these measurements might be probabilistic,
+    so there is not one unique answer.
+
+  \item After Alice tells Bob her string of \verb|S|’s and \verb|H|’s,
+    and Bob discards the bits where they did not agree with his choice,
+    what is the resulting random quantum key? 
+    How many bits long is it? Does this agree with what Alice sent?
+
+  \item Next, the eavesdropper Eve intercepts Alice’s bits, 
+    reads them with her own random set of bases, 
+    and retransmits them in those same bases to an unsuspecting Bob.
+    When he gets Alice’s bases and discards the bits where their bases did not match,
+    how long is his key?
+    How good is his agreement with what Alice sent?
+    Can he tell that there was an eavesdropper?
+\end{alphabetize}
+
+\textbf{Solution, parts (a)-(e).}
+First, let us write \verb|C++| code that generates random sets of bases 
+for Alice and Bob, generates Alice's bits, and then simulate Bob's input;
+Bob's input is same as Alice's output if their bases align, 
+and it is random otherwise.
+
+We then simulate Alice and Bob exchanging their bases and extracting the keys.
+If (for a given bit transfer) Alice and Bob used the same basis, 
+Alice's output bit is added to her key, and Bob's input bit is added to his key.
+
+Last step is comparing the keys. 
+Since Bob's \textit{deterministic} bits and the quantum keys are generated 
+the same way (i.e, by comparing the input and output bases),
+Alice's and Bob's keys will always be the same.
+Both the length and the content of the keys will differ from simulation to simulation,
+but Alice's key will always match Bob's key.
+
+The code can be found in the \autoref{lst:bb84-pt1}. Here is a sample output: 
+
+\begin{lstlisting}
+Key length: 58
+
+Bob's   key: 1110110001111001101101110101011011110100000000111011101011
+Alice's key: 1110110001111001101101110101011011110100000000111011101011
+The keys are the same
+\end{lstlisting}
+
+\textbf{Part (f).}
+We shall now introduce Eve. 
+When receiving bits she will take Bob's place, receiving input in same fashion.
+Eve will then send the bits she recorded, to Bob and he will read them 
+the same way he did with Alice before.
+
+Once the bits are sent and received, Alice and Bob share bases. 
+Where the bases overlap, Alice will extract her key (from her output),
+and Bob will extract his (from his input). 
+From their keys alone, neither Alice nor Bob can tell whether they were compromised. 
+They must share their keys and note the differences
+to tell if there was some interruption in the communication
+(interruption inevitably caused by Eve's measurements).
+
+The code simulating Eve's interruption can be found in \autoref{lst:bb84-pt2}.
+Here is a sample output:
+
+\begin{lstlisting}
+Key length: 46
+
+Bob's   key: 0010111110010010100001011100000011111000111001
+Alice's key: 0110101100000110001011001010000001111000010000
+
+The keys are different,
+There are 15 mismatches, 32.61% of the key.
+\end{lstlisting}
+
+But what is the average number of mismatches? 
+Theory suggests it should be approximately 25\%. 
+If we increase the \verb|SIGNAL_LENGTH| gradually from \verb|100| to 
+\verb|1|,\verb|000|,\verb|000| we will see 
+the mismatch percentage gradually converge to 25\%, 
+making our model consistent with theory in this respect.
+% }}}
+\newpage
+\section{Problem 1.} % {{{
+Prove that $\hat{\wp}_{HV}$ is Hermitian.
+
+\textbf{Solution.}
+Recall that a given operator $\hat{O}$ is Hermitian iff $O_{ij} = O_{ji}^*$.
+Given that 
+\begin{equation}
+  \hat{\wp}_{HV} 
+  = \begin{pmatrix}
+    \braket{H|\hat{\wp}_{HV}|H} & \braket{V|\hat{\wp}_{HV}|H} \\
+    \braket{H|\hat{\wp}_{HV}|V} & \braket{V|\hat{\wp}_{HV}|V}
+  \end{pmatrix}
+  = \begin{pmatrix}
+    \braket{H|H} & \braket{V|H} \\
+    \braket{H|-V} & \braket{V|-V}
+  \end{pmatrix}
+  = \begin{pmatrix}
+    1 & 0 \\
+    0 & -1
+  \end{pmatrix}
+\end{equation}
+it is natural to conclude that $\wp_{HV,\,ij} = \wp_{HV,\,ji}^*$
+and therefore $\hat{\wp}_{HV}$ is Hermitian.
+% }}}
+\newpage
+\section{Problem 3.} % {{{
+What is the matrix representation of the polarization operator $\hat{\wp}_{HV}$,
+using the states $\ket{L}$ and $\ket{R}$ as basis?
+
+\textbf{Solution.}
+The matrix representation of $\hat{\wp}_{HV}$ in the $\ket{L}$ and $\ket{R}$ basis is
+\begin{equation}
+  \hat{\wp}_{HV} = \begin{pmatrix}
+    \braket{L|\hat{\wp}_{HV}|L} &
+    \braket{R|\hat{\wp}_{HV}|L} \\
+    \braket{L|\hat{\wp}_{HV}|R} &
+    \braket{R|\hat{\wp}_{HV}|R}
+  \end{pmatrix}_{LR}
+  \label{eq:matrix-representation-1}
+\end{equation}
+To find the exact matrix elements we have to find
+$\hat{\wp}_{HV}\ket{L}$ and $\hat{\wp}_{HV}\ket{R}$:
+\begin{align}
+  \hat{\wp}_{HV}\ket{L} 
+  &=
+  \hat{\wp}_{HV}\,
+  \frac{\ket{H} + i\ket{V}}{\sqrt{2}}
+  = \frac{\ket{H} - i\ket{V}}{\sqrt{2}}
+  = \ket{R}
+  \\
+  \hat{\wp}_{HV}\ket{R} 
+  &=
+  \hat{\wp}_{HV}\,
+  \frac{\ket{H} - i\ket{V}}{\sqrt{2}}
+  = \frac{\ket{H} + i\ket{V}}{\sqrt{2}}
+  = \ket{L}
+\end{align}
+Substituting these values into \eqref{eq:matrix-representation-1} 
+we obtain the desired matrix expression:
+\begin{equation}
+  \hat{\wp}_{HV} = \begin{pmatrix}
+    \braket{L|\hat{\wp}_{HV}|L} &
+    \braket{R|\hat{\wp}_{HV}|L} \\
+    \braket{L|\hat{\wp}_{HV}|R} &
+    \braket{R|\hat{\wp}_{HV}|R}
+  \end{pmatrix}_{LR}
+  = \begin{pmatrix}
+    \braket{L|R} &
+    \braket{R|R} \\
+    \braket{L|L} &
+    \braket{R|L}
+  \end{pmatrix}_{LR}
+  = \begin{pmatrix}
+    0 & 1 \\ 1 & 0
+  \end{pmatrix}_{LR}
+\end{equation}
+% }}}
+\newpage
+\section{Problem 9.} % {{{
+Calculate the expectation value and standard deviation of $\wp_{HV}$ for a beam
+of photons prepared in an elliptical polarization state 
+$\ket{e} = \cos\theta \ket{H} + e^{i\psi} \sin\theta \ket{V}$.
+
+\textbf{Solution.}
+By definition, the expectation value of the given operator $\hat{\wp}_{HV}$
+for the given state $\ket{e}$ is 
+\begin{equation}
+  \begin{aligned}
+    \braket{\hat{\wp}_{HV}} 
+    &= \braket{e|\hat{\wp}_{HV}|e}
+    \\&= 
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}_{HV}
+    \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}_{HV}
+    \begin{pmatrix} \cos\theta \\ e^{i\psi}\sin\theta \end{pmatrix}_{HV}
+    \\&= 
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}_{HV} 
+    \begin{pmatrix} \cos\theta \\ -e^{i\psi}\sin\theta \end{pmatrix}_{HV}
+    \\&= 
+    \cos^2\theta - \sin^2\theta 
+    \\&=
+    \boxed{
+      \cos{2\theta}
+    }
+  \end{aligned}
+  \label{eq:std-polarization-1}
+\end{equation}
+The standard deviation can be found via $\braket{\hat{\wp}_{HV}^2}$, 
+which is easy to compute since 
+\begin{equation}
+  \hat{\wp}_{HV}^2 = \hat{\wp}_{HV}\hat{\wp}_{HV} 
+  = 
+  \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+  \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} 
+  =
+  \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}
+  = \hat{1}
+\end{equation}
+The expectation value $\braket{\hat{\wp}_{HV}^2}$ is then
+\begin{equation}
+  \begin{aligned}
+    \braket{\hat{\wp}_{HV}^2} 
+    &= \braket{e|\hat{\wp}_{HV}|e} = \braket{e|\hat{1}|e} = \braket{e|e}
+    \\&=
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}_{HV} 
+    \begin{pmatrix} \cos\theta \\ e^{i\psi}\sin\theta \end{pmatrix}_{HV}
+    \\&=
+    \cos^2\theta + \sin^2\theta 
+    \\&= 1
+  \end{aligned}
+\end{equation}
+The standard deviation is then 
+\begin{equation}
+  \D{\wp_{HV}} 
+  = \sqrt{\braket{\hat{\wp}_{HV}^2} - \braket{\hat{\wp}_{HV}}^2}
+  = \sqrt{1 - \cos^2(2\theta)} 
+  = \boxed{\abs{\sin(2\theta)}}
+\end{equation}
+% }}}
+\newpage
+\section{Problem 11.} % {{{
+Determine the matrix representation of $\hat{\wp}_{45}$ in the $HV$-basis.
+
+\textbf{Solution.}
+The matrix representation of $\hat{\wp}_{45}$ in the $HV$ basis is
+\begin{equation}
+  \hat{\wp}_{45} = \begin{pmatrix}
+    \braket{H|\hat{\wp}_{45}|H} &
+    \braket{V|\hat{\wp}_{45}|H} \\
+    \braket{H|\hat{\wp}_{45}|V} &
+    \braket{V|\hat{\wp}_{45}|V}
+  \end{pmatrix}_{HV}
+  \label{eq:matrix-representation-2}
+\end{equation}
+To find the exact matrix elements we have to find
+$\hat{\wp}_{45}\ket{H}$ and $\hat{\wp}_{45}\ket{V}$:
+\begin{align}
+  \hat{\wp}_{45}\ket{H} 
+  &= \hat{\wp}_{45}\,
+  \frac{\ket{+45} + \ket{-45}}{\sqrt{2}}
+  = \frac{\ket{+45} - \ket{-45}}{\sqrt{2}}
+  = \ket{V}
+  \\
+  \hat{\wp}_{45}\ket{V} 
+  &= \hat{\wp}_{45}\,
+  \frac{\ket{+45} - \ket{-45}}{\sqrt{2}}
+  = \frac{\ket{+45} + \ket{-45}}{\sqrt{2}}
+  = \ket{H}
+\end{align}
+Substituting these values into \eqref{eq:matrix-representation-2} 
+we obtain the desired matrix expression:
+\begin{equation}
+  \hat{\wp}_{45} = \begin{pmatrix}
+    \braket{H|\hat{\wp}_{45}|H} &
+    \braket{V|\hat{\wp}_{45}|H} \\
+    \braket{H|\hat{\wp}_{45}|V} &
+    \braket{V|\hat{\wp}_{45}|V}
+  \end{pmatrix}_{HV}
+  = \begin{pmatrix}
+    \braket{H|V} &
+    \braket{V|V} \\
+    \braket{H|H} &
+    \braket{V|H}
+  \end{pmatrix}_{HV}
+  = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+\end{equation}
+% }}}
+\newpage
+\section{Problem 12.} % {{{
+In analogy with $\hat{\wp}_{HV}$ and $\hat{\wp}_{45}$, define $\hat{\wp}_{C}$,
+which is the operator corresponding to measurement of circular polarization.
+Define this operator such that measurement of 
+left-circular polarization yields positive values.
+Find the matrix representation of $\hat{\wp}_{C}$ in the $HV$-basis.
+
+\textbf{Solution.}
+To be consistent with the other polarization operators
+$\hat{\wp}_C$ must be defined via a complete set of basis states:
+\begin{equation}
+  \begin{cases}
+    \hat{\wp}_c\ket{L} = (+1)\ket{L},\\
+    \hat{\wp}_C\ket{R} = (-1)\ket{R}
+  \end{cases}
+\end{equation}
+This allows us to express $\hat{\wp}_C$ in the following form
+\begin{equation}
+  \hat{\wp}_C 
+  = (+1)\ket{L}\bra{L} + (-1)\ket{R}\bra{R}
+  = \ket{L}\bra{L} - \ket{R}\bra{R}
+\end{equation}
+To further express this in the $HV$ basis, 
+we first need to understand how this operator modifies the $HV$ basis.
+Below we show how it modifies $\ket{H}$:
+\begin{equation}
+  \begin{aligned}
+    \hat{\wp}_C\ket{H} 
+    &= \bigl(\ket{L}\bra{L} - \ket{R}\bra{R}\bigr) \ket{H}
+    \\&= \ket{L}\braket{L|H} - \ket{R}\braket{R|H} 
+    \\&= \ket{L}\braket{H|L}^* - \ket{R}\braket{H|R}^*
+    \\&= \braket{H|L}^*\ket{L} - \braket{H|R}^*\ket{R}
+    \\&= \frac{1}{\sqrt{2}}\ket{L} - \frac{1}{\sqrt{2}}\ket{R}
+    \\&= \frac{1}{\sqrt{2}} \left(\frac{\ket{H} + i\ket{V}}{\sqrt{2}}\right)
+    - \frac{1}{\sqrt{2}} \left(\frac{\ket{H} - i\ket{V}}{\sqrt{2}}\right)
+    \\&= i\ket{V}
+  \end{aligned}
+\end{equation}
+Similarly for $\ket{V}$:
+\begin{equation}
+  \begin{aligned}
+    \hat{\wp}_C\ket{V} 
+    &= \bigl(\ket{L}\bra{L} - \ket{R}\bra{R}\bigr) \ket{V}
+    \\&= \braket{V|L}^*\ket{L} - \braket{V|R}^*\ket{R}
+    \\&= \frac{-i}{\sqrt{2}}\ket{L} - \frac{i}{\sqrt{2}}\ket{R}
+    \\&= \frac{-i}{\sqrt{2}} \left(\frac{\ket{H} + i\ket{V}}{\sqrt{2}}\right)
+    - \frac{i}{\sqrt{2}} \left(\frac{\ket{H} - i\ket{V}}{\sqrt{2}}\right)
+    \\&= -i\ket{H}
+  \end{aligned}
+\end{equation}
+Using these two expressions we can derive the matrix representation as
+\begin{equation}
+  \hat{\wp}_{C} = \begin{pmatrix}
+    \braket{H|\hat{\wp}_{C}|H} &
+    \braket{V|\hat{\wp}_{C}|H} \\
+    \braket{H|\hat{\wp}_{C}|V} &
+    \braket{V|\hat{\wp}_{C}|V}
+  \end{pmatrix}_{HV}
+  = \begin{pmatrix}
+    i\braket{H|V} &
+    i\braket{V|V} \\
+    -i\braket{H|H} &
+    -i\braket{V|H}
+  \end{pmatrix}_{HV}
+  = \begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix}_{HV}
+  \label{eq:polarization-matrix-c}
+\end{equation}
+% }}}
+\newpage
+\section{Problem 20.} % {{{
+Verify that measurements of $\hat{\wp}_{HV}$ and $\hat{\wp}_{C}$ satisfy the
+appropriate indeterminacy relation for a beam of photons prepared in the elliptical 
+polarization state $\ket{e} = \cos\theta \ket{H} + e^{i\psi} \sin\theta \ket{V}$.
+
+\textbf{Solution.}
+Our goal is to show that, for the given state $\ket{e}$, the following holds:
+\begin{equation}
+  \D{\wp_{HV}}\D{\wp_{C}} \geq \frac{1}{2} \abs{
+    \bigl\langle\comm{\hat{\wp}_{HV},\hat{\wp}_{45}}\bigr\rangle
+  }
+\end{equation}
+%
+Let us first calculate the left side. 
+To find the deviations, we need to find the expectation values first.
+We have already found the $\D{\wp_{HV}}$ in \eqref{eq:std-polarization-1}:
+\begin{equation}
+  \D{\wp_{HV}} = \abs{\sin(2\theta)}
+\end{equation}
+We will find $\D{\wp_{C}}$ in much the same way, 
+by first finding the expectation value $\braket{\hat{\wp}_{C}}$;
+we will do so by using its matrix representation 
+that we found in \eqref{eq:polarization-matrix-c}:
+\begin{equation}
+  \begin{aligned}
+    \braket{\hat{\wp}_{C}} 
+    &= 
+    \braket{e|\hat{\wp}_{C}|e} 
+    \\&= 
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}_{HV}
+    \begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix}_{HV}
+    \begin{pmatrix} \cos\theta \\ e^{i\psi}\sin\theta \end{pmatrix}_{HV}
+    \\&=
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}_{HV}
+    \begin{pmatrix} -ie^{i\psi}\sin\theta \\ i\cos\theta \end{pmatrix}_{HV}
+    \\&=
+    -ie^{i\psi}\sin\theta\cos\theta + ie^{-i\psi}\sin\theta\cos\theta
+    \\&=
+    i\sin\theta\cos\theta 
+    \left(\frac{e^{i\psi} - e^{-i\psi}}{2i}\right)(-2i)
+    \\&=
+    \sin(2\theta)\sin(\psi)
+  \end{aligned}
+\end{equation}
+The square of the operator has the expectation value 
+\begin{equation}
+  \begin{aligned}
+    \braket{\hat{\wp}_{C}^2} 
+    &= 
+    \braket{e|\hat{\wp}_{C}^2|e} 
+    \\&= 
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}_{HV}
+    \begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix}_{HV}
+    \begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix}_{HV}
+    \begin{pmatrix} \cos\theta \\ e^{i\psi}\sin\theta \end{pmatrix}_{HV}
+    \\&=
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}_{HV}
+    \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}_{HV}
+    \begin{pmatrix} \cos\theta \\ e^{i\psi}\sin\theta \end{pmatrix}_{HV}
+    \\&=
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}_{HV}
+    \begin{pmatrix} \cos\theta \\ e^{i\psi}\sin\theta \end{pmatrix}_{HV}
+    \\&=
+    \cos^2\theta + \cos^2\theta 
+    = 1
+  \end{aligned}
+\end{equation}
+The deviation $\D{\wp_C}$ is therefore 
+\begin{equation}
+  \D{\wp_C} = \sqrt{
+    \braket{\hat{\wp}_{C}^2} 
+    - \braket{\hat{\wp}_{C}}^2
+  }
+  = \sqrt{
+    1 - \sin^2(2\theta)\sin^2(\psi)
+  }
+\end{equation}
+%
+The left side of the equation is then
+\begin{equation}
+  \D{\wp_{HV}}\D{\wp_{C}} 
+  = \abs{\sin(2\theta)} \sqrt{1 - \sin^2(2\theta)\sin^2(\psi)}
+  \label{eq:left-side}
+\end{equation}
+%
+\newpage
+To compute the right side of the inequality we need to find the commutator first:
+\begin{equation}
+  \begin{aligned}
+    \comm{\hat{\wp}_{HV},\hat{\wp}_{45}}
+    &=
+    \hat{\wp}_{HV}\hat{\wp}_{45}
+    - \hat{\wp}_{45}\hat{\wp}_{HV}
+    \\&=
+    \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}_{HV}
+    \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}_{HV}
+    - 
+    \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}_{HV}
+    \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}_{HV}
+    \\&=
+    \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}_{HV}
+    - \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}_{HV}
+    \\&=
+    \begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}_{HV}
+  \end{aligned}
+\end{equation}
+%
+The expectation value of the commutator is 
+\begin{equation}
+  \begin{aligned}
+    \bigl\langle\comm{\hat{\wp}_{HV},\hat{\wp}_{45}}\bigr\rangle 
+    &= 
+    \braket{e|\comm{\hat{\wp}_{HV},\hat{\wp}_{45}}|e}
+    \\&= 
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}
+    \begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}
+    \begin{pmatrix} \cos\theta \\ e^{i\psi}\sin\theta \end{pmatrix}
+    \\&=
+    \begin{pmatrix} \cos\theta & e^{-i\psi}\sin\theta \end{pmatrix}
+    \begin{pmatrix} -2e^{i\psi}\sin\theta \\ 2\cos\theta \end{pmatrix}
+    \\&=
+    -2e^{i\psi}\sin\theta\cos\theta + 2e^{-i\psi}\cos\theta\sin\theta 
+    \\&=
+    2\sin\theta\cos\theta \left( \frac{e^{i\psi} - e^{-i\psi}}{2i} \right)(-2i)
+    \\&=
+    (-2i)\sin(2\theta)\sin(\psi)
+  \end{aligned}
+\end{equation}
+%
+The right side of the equation is then
+\begin{equation}
+  \frac{1}{2}\abs{
+    \bigl\langle\comm{\hat{\wp}_{HV},\hat{\wp}_{45}}\bigr\rangle
+  }
+  = \frac{1}{2}\abs[\big]{ (-2i)\sin(2\theta)\sin(\psi) }
+  = \abs{\sin(2\theta)\sin(\psi)}
+  \label{eq:right-side}
+\end{equation}
+%
+Comparing the two sides we found in \eqref{eq:left-side} and \eqref{eq:right-side}
+we shall check if the indeterminacy relation holds:
+\begin{equation}
+  \underbracket{
+    \abs{\sin(2\theta)} \sqrt{1 - \sin^2(2\theta)\sin^2(\psi)}
+    \geq^? \abs{\sin(2\theta)\sin(\psi)}
+  }_{
+    \text{Does not hold when $\sin(2\theta)\sin(\psi) = 1$}
+  }
+\end{equation}
+We must have made a mistake somewhere.
+% }}}
+\newpage
+\section{Appendix, Code.} % {{{
+% First part of BB84 problem {{{
+\begin{lstlisting} [
+  language=C++, 
+  caption={Code for the first part of BB84 problem. Alice and Bob exchange signals.}, 
+  label=lst:bb84-pt1] 
+#include <cstdlib>
+#include <cstdio>
+#include <ctime>
+#include <vector>
+using namespace std;
+
+const int SIGNAL_LENGTH = 100;
+
+int main(void) {
+  srand(time(NULL));
+  // Initialize bits, bases, and keys
+  bool alice_bits[SIGNAL_LENGTH];
+  bool alice_bases[SIGNAL_LENGTH];
+  bool bob_bits[SIGNAL_LENGTH];
+  bool bob_bases[SIGNAL_LENGTH];
+  vector<bool> alice_key;
+  vector<bool> bob_key;
+
+  // Sending and Recieving Bits
+  for (int i = 0; i < SIGNAL_LENGTH; i++) {
+    alice_bases[i] = rand() % 2;
+    bob_bases[i]   = rand() % 2;
+    alice_bits[i]  = rand() % 2;
+    bob_bits[i]    = (alice_bases[i] == bob_bases[i]) ? alice_bits[i] : (rand() % 2);
+  }
+
+  // Establishing keys
+  for (int i = 0; i < SIGNAL_LENGTH; i++) {
+    if (alice_bases[i] == bob_bases[i]) {
+      alice_key.push_back(alice_bits[i]);
+      bob_key.push_back(bob_bits[i]);
+    }
+  }
+
+  // Comparing keys
+  printf("Key length: %d\n", int(alice_key.size()));
+  printf("\nBob's   key: ");
+  for (int i = 0; i < int(bob_key.size()); i++) {
+    printf("%d", int(bob_key[i]));
+  }
+  printf("\nAlice's key: ");
+  for (int i = 0; i < int(alice_key.size()); i++) {
+    printf("%d", int(alice_key[i]));
+  }
+  printf("\nThe keys are the same\n");
+
+  return 0;
+};
+\end{lstlisting}
+% }}}
+
+% Second part of BB84 problem {{{
+\begin{lstlisting} [
+  language=C++, 
+  caption={Code for the second part of BB84 problem. Eve eavesdrops on Alice and Bob.}, 
+  escapeinside={°}{°},
+  label=lst:bb84-pt2] 
+#include <cstdlib>
+#include <cstdio>
+#include <ctime>
+#include <vector>
+using namespace std;
+
+const int SIGNAL_LENGTH = 100;
+
+int main(void) {
+  srand(time(NULL));
+  // Initialize bits, bases, and keys
+  bool alice_bits[SIGNAL_LENGTH];
+  bool alice_bases[SIGNAL_LENGTH];
+  bool bob_bits[SIGNAL_LENGTH];
+  bool bob_bases[SIGNAL_LENGTH];
+  bool eve_bits[SIGNAL_LENGTH];
+  bool eve_bases[SIGNAL_LENGTH];
+
+  vector<bool> alice_key;
+  vector<bool> bob_key;
+
+  int key_mismatch_count = 0;
+
+  // Sending and Recieving Bits
+  for (int i = 0; i < SIGNAL_LENGTH; i++) {
+    alice_bases[i] = rand() % 2;
+    bob_bases[i]   = rand() % 2;
+    eve_bases[i]   = rand() % 2;
+
+    alice_bits[i]  = rand() % 2;
+    eve_bits[i]    = (alice_bases[i] == eve_bases[i]) ? alice_bits[i] : (rand() % 2);
+    bob_bits[i]    = (eve_bases[i] == bob_bases[i]) ? eve_bits[i] : (rand() % 2);
+  }
+
+  // Establishing keys
+  for (int i = 0; i < SIGNAL_LENGTH; i++) {
+    if (alice_bases[i] == bob_bases[i]) {
+      alice_key.push_back(alice_bits[i]);
+      bob_key.push_back(bob_bits[i]);
+
+      key_mismatch_count += (bob_bits[i] != alice_bits[i]);
+    }
+  }
+
+  // Comparing keys
+  printf("Key length: %d\n", int(alice_key.size()));
+  °\newpage°
+
+  printf("\nBob's   key: ");
+  for (int i = 0; i < int(bob_key.size()); i++) {
+    printf("%d", int(bob_key[i]));
+  }
+  printf("\nAlice's key: ");
+  for (int i = 0; i < int(alice_key.size()); i++) {
+    printf("%d", int(alice_key[i]));
+  }
+
+  if (key_mismatch_count == 0) {
+    printf("\n\nThe keys are the same\n");
+  }
+  else {
+    float mismatch_percent = 100.0 * key_mismatch_count / int(alice_key.size());
+    printf("\n\nThe keys are different,\n");
+    printf("\nThere are %d mismatches, %.2f%% of the key.", key_mismatch_count, mismatch_percent);
+  }
+
+  return 0;
+};
+\end{lstlisting}
+% }}}
+% }}}
+\end{document}

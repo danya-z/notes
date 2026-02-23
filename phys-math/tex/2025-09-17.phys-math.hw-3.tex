@@ -1,0 +1,267 @@
+\documentclass{problemset}
+\usepackage{physics}
+
+\title{PHYS306. Homework 3}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+
+\problem{Integrals}
+\begin{enumerate}
+  \item
+    $\int xe^xdx = xe^x - \int e^xdx = \boxed{e^x(x-1) + c}$
+  \item
+    $\int x\sin(x)dx = -x\cos(x) + \int\cos(x)dx = \boxed{\sin(x) - x\cos(x) + c}$
+  \item
+    $\int x^a\log(x)dx = \frac{x^{a+1}}{a+1}\log(x) - \int \frac{x^{a+1}}{(a+1)x\ln(10)}dx
+    = \boxed{\frac{x^{a+1}}{a+1}\log(x) - \frac{x^{a+1}}{(a+1)^2\ln(10)}+c}$
+    \par This solution is valid for any $a$ except for $a=-1$. 
+    Hence, we'll have to find the integral for this edge case:\par
+    $\int\frac{\log(x)}{x}dx
+    = \log(x)\ln(x) - \int\frac{\ln(x)}{\ln(10)x}dx
+    \Rightarrow \boxed{\int\frac{\log(x)}{x}dx = \frac{\log(x)\ln(x)}{2}+c}$
+  \item 
+    This one will be solved much like the previous one, 
+    but with consequent applications of the derivation by parts:
+    \begin{align*}
+      \int e^{ax}\sin(bx)dx
+      &= \frac{e^{ax}}{a}\sin(bx) - \int\frac{e^{ax}}{ab}\cos(bx)dx \\
+      \int e^{ax}\sin(bx) dx
+      &= \frac{e^{ax}}{a}\sin(bx) - 
+      \left[\frac{e^{ax}}{a^2b}\cos(bx) + \int\frac{e^{ax}}{a^2b^2}\sin(bx)dx\right] \\
+      \int\left[1+\frac{1}{a^2b^2}\right] e^{ax}\sin(bx) dx
+      &= \frac{e^{ax}}{a}\sin(bx) - \frac{e^{ax}}{a^2b}\cos(bx) + c \\
+      \int e^{ax}\sin(bx)dx
+      &= \frac{a^2b^2}{a^2b^2+1}
+      \left[\frac{e^{ax}}{a}\sin(bx) - \frac{e^{ax}}{a^2b}\cos(bx)\right] + c \\
+      \int e^{ax}\sin(bx) dx
+      &= \boxed{\frac{be^{ax}}{a^2b^2+1}\bigl[ab\sin(bx) - \cos(bx)\bigr] + c}
+    \end{align*}
+
+  \item From here on out, we will mostly use substitution.
+    I have an unconventional (for US) notation for this technique,
+    hope you don't find it confusing. 
+    \begin{align*}
+      \int x(1+x)^{-1/2}dx
+      &= \int 2x\,d\bigl[(1+x)^{1/2}\bigr] \\
+      &\text{Substitution }t=(1+x)^{1/2} \\
+      &= \int 2(t^2-1)dt \\
+      &= 2t^3/3 - 2t + c \\
+      &= \boxed{\frac{2(1+x)^{3/2}}{3} - 2(1+x)^{1/2}+c}
+    \end{align*}
+
+  \item 
+    $\int \frac{dx}{a+bx} 
+    = \int\frac{d(a+bx)}{b(a+bx)} 
+    = \boxed{\ln(a+bx)/b+c}$
+
+  \item 
+    $\int \tan(x) dx 
+    = \int \frac{\sin(x)dx}{\cos(x)} 
+    = \int \frac{-d[\cos(x)]}{\cos(x)}
+    = \boxed{-\ln(\cos{x}) + c}$
+
+  \item 
+    $\int\tanh(x)dx 
+    = \int \frac{\sinh(x)dx}{\cosh(x)}
+    = \int \frac{d[\cosh(x)]}{\cosh(x)}
+    = \boxed{\ln(\cosh{x}) + c} $ 
+
+  \item 
+    $\int \ln(x)dx
+    = x\ln(x) - \int \frac{x}{x}dx 
+    = \boxed{x(\ln{x} - 1) + c}$
+
+  \item 
+    $\int \sin^2(x) dx
+    = \int \frac{1-\cos(2x)}{2}dx
+    = \boxed{\frac{x}{2} - \frac{\sin(2x)}{4} + c} $
+
+  \item For this famous integral, we'll have to do a trig substitution!
+    \begin{align*}
+    \int (x^2+a^2)^{-1/2}dx
+    &= \int \frac{dx}{a\sqrt{(x/a)^2+1}} \\
+    &= \int \frac{d[x/a]}{\sqrt{(x/a)^2+1}} \\
+    &\text{Substitution } (x/a) = \tan{\theta} \\
+    &= \int \frac{d[\tan{\theta}]}{\sqrt{\tan^2(\theta)+1}} \\
+    &= \int \frac{\sec^2(\theta)\,d\theta}{\sqrt{\sec^2(\theta)}} \\
+    &= \int \sec\theta\,d\theta \\
+    &= \ln|\sec{\theta}+\tan{\theta}|+c \\
+    &= \boxed{\ln\left|\frac{\sqrt{x^2+a^2} + x}{a}\right| + c}
+    \end{align*}
+
+  \item 
+    $\int \frac{dx}{x\ln{x}} 
+    = \int \frac{d[\ln{x}]}{\ln{x}} 
+    = \boxed{\ln(\ln{x}) + c}$
+\end{enumerate}
+
+\problem{Monte Carlo}
+Use the Monte Carlo technique to evaluate the following integral.
+Compare the result to evaluating it manually.
+\[ \int_0^{\pi/2}\frac{\cos(\theta)d\theta}{2+\sin{\theta}} \]
+
+\solution
+Using Desmos to run the Monte Carlo simulation 
+(\href{{https://www.desmos.com/calculator/zcaq8izpyw}}{found here})
+for $10^4$ elements the integral approximates to $\boxed{0.4044}$.
+Calculating the integral manually:
+\[
+  \int_0^{\pi/2}\frac{\cos(\theta)d\theta}{2+\sin{\theta}} 
+  = 
+  \int_0^{\pi/2}\frac{d[2+\sin{\theta}]}{2+\sin{\theta}} 
+  =
+  \ln(2+\sin{\theta})\big|_0^{\pi/2}
+  =
+  \ln{3/2} \approx 0.4055
+\]
+This makes the absolute difference approximately $0.0011$ 
+The relative difference is
+\[ \frac{\lvert\ln(3/2)-0.4044\rvert}{\ln(3/2)} \approx \boxed{0.2623\%} \]
+
+One issue with Monte Carlo evident from this method: 
+it needs considerable setup for lacking accuracy that we can't guarantee or predict.
+With a more complex function it would be even more difficult to set up the bounding box for our random points. 
+And with bigger bounding boxes, we lose accuracy that is already lacking.
+Additional points usually bring higher accuracy, 
+but in some cases even doubling points can lead to worse outcomes with a bad enough distribution
+(e.g, in my demo $3000$ points lead to an error of $0.6\%$ and $6000$ points to an error of $0.8\%$).
+
+\problem{Sin and Cos}
+Give an argument and show that
+\[
+  \int_0^\pi \cos^2(\theta)d\theta
+  = \int_0^\pi \sin^2(\theta)d\theta
+\]
+Add the two integrals and average them.
+
+\solution
+It is easy to show that both $\sin^2{\theta}$ and $\sin^2{\theta}$ 
+have period $\pi$
+\begin{equation}
+  \begin{aligned}
+    \cos(\theta) = -\cos(\theta+\pi)
+    \quad&\Rightarrow\quad
+    \cos^2(\theta) = \cos^2(\theta+\pi)
+    \\
+    \sin(\theta) = -\sin(\theta+\pi)
+    \quad&\Rightarrow\quad
+    \sin^2(\theta) = \sin^2(\theta+\pi)
+  \end{aligned}
+\end{equation}
+Hence, integrating these functions over any interval of length $\pi$
+will yield the same result:
+\begin{equation}
+  \begin{aligned}
+    \int_a^{a+\pi} \cos(\theta)d\theta
+    &=
+    \int_b^{b+\pi} \cos(\theta)d\theta
+    \\
+    \int_a^{a+\pi} \sin(\theta)d\theta
+    &=
+    \int_b^{b+\pi} \sin(\theta)d\theta
+  \end{aligned}
+  \qquad \forall a,b\in\R
+\end{equation}
+Having shown this important property, it is easy to show that 
+\begin{equation}
+  \int_0^\pi \cos^2(\theta)d\theta
+  =
+  \int_0^\pi \sin^2\left(\theta+\frac{\pi}{2}\right)d\theta
+  = 
+  \int_{\pi/2}^{3\pi/2} \sin^2(\alpha)d\alpha
+  = 
+  \int_0^\pi \sin^2(\alpha)d\alpha
+\end{equation}
+
+To find the average of the two functions, we can just apply the 
+Pythagorean Trig Identity:
+\begin{equation}
+  \bar{m} = \frac{\int_0^\pi \sin^2(\theta) + \cos^2(\theta)}{\pi} = \frac{\int_0^\pi 1}{\pi} = \boxed{1}
+\end{equation}
+
+\problem{Gamma Function}
+Using integration by parts evaluate the function
+\[
+  F(n) = \int_0^\infty x^ne^{-x},\quad n\in0\cup\N
+\]
+The Gamma Function is defined by
+\[
+  \Gamma(n) = F(n-1)
+\]
+How is $0!$ defined by this integral?
+
+\solution
+For the general case of $n\in\N$
+\begin{equation}
+\begin{aligned}
+  \int_0^\infty \frac{x^n}{e^x}
+  &= -\frac{x^n}{e^x} + \int_0^\infty \frac{nx^{n-1}}{e^x} \\
+  &= -\frac{x^n}{e^x} - \frac{nx^{n-1}}{e^x} + \int_0^\infty \frac{n(n-1)x^{n-2}}{e^x} \\
+  &= -\frac{x^n}{e^x} - \dots - \frac{n!x}{e^x} + \int_0^\infty \frac{n!}{e^x}\\
+  &= -\frac{x^n}{e^x} - \dots - \frac{n!x}{e^x} - \frac{n!}{e^x} \;\Big|_0^\infty \\
+  &= -(0-0) - \dots - (0-0) - (0-n!) \\
+  &= \boxed{n!}
+\end{aligned}
+\end{equation}
+In the specific case of $n=0$
+\begin{equation}
+  \boxed{0!=
+  \int_0^\infty \frac{x^n}{e^x} = 
+  \int_0^\infty \frac{1}{e^x} = 
+  \frac{-1}{e^x}\;\Big|_0^\infty = 1} 
+\end{equation}
+
+\problem{Recurrence Formulae}
+In Fourier Analysis equations one often encounters terms of the form
+\[
+  \int \cos^n(x)dx
+\]
+Integrate the equation by parts, 
+note that the integral is repeating and will generate a series.
+Don't generate the series, just the Recurrence relation.
+Can you give the final integral in the series for even and odd $n$?
+
+\solution
+\begin{equation}
+\begin{aligned}
+  \int \cos^n(x)dx 
+  &= \sin(x)\cos^{n-1}(x) + \int (n-1)\sin^2(x)\cos^{n-2}(x)dx \\
+  \int \cos^n(x)dx 
+  &= \sin(x)\cos^{n-1}(x) + 
+  (n-1)\int \bigl(1-\cos^2(x)\bigr)\cos^{n-2}(x)dx \\
+  \int \cos^n(x)dx 
+  &= \sin(x)\cos^{n-1}(x) + 
+  (n-1)\int\bigl[\cos^{n-2}(x)-\cos^n(x)\bigr]dx \\
+  n\int \cos^n(x)dx
+  &= \sin(x)\cos^{n-1}(x) + 
+  (n-1)\int\cos^{n-2}(x)dx \\
+  \Aboxed{\int \cos^n(x)dx
+  &= \frac{\sin(x)\cos^{n-1}(x)}{n} + 
+  \frac{n-1}{n}\int\cos^{n-2}(x)dx}
+\end{aligned}
+\end{equation}
+
+The final integral for even $n$ unfolds as
+\begin{equation}
+\begin{aligned}
+  \int \cos^n(x)dx 
+  &= 
+  \frac{\sin(x)\cos^{n-1}(x)}{n} + 
+  \frac{n-1}{n}\int\cos^{n-2}(x)dx \\
+  &= 
+  \frac{\sin(x)\cos^{n-1}(x)}{n} + 
+  \frac{(n-1)\sin(x)\cos^{n-2}(x)}{n(n-2)} + \int\dotsi\\
+  &=
+  \frac{1\cdot3\dotsm(n-1)}{2\cdot4\dotsm n}x + 
+  \sum_{i=1}^{n/2} \frac{(n-1)(n-3)\dotsm(2i+1)}{n\cdot(n-2)\dotsc(2i)}\sin(x)\cos^{2i-1}(x)
+  +c
+\end{aligned}
+\end{equation}
+Similar logic applies for odd $n$, but instead of the last integral being 
+$\int\cos^2{x}$, it's just $\int\cos{x}$, making the last term different. 
+And, obviously, the coefficients are going to be shifted. 
+I could write it all out, but since it's not required I will save myself 
+the effort.
+\end{document}

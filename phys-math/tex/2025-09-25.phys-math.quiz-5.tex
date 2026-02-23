@@ -1,0 +1,84 @@
+\documentclass{note}
+\usepackage{physics}
+
+\title{PHYS306. Quiz 5}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+Find the $dS^2$ in spherical coordinates.
+\begin{align*}
+  x &= r\sin\theta\cos\phi \\
+  y &= r\sin\theta\sin\phi \\
+  z &= r\cos\theta
+\end{align*}
+From which the derivatives are 
+\begin{align*}
+  &
+  \left(\frac{\partial x}{\partial r}\right)^2 
+  = \sin^2\theta\cos^2\phi 
+  &&
+  \left(\frac{\partial y}{\partial r}\right)^2 
+  = \sin^2\theta\sin^2\phi 
+  &&
+  \left(\frac{\partial z}{\partial r}\right)^2 
+  = \cos^2\theta
+  \\
+  &
+  \left(\frac{\partial x}{\partial \theta}\right)^2 
+  = r^2\cos^2\theta\cos^2\phi 
+  &&
+  \left(\frac{\partial y}{\partial \theta}\right)^2 
+  = r^2\cos^2\theta\sin^2\phi 
+  &&
+  \left(\frac{\partial z}{\partial \theta}\right)^2 
+  = -r^2\sin^2\theta
+  \\
+  &
+  \left(\frac{\partial x}{\partial \phi}\right)^2 
+  = -r\sin^2\theta\sin^2\phi 
+  &&
+  \left(\frac{\partial y}{\partial \phi}\right)^2 
+  = r\sin^2\theta\cos^2\phi 
+  &&
+  \left(\frac{\partial z}{\partial \phi}\right)^2 
+  = 0
+\end{align*}
+Then we can substitute our partials into the $h$-terms
+\begin{align*}
+  h_r^2 &= 
+  \left(\frac{\partial x}{\partial r}\right)^2 +
+  \left(\frac{\partial y}{\partial r}\right)^2 +
+  \left(\frac{\partial z}{\partial r}\right)^2 
+  = 
+  \sin^2\theta\cos^2\phi +
+  \sin^2\theta\sin^2\phi +
+  \cos^2\theta
+  = \boxed{1} \\
+  h_\theta^2 &= 
+  \left(\frac{\partial x}{\partial \theta}\right)^2 +
+  \left(\frac{\partial y}{\partial \theta}\right)^2 +
+  \left(\frac{\partial z}{\partial \theta}\right)^2 
+  = 
+  r^2\cos^2\theta\cos^2\phi +
+  r^2\cos^2\theta\sin^2\phi
+  -r^2\sin^2\theta
+  = \boxed{r^2\cos2\theta} \\
+  h_\phi^2 &= 
+  \left(\frac{\partial x}{\partial \phi}\right)^2 +
+  \left(\frac{\partial y}{\partial \phi}\right)^2 +
+  \left(\frac{\partial z}{\partial \phi}\right)^2 
+  = 
+  -r^2\sin^2\theta\sin^2\phi +
+  r^2\sin^2\theta\cos^2\phi
+  = \boxed{r^2\sin^2\theta\cos2\phi}
+\end{align*}
+From which we get the $dS^2$ as
+\[
+  dS^2 = 
+  h_r^2\,dr^2 + h_\theta^2\,d\theta^2 + h_\phi^2\,d\phi^2 =
+  \boxed{dr^2 + (r^2\cos2\theta)\,d\theta^2 + (r^2\sin^2\theta\cos2\phi)\,d\phi^2}
+\]
+\qed
+\end{document}
+

@@ -1,0 +1,390 @@
+\documentclass{problemset}
+
+\title{MA351. Homework 5}
+\author{Danya Zh}
+\date{\today}
+
+\newenvironment{amatrix}[1]{%
+  \left(%
+    \begin{array}{@{}*{#1}{c}|c@{}}%
+}{%
+    \end{array}%
+  \right)%
+}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+
+\begin{document}
+\problem*[T/F 2.20]{}
+Suppose that $A\in M(3,5)$ such that $X,Y,Z \in \Null(A)$, where
+\begin{equation*}
+  \begin{aligned}
+    X &= [1,1,1,1,1]^t \\
+    Y &= [0,1,1,1,1]^t \\
+    Z &= [0,0,1,1,1]^t
+  \end{aligned}
+\end{equation*}
+Classify the following as true of false:
+\begin{alphabetize}
+\item The rows of $A$ are independent. \textbf{False.}\par
+  $X$, $Y$, and $Z$ are linearly independent because
+  $\lambda_1 X + \lambda_2 Y + \lambda_3 Z = 0$ has no non-trivial solutions:
+  \[
+    \lambda_1 X + \lambda_2 Y + \lambda_3 Z =
+    \begin{bmatrix}
+      \lambda_1 \\ 
+      \lambda_1 + \lambda_2 \\ 
+      \lambda_1 + \lambda_2 + \lambda_3 \\ 
+      \lambda_1 + \lambda_2 + \lambda_3 \\ 
+      \lambda_1 + \lambda_2 + \lambda_3 \\ 
+    \end{bmatrix}
+    = 0
+    \quad\Longrightarrow\quad
+    \begin{cases}
+      \lambda_1 = 0 \\
+      \lambda_1 + \lambda_2 = 0 \\
+      \lambda_1 + \lambda_2 + \lambda_3 = 0
+    \end{cases}
+  \]
+  Because $X$, $Y$, and $Z$ are linearly independent, $\Null(A)$
+  has to be at least three-dimensional; $\nul(A) \geq 3$.
+  Substituting into the Rank-Nullity Theorem we obtain
+  \[
+    \rank(A) = 5 - \nul(A) \leq 2
+  \]
+  The $\rank(A) = \dim\bigl(\mt{Row}(A)\bigr)$ is at most 2;
+  therefore the rows of $A$, a 3 element set, have to be linearly dependent.
+  \qed
+\item $AX=B$ has solution for all $B\in\R^3$. \textbf{False.}\par
+  In part (a) we have established that $\rank(A)$ is at most 2.
+  Therefore, the system will always have one raw that can be expressed 
+  as the linear combination of the other two,
+  making it linearly equivalent to a system with a null third row:
+  \[
+    A =
+    \begin{bmatrix}
+      * & * & * & * & * \\ 
+      * & * & * & * & * \\ 
+      * & * & * & * & *
+    \end{bmatrix}
+    \sim
+    \begin{bmatrix}
+      * & * & * & * & * \\ 
+      * & * & * & * & * \\ 
+      0 & 0 & 0 & 0 & 0
+    \end{bmatrix}
+  \]
+  This system cannot have solutions for $B = [*,*,a]^t, \; a\neq0$. 
+  Since $A$ has the same solutions as it's row equivalent systems,
+  it does not have solutions for some $B$.
+  \qed
+\item The solution to $AX=B$ is unique when it exists. \textbf{False}\par
+  The solution at $AX=B$ can be expressed as $z+n$, 
+  where $z$ is a particular solution to $AX=B$ and $n$ 
+  is any vector in the nullspace of $A$. 
+  Since there are at least three vectors in the nullspace of $A$,
+  whenever $AX=B$ has a solution, it will have at least three solutions.
+  \qed
+\end{alphabetize}
+
+\problem*[T/F 2.25]{}
+Suppose that $A$ is a $3\times7$ matrix such that the equation $Ax=b$
+is solvable for all $b\in\R^3$. Then $A$ has rank $3$.
+\solution 
+Proving that the statement is \textbf{true}.\par
+Theorem: $Ax=b$ is solvable for $b$ iff $b\in\Col(A)$.
+Hence, if $Ax=b$ is solvable for all $b\in\R^3$, 
+then $\Col(A)$ includes all $b\in\R^3$ and is at least three-dimensional.
+This puts a lower bound on $\rank(A)$, since
+\[
+  \rank(A) = \rank(A^t) = \dim\bigl(\Col(A)\bigr) \geq 3
+\]
+Because $A$ is a $3\times7$ matrix, its rank cannot exceed $3$
+(can't have more independent columns then there are columns),
+hence $\rank(A) \leq 3$. 
+\[ 
+  3 \leq \Rank(A) \leq 3 
+  \quad\Rightarrow\quad
+  \Rank(A) = 3 
+\]
+\qed
+
+\problem*[Exercise 2.64]{}
+For the matrix $A$, decide whether the given row vectors $B$ and $C$ 
+belong to the row space.
+\begin{equation*}
+  A = 
+  \begin{bmatrix}
+    2 & 1 & 3 & 1 \\
+    1 & 1 & 3 & 0 \\
+    0 & 1 & 2 & 1 \\
+    3 & 3 & 8 & 2
+  \end{bmatrix},\quad
+  B=[4,1,2,5],\quad
+  C=[1,2,3,4]
+\end{equation*}
+\solution
+The basis vectors of $\Row(A)$ can be found 
+as the pivot rows in the reduced echelon form of $A$:
+\begin{gather}
+  A = 
+  \begin{bmatrix}
+    2 & 1 & 3 & 1 \\
+    1 & 1 & 3 & 0 \\
+    0 & 1 & 2 & 1 \\
+    3 & 3 & 8 & 2
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 0 & 1 \\
+    1 & 1 & 3 & 0 \\
+    0 & 1 & 2 & 1 \\
+    0 & 0 & -1 & 2
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 0 & 1 \\
+    0 & 1 & 3 & -1 \\
+    0 & 0 & -1 & 2 \\
+    0 & 0 & 0 & 0
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 5 \\
+    0 & 0 & 1 & -2 \\
+    0 & 0 & 0 & 0
+  \end{bmatrix}
+  \label{eq:A-reduced-echelon}
+  \\
+  \Row(A) = \Span \left\{
+    \begin{aligned}
+      X_1 &= [1, 0, 0, 1], \\
+      X_2 &= [0, 1, 0, 5], \\ 
+      X_3 &= [0, 0, 1, -2]
+    \end{aligned}
+  \right\}
+  \label{eq:A-row-space}
+\end{gather}
+This trivializes our task; 
+if $B$ and $C$ can't be expressed as the linear sum of $X_i$-s,
+they are not in the row space. 
+\begin{equation}
+  B = c_1X_1 + c_2X_2 + c_3X_3
+  \label{eq:linear-sum-B}
+\end{equation}
+Due to the structure of our basis vectors, the only possible values for 
+$(c_1,c_2,c_3)$ are the first three values of $B$, $(4,1,2)$.
+Plugged into (\ref{eq:linear-sum-B}) we do obtain the desired linear sum
+\[
+  B = 4X_1 + X_2 + 2X_3 = [4,1,2,5]
+\]
+Hence, $B$ is in the row space.
+$C$, however, is not in the row space because 
+\[
+  X_1 + 2X_2 + 3X_3 =
+  [1,2,3,2]
+  \neq [1,2,3,4] 
+\]
+
+\problem*[Exercise 2.65]{}
+For the matrix $A$ from the Exercise 2.64
+\begin{alphabetize}
+\item Compute the reduced echelon form $R$ of $A$.\par
+\textbf{Solution:} We've already found the reduced echelon form in 
+(\ref{eq:A-reduced-echelon});
+\begin{equation}
+  A = 
+  \begin{bmatrix}
+    2 & 1 & 3 & 1 \\
+    1 & 1 & 3 & 0 \\
+    0 & 1 & 2 & 1 \\
+    3 & 3 & 8 & 2
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 0 & 1 \\
+    1 & 1 & 3 & 0 \\
+    0 & 1 & 2 & 1 \\
+    0 & 0 & -1 & 2
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 0 & 1 \\
+    0 & 1 & 3 & -1 \\
+    0 & 0 & -1 & 2 \\
+    0 & 0 & 0 & 0
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 5 \\
+    0 & 0 & 1 & -2 \\
+    0 & 0 & 0 & 0
+  \end{bmatrix}
+\end{equation}
+
+\item Use $R$ to find a basis for the row space of $A$.\par
+\textbf{Solution:} We've already found the basis $\Row(A)$ 
+as the pivot rows of $R$ in (\ref{eq:A-row-space});
+\begin{equation}
+  \Row(A) = \Span \left\{
+    \begin{aligned}
+      X_1 &= [1, 0, 0, 1], \\
+      X_2 &= [0, 1, 0, 5], \\ 
+      X_3 &= [0, 0, 1, -2]
+    \end{aligned}
+  \right\}
+\end{equation}
+
+\item Express each row of $A$ as a linear combination of these basis elements.\par
+\textbf{Solution:} The n-th row of $A$ is denoted $A_n$.
+\begin{equation}
+\begin{aligned}
+  A_1 &= 2X_1 + X_2 + 3X_3 
+      &&= [2,1,3,(2+5-6)] 
+      &&= [2,1,3,1]\\
+  A_2 &= X_1 + X_2 + 3X_3  
+      &&= [1,1,3,(1+5-6)] 
+      &&= [1,1,3,0]\\
+  A_3 &= X_2 + 2X_3 
+      &&= [0,1,2,(5-4)] 
+      &&= [0,1,2,1]\\
+  A_4 &= 3X_1 + 3X_2 + 8X_3 
+      &&= [3,3,8,(3+15-16)] 
+      &&= [3,3,8,2]
+\end{aligned}
+\end{equation}
+
+\item Do the columns of $R$ span the column space of $A$? Explain.\par
+\textbf{Solution:} No. The column of $R$ have a zero last element, 
+which is a feature any linear combination of these columns will have. 
+Hence, columns of $R$ cannot span all the column space of $A$ 
+(they don't span matrices with non-zero last elements).
+\qed
+
+\item Check (by row reduction) that $\rank(A)=\rank(A^t)$.\par
+\textbf{Solution.} From (\ref{eq:A-row-space}) it is evident that $\rank(A)=3$. 
+To show that $\rank(A^t)=3$ we need to proceed with row reduction of $A^t$:
+\begin{equation}
+  A^t = 
+  \begin{bmatrix}
+    2 & 1 & 0 & 3 \\
+    1 & 1 & 1 & 3 \\
+    3 & 3 & 2 & 8 \\
+    1 & 0 & 1 & 2 
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    0 & 1 & -1 & -1 \\
+    0 & 1 & 0 & 1 \\
+    0 & 3 & -1 & 2 \\
+    1 & 0 & 1 & 2 
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 1 & 2 \\
+    0 & 1 & 0 & 1 \\
+    0 & 0 & -1 & -2 \\
+    0 & 0 & -1 & -2 
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 0 & 0 \\
+    0 & 1 & 0 & 1 \\
+    0 & 0 & 1 & 2 \\
+    0 & 0 & 0 & 0 
+  \end{bmatrix}
+\end{equation}
+This matrix has 3 pivot rows, as expected. 
+The ranks of $A$ and $A^t$ are the same.
+\qed
+\end{alphabetize}
+
+\problem*[Exercise 2.72]{}
+$A$ is a $4 \times 5$, rank 2 matrix 
+for which the vectors $X_1$, $X_2$, and $X_3$ all satisfy $AX=0$.
+\[
+  X_1 = [17, 6,-13, 1, 2]^t,\quad
+  X_2 = [ 1, 2,  3, 4, 5]^t,\quad
+  X_3 = [ 5, 4,  3, 2, 1]^t
+\]
+\begin{alphabetize}
+\item Prove that $X_1$, $X_2$, and $X_3$ span the solution space to the system $AX=0$.\par
+\textbf{Solution.} 
+Consider the following constructed system ($a_1X_1 + a_2X_2 + a_3X_3 = 0$):
+\begin{equation}
+  \begin{bmatrix}
+    17 & 1 & 5 \\ 
+    6 & 2 & 4 \\ 
+    -13 & 3 & 3 \\ 
+    1 & 4 & 2 \\ 
+    2 & 5 & 1 
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 4 & 2 \\ 
+    0 & -67 & -29 \\ 
+    0 & -22 & -4 \\ 
+    0 & 55 & 28 \\ 
+    0 & -3 & -3 
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    1 & 0 & 0 \\ 
+    0 & 1 & 0 \\ 
+    0 & 0 & 1 \\ 
+    0 & 0 & 0 \\ 
+    0 & 0 & 0 
+  \end{bmatrix}
+  = 
+  \begin{bmatrix}
+    0 \\ 0 \\ 0 \\ 0 \\ 0
+  \end{bmatrix}
+\end{equation}
+This system ($a_1X_1 + a_2X_2 + a_3X_3 = 0$) has no non-trivial solution. 
+Therefore, $X_1$, $X_2$, and $X_3$ are linearly independent. 
+Remember that fact.\par
+Note that by the Rank-Nullity Theorem 
+\begin{equation} 
+  \nul(A) = 5 - \rank(A) = 3 
+\end{equation}
+Since $\dim\bigl(\Null(A)\bigr) = \nul(A) = 3$, 
+any three linearly independent vectors in $\Null(A)$ will form its basis.
+$X_1$, $X_2$, and $X_3$ fit this description, and will therefore 
+span $\Null(A)$ (the solution space to the system $AX=0$).
+\qed
+
+\item Is it possible to find a $4 \times 5$ rank 3 matrix $B$ such that 
+  the given $X_i$ all satisfy $BX_i=0$.\par
+\textbf{Solution.}
+No, it's not possible. $X_i$ are three linearly independent vectors in $\Null(A)$;
+therefore 
+\[
+  \dim\bigl(\Null(A)\bigr) = \nul(A) \geq 3
+  \quad\xRightarrow{\text{Rank-Nullity Thm}}\quad
+  \boxed{\rank(A) = [5 - \nul(A)] \leq 2}
+\]
+\qed
+\end{alphabetize}
+
+\problem*[Exercise 2.80]{}
+An $m \times n$ matrix $A$ has a $d$-dimensional nullspace. 
+What is the dimension of the nullspace of $A^t$?
+
+\solution
+From the Rank-Nullity Theorem for $A$
+\[ \rank(A) = n - \nul(A) = n - d \]
+We have previously proven that 
+$\rank(A^t) = \rank(A) \,\Rightarrow\, \rank(A^t) = n - d$.
+Combining that fact with the Rank-Nullity Theorem for $A^t$ we obtain
+\[ \nul(A^t) = m - \rank(A^t) = m - (n - d) = \boxed{m + d - n} \]
+
+\end{document}
+

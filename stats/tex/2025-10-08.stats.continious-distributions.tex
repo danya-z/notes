@@ -1,0 +1,91 @@
+\documentclass{note}
+
+\title{STAT350. Continuous Distributions}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{General patterns}
+For any given continuous random variable $X$ with distribution $f(x)$ 
+the mean (and its properties) can be found as 
+\begin{align*}
+  \mu_X &= \int_{-\infty}^{\infty} xf(x)dx \\
+  \mu_{ex+b} &= a\mu_X + b \\
+  \mu_{X + Y} &= \mu_{X} + \mu_{Y}
+\end{align*}
+The variance (and its properties) can be found as 
+\begin{align*}
+  \mt{Var}(X) 
+  &= \sigma_X^2 
+  \\&= E\bigl[(X-\mu_X)^2\bigr] 
+  \\&= E[X^2]-\mu_X^2 
+  \\&= \int_{-\infty}^{\infty} x^2f(x)dx -
+  \left( \int_{-\infty}^{\infty} xf(x)dx \right)^2
+  \\
+  \mt{Var}(aX+b) &= a^2\sigma_X^2 
+  \\
+  \mt{Var}(X+Y) &= \sigma_X^2 + \sigma_Y^2 + 2\rho_{X,Y}\sigma_X\sigma_Y
+\end{align*}
+The cumulative distribution function is defined as 
+\begin{align*}
+  F_X(x) 
+  &= P(X \leq x) 
+  \\&= \int_{-\infty}^{x} f_X(s)ds 
+\end{align*}
+This function is continuous, increasing, positive, and limited to $[0,1]$.
+
+\section{Normal distribution}
+The probability density function of the Gaussian (Normal) Distribution is 
+\[ f_X(x) = \frac{\exp\left(-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2\right)}{\sqrt{2\pi}\sigma} \]
+This distribution is symmetrical, unimodal, bell-shaped, 
+and uniquely defined by $\mu$ and $\sigma$. 
+A random variable $X$ following this distribution is denoted $X\sim N(\mu,\sigma)$.
+
+The so called standard normal distribution is $Z \sim N(0,1)$.
+Any normal distribution can be standardized (verb) through the substitution 
+$Z = \frac{X-\mu}{\sigma}$. We often use this trick to find the cumulative 
+distribution function i.e, $\Phi(z) = P(Z \leq z)$:
+\[
+  P(X \leq x) 
+  = P\bigl((X-\mu)/\sigma \leq (x-\mu)/\sigma\bigr) 
+  = \Phi\bigl((x-\mu)/\sigma\bigr)
+\]
+This way, knowing values of $\Phi$, we know values of 
+cumulative distribution function for any other normal distribution.
+
+Plenty of distributions can be approximated with a normal distribution. 
+We generally consider the approximation good if $\frac{\mt{IQR}}{\sigma} \approx 1.4$.
+
+Independent normal distributions $X$ and $Y$ are also easy to linearly combine as:
+\begin{equation*}
+  \begin{aligned}
+    aX + bY + c
+    &= aN(\mu_{X},\sigma_X) + bN(\mu_Y,\sigma_Y) + c
+    \\&\sim N\left( \mu_{aX+bY+c}, \sigma_{aX+bY+c} \right)
+    \\&= N\left( 
+      a\mu_X + b\mu_Y + c, 
+      \sqrt{a^2\sigma_X^2 + b^2\sigma_Y^2} \right)
+  \end{aligned}
+\end{equation*}
+
+
+\section{Uniform distribution}
+Uniform distribution is uniform on the interval from $a$ to $b$ and zero elsewhere.
+Hence:
+\[
+  f_X(x) = \frac{1}{b-a},\;\{x\in[a,b]\} 
+  \quad\Rightarrow\quad
+  F_X(x) = \frac{x-a}{b-a},\; \{x\in[a,b]\}
+\]
+The median is $\mu = \frac{a+b}{2}$ and the variance is $\sigma^2 = \frac{(b-a)^2}{12}$.
+
+\section{Exponential distribution}
+This distribution is characterized by the probability density decaying at 
+a constant rate of $\lambda$. Hence
+\[
+  f_X(x) = \lambda e^{-\lambda x} \; \{x\in[0,\infty)\}
+  \quad\Rightarrow\quad
+  F_X(x) = 1 - e^{-\lambda x} \; \{x\in[0,\infty)\}
+\]
+The mean is then $\mu_X = 1/\lambda$ and the variance $\sigma_X^2 = 1/\lambda^2$.
+\end{document}

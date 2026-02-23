@@ -1,0 +1,479 @@
+\documentclass{problemset}
+\usepackage{physics}
+\renewcommand{\L}{\mathcal{L}}
+
+\title{PHYS306. Homework 4}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{Gaussian Distribution}
+\begin{alphabetize}
+  \item Verify the following integral
+    \begin{equation}
+      f(x,a) = \frac{1}{a\sqrt\pi} \int_{-\infty}^\infty e^{-x^2/a^2}dx = 1
+    \end{equation}
+  \item Show that the function $\delta(x) = \lim_{a \to 0} \frac{e^{-x^2/a^2}}{a\sqrt\pi}$ 
+    has the property that $\delta(x)=0, \forall x\neq0$. 
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+  \item 
+    The Gaussian integral can be solved using polar coordinate system as follows:
+    \begin{equation}
+    \begin{aligned}
+      f(x,a) 
+      &= 
+      \frac{1}{a\sqrt\pi} \int_{-\infty}^\infty e^{-x^2/a^2}dx 
+      \\ &= 
+      \frac{1}{a\sqrt\pi} 
+      \sqrt{\int_{-\infty}^\infty e^{-y^2/a^2}dy\int_{-\infty}^\infty e^{-x^2/a^2}dx}
+      \\ &=
+      \frac{1}{a\sqrt\pi} 
+      \sqrt{\int_{-\infty}^\infty\int_{-\infty}^\infty e^{-(x^2+y^2)/a^2}dy\,dx}
+      \\ &=
+      \frac{1}{a\sqrt\pi} 
+      \sqrt{\int_0^{2\pi}\int_0^\infty e^{-r^2/a^2}r\,dr\,d\theta}
+      \\ &=
+      \frac{1}{a\sqrt\pi} 
+      \sqrt{2\pi\int_0^\infty e^{-r^2/a^2}r\,dr}
+      \\ &=
+      \frac{1}{a\sqrt\pi} 
+      \sqrt{\pi a^2\int_0^\infty e^{-r^2/a^2}\,d[r^2/a^2]}
+      \\ &=
+      \frac{1}{a\sqrt\pi} 
+      \sqrt{\pi a^2\Bigl[-e^{-r^2/a^2}\Bigr]_{r^2/a^2=0}^{r^2/a^2\to\infty}}
+      \\ &=
+      \frac{1}{a\sqrt\pi} 
+      \sqrt{\pi a^2}
+      = 1
+    \end{aligned}
+    \end{equation}
+    \qed
+
+  \item 
+    It seems natural to use L'Hopital to solve this problem, but it won't work.
+    Surprisingly enough, we approach the problem with the squeeze theorem and 
+    the inequality
+    \begin{equation}
+      e^u = \sum_{n=0}^{\infty}u^n/n! > u
+      \label{eq:Taylor-exp-inequality}
+    \end{equation}
+
+    First, we will have to change our function into something we can easily work with:
+    \begin{equation}
+      \begin{aligned}
+        \delta(x) 
+        &= 
+        \lim_{a \to 0} \frac{e^{-x^2/a^2}}{a\sqrt\pi}
+        \quad \text{substitute } t = x/a
+        \\&=
+        \lim_{t \to \infty} 
+        \frac{te^{-t^2}}{x\sqrt\pi}
+      \end{aligned}
+    \end{equation}
+    From \ref{eq:Taylor-exp-inequality} we know that 
+    \begin{equation}
+      0 \geq 
+        \frac{t}{x\sqrt\pi\cdot e^{t^2}}
+        \geq
+        \frac{t}{x\sqrt\pi\cdot t^2} 
+    \end{equation}
+    Since both $0$ and $\frac{t}{x\sqrt\pi\cdot t^2}$ go to 0 as $t$ goes to $\infty$,
+    by the squeeze theorem
+    \begin{equation}
+      \delta(x) =
+      \lim_{t \to \infty} 
+      \frac{te^{-t^2}}{x\sqrt\pi}
+      = 0,\quad \forall x \neq 0
+    \end{equation}
+    \qed
+\end{alphabetize}
+\newpage
+
+\problem{Gaussian-like}
+Evaluate 
+\begin{equation}
+  I = \int_{-\infty}^\infty y^4e^{-by^2}dy
+\end{equation}
+
+\solution
+We will use the integration by parts until we get the Gaussian. 
+All other terms will have the "dominating" $e^{-by^2}$ term that 
+will make all "complicated terms" go to $0$ for $x\to\pm\infty$.
+\begin{equation}
+\begin{aligned}
+  I 
+  &= 
+  \int_{-\infty}^\infty y^4e^{-by^2}dy
+  \\&= 
+  \Bigl(\frac{-y^3}{2b}e^{-by^2}\Bigr)
+  + \int_{-\infty}^\infty \frac{3y^2}{2b}e^{-by^2}dy
+  \\&= 
+  \Bigl(\frac{-y^3}{2b}e^{-by^2}\Bigr)
+  + \Bigl(\frac{-3y}{4b^2}e^{-by^2}\Bigr)
+  + \int_{-\infty}^\infty \frac{3}{4b^2}e^{-by^2}dy
+  \\&= 
+  \frac{3}{4b^2}\sqrt{b\pi}
+\end{aligned}
+\end{equation}
+\qed
+\newpage
+
+\problem{Stationary Points in \texorpdfstring{$\R^2$}{TEXT}}
+Consider the function defined over $x^2+y^2\leq R^2$ for some $R\in\R$ as
+\[ f(x,y) = \sqrt{R^2-x^2-y^2} \]
+\begin{alphabetize}
+\item Find the derivatives $f_x,f_y,f_{xx},f_{yy},f_{xy}$ and $f_{yx}$.
+\item Find the stationary points and identify them as min, max, or saddle points.
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\item 
+  We will use power rule and derivatives of composite function to find these derivatives.
+  Remember that $f_{uw}$ will be found as $(f_y)_w$:
+  \begin{align}
+    f_x &= \frac{-x}{\sqrt{R^2-x^2-y^2}} 
+    \\
+    f_y &= \frac{-y}{\sqrt{R^2-x^2-y^2}}
+    \\
+    f_{xx} &= 
+    \frac{-x\left[\frac{-x}{\sqrt{R^2-x^2-y^2}}\right] + \sqrt{R^2-x^2-y^2}}
+    {R^2-x^2-y^2}
+    = \frac{R^2-2x^2-y^2}{(R^2-x^2-y^2)^{3/2}}
+    \\
+    f_{yy} &= 
+    \frac{-y\left[\frac{-y}{\sqrt{R^2-x^2-y^2}}\right] + \sqrt{R^2-x^2-y^2}}
+    {R^2-x^2-y^2}
+    = \frac{R^2-x^2-2y^2}{(R^2-x^2-y^2)^{3/2}}
+    \\
+    f_{xy} &=
+    \frac{xy}{(R^2-x^2-y^2)^{-3/2}}
+    \\
+    f_{yx} &=
+    \frac{xy}{(R^2-x^2-y^2)^{-3/2}}
+  \end{align}
+
+\item 
+  To find the stationary points, we look at the general rate of change:
+  \begin{equation}
+  \begin{aligned}
+    \nabla f = 
+    \begin{pmatrix}
+    \frac{-x}{\sqrt{R^2-x^2-y^2}} \\
+    \frac{-y}{\sqrt{R^2-x^2-y^2}}
+    \end{pmatrix} 
+    = 0
+  \end{aligned}
+  \end{equation}
+  This equation should only hold for the stationary point $(0,0)$. 
+  This point is a local minimum, which is evident from 
+  the fact that $f_{xx}(0,0)>0$ and $f_{yy}(0,0)>0$.
+\end{alphabetize}
+\newpage
+
+\problem{Lagrange Multipliers}
+Given the scalar field 
+\begin{equation}
+  f(x,y) = x^2-xy+y^2
+\end{equation}
+and the constraint,
+\begin{equation}
+  g(x,y) = x^2+y^2-25 = 0
+  \label{eq:constraint}
+\end{equation}
+\begin{alphabetize}
+\item Find the stationary points on the ring using the Lagrange Multipliers.
+  Use the $xy$ coordinate system.
+
+\item Use the $xy$ coordinate system and the Substitution Method to identify 
+  the stationary points as min, max, or a saddle points.
+\end{alphabetize}
+
+\solution
+The Lagrangian function for the functions $f$ and $g$ is  
+\begin{equation}
+  \L(x,y,\lambda) = f(x,y) + \lambda g(x,y)
+\end{equation}
+From which the stationary points are restricted by
+\begin{equation}
+\begin{cases}
+  \frac{\partial f}{\partial x} = \lambda \cdot \frac{\partial g}{\partial x} \\
+  \frac{\partial f}{\partial y} = \lambda \cdot \frac{\partial g}{\partial y}
+\end{cases}
+\quad\Rightarrow\quad
+\begin{cases}
+  -y = \lambda \cdot 2x \\
+  -x = \lambda \cdot 2y
+\end{cases}
+\end{equation}
+The solutions to this system can be most generally be described as 
+$\{(\lambda, x,y) = (-1/2, t, t) 
+\cup (\lambda, x,y) = (s, 0, 0)\,|\,\forall t,s\in\R\}$.
+In more human terms, our solutions are $x = y$.
+Substituting into (\ref{eq:constraint}) we get
+\begin{equation}
+  x^2 + x^2 - 25 = 0 
+  \quad\Rightarrow\quad 
+  (x, y) \in 
+  \left\{\left(\frac{5\sqrt2}{2}, \frac{5\sqrt2}{2}\right), 
+  \left(\frac{-5\sqrt2}{2}, \frac{-5\sqrt2}{2}\right)\right\}
+\end{equation}
+The former is a local min, since both $f_{xx}$ and $f_{yy}$ for it are positive.
+The latter is a local max, since both $f_{xx}$ and $f_{yy}$ for it are negative.
+\newpage
+
+\problem{Integration of Area}
+Using $xy$ coordinates set up and evaluate the integral to find the area 
+of the unit circle.
+
+\solution
+The unit circle is described by $x^2+y^2=1$ or by the 
+more "useful" form  $y=\pm\sqrt{1-x^2}$.
+This allows us to express the area as the following integral:
+\begin{equation}
+  \begin{aligned}
+    S 
+    &= 
+    \int_{-1}^1 2\sqrt{1-x^2} \,dx 
+    \quad\text{Substitute }x=\sin\theta
+    \\&=
+    \int_{-1}^1 2\sqrt{(1-\sin^2\theta)}\,d[\sin\theta]
+    \\&=
+    \int_{-\pi}^\pi 2\cos^2\theta\,d\theta
+    \\&=
+    \int_{-\pi}^\pi (\cos2\theta+1) \,d\theta
+    = \boxed{2\pi}
+  \end{aligned}
+\end{equation}
+\newpage
+
+\problem{Jacobian and Metric Functions}
+Using spherical coordinates 
+\begin{alphabetize}
+\item Form the Jacobian Matrix and the calculate the 3-dimension volume element.
+\item Use the Metric Method to calculate each coordinate metric function $h_\xi$.
+\item Use the results of either method to calculate the area 
+  on the surface of of a sphere or radius $R$ over the domain 
+  $\theta_a$ to $\theta_b$ and $\phi_a$ to $\phi_b$.
+\item Do the same calculation for a surface at fixed $\theta_0$ 
+  over the domain $r_a$ to $r_b$ and $\phi_a$ to $\phi_b$.
+\item Calculate the distance along a $\phi$ contour curve from $\phi_a$ to $\phi_b$.
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\item 
+To find the Jacobian for the spherical coordinates $(\rho,\theta,\phi)$, 
+we need to express $(x,y,z)$ in terms of those coordinates first:
+\begin{align}
+  x &= \rho\cos\theta\sin\phi\\
+  y &= \rho\sin\theta\sin\phi\\
+  z &= \rho\cos\phi
+\end{align}
+From this, we can find the Jacobian as
+\begin{equation}
+\begin{aligned}
+  J(\rho,\phi,\theta) &= \det
+  \begin{pmatrix}
+    \frac{\partial x}{\partial \rho} & \frac{\partial x}{\partial \phi} & \frac{\partial x}{\partial \theta} \\
+    \frac{\partial y}{\partial \rho} & \frac{\partial y}{\partial \phi} & \frac{\partial y}{\partial \theta} \\
+    \frac{\partial z}{\partial \rho} & \frac{\partial z}{\partial \phi} & \frac{\partial z}{\partial \theta} \\
+  \end{pmatrix}
+  = \det
+  \begin{pmatrix}
+    \cos\theta\sin\phi & \rho\cos\theta\cos\phi & -\rho\sin\theta\sin\phi \\
+    \sin\theta\sin\phi & \rho\sin\theta\cos\phi & \rho\cos\theta\sin\phi \\
+    \cos\phi & -\rho\sin\phi & 0 
+  \end{pmatrix}
+  \\&
+  \begin{multlined}
+    =
+    -(-\rho^2\cos^2\theta\sin^3\phi) +
+    (\rho^2\cos^2\theta\cos^2\phi\sin\phi) + 
+    \\+
+    (\rho^2\sin^2\theta\sin^3\phi) -
+    (-\rho^2\sin^2\theta\cos^2\phi\sin\phi)
+  \end{multlined}
+  \\&=
+  \rho^2\cos^2\phi\sin\phi +
+  \rho^2\sin^2\phi\sin\phi
+  = \boxed{\rho^2\sin\phi}
+\end{aligned}
+\label{eq:Jacobian}
+\end{equation}
+Hence, the volume element is 
+\begin{equation}
+  dV = J\,d\rho\,d\phi\,d\theta = 
+  \boxed{\rho^2\sin(\phi)\,d\rho\,d\phi\,d\theta}
+\end{equation}
+
+\item
+The coordinate metric function(-s) can be found using the partial derivatives 
+we took in (\ref{eq:Jacobian}):
+\begin{align}
+  h_\rho^2 &= 
+  \left( \frac{\partial x}{\partial \rho} \right)^2 +
+  \left( \frac{\partial y}{\partial \rho} \right)^2 +
+  \left( \frac{\partial z}{\partial \rho} \right)^2 
+  = 
+  \cos^2\theta\sin^2\phi +
+  \sin^2\theta\sin^2\phi +
+  \cos^2\phi
+  = {1} \\
+  h_\phi^2 &= 
+  \left( \frac{\partial x}{\partial \phi} \right)^2 +
+  \left( \frac{\partial y}{\partial \phi} \right)^2 +
+  \left( \frac{\partial z}{\partial \phi} \right)^2 
+  = 
+  \begin{multlined}
+  \rho^2\cos^2\theta\cos^2\phi +\\+
+  \rho^2\sin^2\theta\cos^2\phi +
+  \rho^2\sin^2\phi
+  \end{multlined}
+  = {\rho^2}
+  \\
+  h_\theta^2 &= 
+  \left( \frac{\partial x}{\partial \theta} \right)^2 +
+  \left( \frac{\partial y}{\partial \theta} \right)^2 +
+  \left( \frac{\partial z}{\partial \theta} \right)^2 
+  = 
+  \rho^2\sin^2\theta\sin^2\phi +
+  \rho^2\cos^2\theta\sin^2\phi
+  = {\rho^2\sin^2\phi}
+\end{align}
+Hence, the coordinate metric functions are
+$\boxed{h_p = 1 ,\; h_\phi = \rho ,\; h_\theta = \rho\sin\phi}$.
+
+\item
+For the purposes of an area integral, 
+using metric functions is more direct (than Jacobian):
+\begin{equation}
+  \int_{\theta_a}^{\theta_b}\int_{\phi_a}^{\phi_b} 
+  h_\theta h_\phi \,d\theta\,d\phi
+  =
+  \int_{\theta_a}^{\theta_b}\int_{\phi_a}^{\phi_b} 
+  \rho^2\sin\phi\,d\theta\,d\phi
+  =
+  \boxed{R^2(\theta_a-\theta_b)(\cos\phi_b-\cos\phi_a)}
+\end{equation}
+
+\item 
+Similarly, for a fixed $\theta=\theta_0$,
+using metric functions is more direct (than Jacobian):
+\begin{equation}
+  \int_{r_a}^{r_b}\int_{\phi_a}^{\phi_b} 
+  h_r h_\phi \,d\rho\,d\phi
+  =
+  \int_{r_a}^{r_b}\int_{\phi_a}^{\phi_b} 
+  \rho\,d\rho\,d\phi
+  =
+  \boxed{(\phi_b-\phi_a)(r_b^2-r_a^2)/2}
+\end{equation}
+
+\item
+This is a line integral and we can use $h_\phi$ to calculate it:
+\begin{equation}
+  \int_{\phi_a}^{\phi_b} 
+  h_\phi \,d\phi 
+  =
+  \int_{\phi_a}^{\phi_b} 
+  \rho\,d\phi 
+  =
+  \boxed{R(\phi_b-\phi_a)}
+\end{equation}
+\end{alphabetize}
+\newpage
+
+\problem{Parabolic Cylindrical Coordinate System}
+Find the metric functions $h_i$ for the coordinate system $(\xi,\eta,z)$,
+defined by transformations:
+\begin{equation}
+  x = \xi\eta ,\quad
+  y = (\eta^2-\xi^2)/2 ,\quad
+  z = z
+\end{equation}
+
+\solution
+First, let's find the partial derivatives 
+(they will be helpful in finding $h_i$):
+\begin{equation}
+\begin{aligned}
+  &\frac{\partial x}{\partial \xi} = \eta,
+  &&\frac{\partial y}{\partial \xi} = -\xi,
+  &&\frac{\partial z}{\partial \xi} = 0; \\
+  &\frac{\partial x}{\partial \eta} = \xi,
+  &&\frac{\partial y}{\partial \eta} = 2\eta,
+  &&\frac{\partial z}{\partial \eta} = 0; \\
+  &\frac{\partial x}{\partial z} = 0,
+  &&\frac{\partial y}{\partial z} = 0,
+  &&\frac{\partial z}{\partial z} = 1.
+\end{aligned}
+\end{equation}
+Now, every $h_i$ can be found as the sum of squared terms in a given row:
+\begin{align}
+  h_\xi &= 
+  \left( \frac{\partial x}{\partial \xi} \right)^2 +
+  \left( \frac{\partial y}{\partial \xi} \right)^2 +
+  \left( \frac{\partial z}{\partial \xi} \right)^2 
+  =
+  \eta^2 + \xi^2 \\
+  h_\eta &= 
+  \left( \frac{\partial x}{\partial \eta} \right)^2 +
+  \left( \frac{\partial y}{\partial \eta} \right)^2 +
+  \left( \frac{\partial z}{\partial \eta} \right)^2 
+  =
+  \xi^2 + 4\eta^2 \\
+  h_z &= 
+  \left( \frac{\partial x}{\partial z} \right)^2 +
+  \left( \frac{\partial y}{\partial z} \right)^2 +
+  \left( \frac{\partial z}{\partial z} \right)^2 
+  =
+  1
+\end{align}
+Hence, the metric functions are 
+$\boxed{
+  h_\xi = \sqrt{\eta^2 + \xi^2},\;
+  h_\eta = \sqrt{\xi^2 + 4\eta^2},\;
+  h_z = 1}$.
+
+Now, we can find the distance between $\xi_a$ and $\xi_b$ for given $z_0$ and $\eta_0$
+by integrating the following 
+\begin{equation}
+\begin{aligned}
+  \int_{\xi_a}^{\xi_b} 
+  h_\xi \, d\xi 
+  &= 
+  \int_{\xi_a}^{\xi_b} 
+  \sqrt{\eta^2 + \xi^2} \, d\xi
+  \\&=
+  \int_{\xi_a/\eta_0}^{\xi_b/\eta_0}
+  \eta_0^2\sqrt{1 + (\xi/\eta_0)^2} \, d[\xi/\eta_0]
+  \leftarrow \substack{\text{Substitute } \xi/\eta_0 = \tan\theta}
+  \\&=
+  \eta_0^2
+  \int_{\xi_a/\eta_0}^{\xi_b/\eta_0}
+  \sqrt{1+\tan^2{\theta}} \, d[\tan{\theta}]
+  \\&=
+  \eta_0^2
+  \int_{\theta_a}^{\theta_b}
+  \sec^3\theta\,d\theta
+  \\&=\dots
+  \\&=
+  \eta_0^2\left[ 
+    \ln(\sqrt{1 + (\xi/\eta_0)^2}+\xi/\eta_0)/2 
+    + (\xi/\eta_0)\sqrt{1 + (\xi/\eta_0)^2}/2
+  \right]_{\xi=\xi_a}^{\xi=\xi_b}
+  \\&=
+  \boxed{
+  \frac{
+    \eta_0^2\ln(\frac{\sqrt{1 + (\xi_b/\eta_0)^2}+\xi_b/\eta_0}
+    {\sqrt{1 + (\xi_a/\eta_0)^2}+\xi_a/\eta_0})
+    + \xi_b\sqrt{\eta_0 + \xi_b^2} - \xi_a\sqrt{\eta_0 + \xi_a^2}
+  }{2}}
+\end{aligned}
+\end{equation}
+
+\end{document}

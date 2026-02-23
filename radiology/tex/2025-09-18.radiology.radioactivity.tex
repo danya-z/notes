@@ -1,0 +1,50 @@
+\documentclass{note}
+\usepackage[version=4]{mhchem}
+\usepackage{physics}
+\usepackage{siunitx}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\title{HSCI312. Radioactivity}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Decay modes}
+\begin{table}[h]
+  \begin{tabular}{|l|l|}
+    \hline
+    \textbf{Name} & \textbf{Form} \\ 
+    \hline
+    Gamma ray decay &
+    $\ce{^A_ZX^*\to ^A_ZX+}\gamma$\\
+    \hline
+    Alpha decay &
+    $\ce{^A_ZX\to ^{A-4}_{Z-2}Y + ^4_2He}$\\
+    \hline
+    Beta minus decay &
+    $\ce{^A_ZX\to ^A_{Z+1}Y^+ + \beta^-} + \bar{v}
+    \ce{\to ^A_{Z+1}Y} + \bar{v}$\\
+    \hline
+    Beta plus decay &
+    $\ce{^A_ZX\to ^A_{Z-1}Y^- + \beta^+} + v
+    \ce{\to ^A_{Z-1}Y} + e^- + e^ + v$\\
+    \hline
+    Electron capture &
+    $\ce{^A_ZX\to ^A_{Z-1}Y^* + } v 
+    \ce{\to ^A_{Z-1}Y} + v + \gamma$\\
+    \hline
+    Internal conversion &
+    $\ce{^A_ZX^*\to ^A_ZX^+ + } e^-$\\
+    \hline
+    Neutron decay &
+    $\ce{^A_ZX\to ^{A-1}_ZX^* + } n
+    \ce{\to ^{A-1}_ZX + } n + \gamma$\\
+    \hline
+    Proton decay &
+    $\ce{^A_ZX\to [^{A-1}_{Z-1}Y^*]^-} + p 
+    \ce{\to ^{A-1}_{Z-1}Y} + e^- + p$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\end{document}

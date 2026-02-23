@@ -1,0 +1,356 @@
+\documentclass{note}
+\usepackage{physics}
+
+\newcommand{\p}{\mathfrak{p}}
+
+\title{PHYS344. Wave Functions}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Defining Wave Functions}
+Before defining quantum, let's start with EM. 
+From diffraction experiments we know that the probability 
+of detecting a photon around the point $x$ is proportional to 
+the squared amplitude of the field:
+\[ \rho(x) \sim E^2(x) \]
+We can extend this probabilistic observation to quantum:
+\begin{itemize}
+  \item The state of a quantum object is specified by a wave function $\psi(x)$ \big(also denoted $\Psi(x)$\big).
+  \item $\p(x) = \abs{\psi(x)}^2 = \psi(x)\psi^*(x)$ is the probability (density) 
+    that a particle of the given state $\psi$ will be found around the position $x$.
+\end{itemize}
+While the wave function is complex, the probability density is not. 
+The wave functions are governed by Schrödinger Equation:
+
+\[
+  \frac{-\hbar}{2m}\frac{\partial^2\psi}{\partial x^2} = i\hbar\frac{\partial\psi}{\partial t}
+  \quad\Rightarrow\quad
+  \psi(x,t) = Ae^{i(kx-\omega t)}
+\]
+\subsection{Limitations of Wave Functions}
+\begin{enumerate}
+  \item The wave function must be finite everywhere.
+  \item The wave function must be single valued.
+  \item The wave function and its spatial derivative must be continuous.
+  \item The wave function must approach zero as $x$ approaches infinity.
+  \item The wave functions are typically normalized:
+    $\int\abs{\psi^2(x,t)}dx = 1$
+\end{enumerate}
+Solutions that don't satisfy the following properties 
+do not correspond to physically realizable circumstances.
+\section{Superposition and Uncertainty}
+For a wave function $\psi = e^{i[kx-\omega t]}$ different $k$ 
+correspond to different energies, since 
+\[
+  E = \frac{mv^2}{2} = \frac{p^2}{2m} = \frac{h^2}{2m\lambda^2} = \frac{\hbar^2k^2}{2m}
+\]
+Due to how $\psi$ is defined, it has superposition!
+If $\psi_1$ and $\psi_2$ are solution to a linear wave equation, then so is 
+$\psi = \psi_1+\psi_2$. 
+Hence, we can represent waves (wave particles?) as an infinite sum of wave functions:
+\[
+  \psi = \sum_{n=1}^\infty A_ne^{i[k_nx-\omega t]}
+\]
+This is how we observe \ul{wave packets} that look nothing like pure sine waves.
+Wave packets can be localized in space and "look like a particle."
+The more "spatially condensed" wave packets are made of many wavelengths,
+hence we can't be confident in their momentum. 
+The more pure waves have a well-defined momentum, but undefined position. 
+From this idea, the Heisenberg Uncertainty Principle is born:
+\[
+  \Delta x\cdot\Delta p \leq \frac{\hbar}{2}
+\]
+\subsection{Phase}
+While a phase shift does not change the direct properties of the quantum object:
+\[
+  \p(x) = \abs{\psi(x)e^{i\theta}}^2 = \abs{\psi(x)}^2\abs{e^{i\theta}}^2 = \abs{\psi(x)}^2
+\]
+It does change the interaction between the components (constructive vs destructive interference):
+\[
+  \psi = \psi_1 + \psi_2\cdot e^{i\theta}
+\]
+
+\subsection{Fourier Transform}
+Via Fourier Transform any $\psi(x)$ can be represented as a superposition of 
+states $e^{ikx}$ with momenta $p=\hbar k$ as 
+\[
+  \psi(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty 
+  \tilde\psi(x)e^{ikx}dk
+\]
+Furthermore allowing us to express states through $\tilde\psi(k)$ instead of $\psi(x)$.
+\[ \p(k) = \abs{\tilde\psi(k)}^2 \]
+
+
+\section{State Vectors}
+In the most general language, a state is a vector $\ket{\phi}$ 
+\big(sometimes denoted $\ket\psi$\big). 
+The wave function $\psi(x) = \braket{x}{\phi}$ is the representation of that state 
+in the position basis,
+much like $\tilde\psi(k)=\braket{k}{\phi}$ is the representation of that state 
+in the momentum basis.
+\section{Observables}
+To obtain concrete \textit{observables} from $\psi(x)$ we apply operators to it
+\big($\hat{f}:g(x)\to h(x)$\big):
+\[
+  \langle x \rangle = \int_{-\infty}^{\infty}
+  \underbrace{\psi^*(x)x\psi(x)}_{x\cdot\p}dx
+\]
+Here, to find the expectation for $x$ we used $x\psi$.
+To do the same for momentum, we have to use a more complicated operator:
+\[
+  \langle p \rangle = -i\hbar\int_{-\infty}^\infty 
+  \psi^*(x)\frac{\partial\psi(x)}{\partial x}dx
+\]
+Here, the operator was $ -i\hbar \frac{\partial}{\partial x} $.\par
+In general, given a state described by a wave function $\psi(x)$, 
+we can calculate the expectation value of \textbf{any observable quantity} $A$ in that state 
+by using the corresponding \textit{linear and hermitian} operator $\hat{A}$:
+\[
+  \langle A \rangle = \int_{-\infty}^\infty \psi^*(x)\hat{A}\psi(x)dx
+\]
+A list of some operators is given in the table below.
+\begin{table}[h]
+  \centering
+  \begin{tabular}{c|c}
+    \textbf{Measurable} & \textbf{Operator} \\
+    \hline
+    Position ($x$) & $\hat{x} = x$ \\
+    \hline
+    Momentum ($p$) & $\hat{p} = -i\hbar \frac{\partial}{\partial x} $ \\
+    \hline
+    Ang. Momentum ($L$) & $\hat{\boldsymbol{L}} = \boldsymbol{r}\cross(-i\hbar\nabla)$
+  \end{tabular}
+\end{table}
+\section{Outcome of Measurements}
+\subsection{Eigen}
+The core ideas for us will be 
+\begin{itemize}
+  \item \textbf{Eigenvalues} -- possible measurement results;
+  \item \textbf{Eigenstates} -- states that guarantee an eigenvalue.
+\end{itemize}
+For an operator $\hat{A}$, the eigenfunction (eigenstate) is always such a 
+state that "operating" on it only scales it:
+\[
+  \hat{A}\phi_a(x) = a\phi_a(x)
+\]
+E.g, for position:
+\[
+  \hat{x}\phi(x) = x\phi(x) = a\phi(x) 
+  \quad\Rightarrow\quad
+  (x-a)\phi(x) = 0
+\]
+Delta functions $\phi(x) = \delta(x-a)$ are solutions (eigenstates),
+with eigenvalues $x$.\par
+E.g, for momentum:
+\[
+  \hat{p}\phi(x)=-i\hbar\frac{d}{dx}\phi(x) = p\phi(x)
+\]
+Planes waves $\phi(x) = e^{ipx/\hbar}$ are solutions (eigenstates),
+with eigenvalues $p$.
+\subsection{Using Eigenstates}
+Any general wave function can be \textit{uniquely} expressed
+as a superposition of all eigenfunctions of an operator $\hat{A}$:
+\[
+  \psi(x) = \sum_a c_a\phi_a(x)
+\]
+A measurement of observable $\hat{A}$ will yield one of the eigenvalues $a$,
+but we don't know which one. 
+We only know that the probability that a measurement will yield value $a$ 
+is given by $\abs{c_a}^2$.
+
+After measuring $\hat{A}$ to observe some eigenvalue $a$, 
+the wave function collapses into the corresponding eigenstate $\phi_a(x)$.
+Measurement affects the state of the system.
+
+\section{Schrödinger Equation}
+Time evolution of a wave function $\psi(x,t)$ of a particle
+in a potential $V(x,t)$ is determined by the TDSE
+(Time Dependent Schrödinger Equation):
+\[
+  \underbrace{i\hbar \frac{\partial\psi(x,t)}{\partial t}}_{\hat{E}\psi}
+  =
+  \underbrace{-\frac{\hbar^2}{2m}\frac{\partial^2\psi(x,t)}{\partial^2x}}
+  _{\frac{\hat{p}^2}{2m}\psi}
+  +\underbrace{V(x,t)\psi(x,t)}
+  _{V\psi}
+\]
+This differential equation respect the superposition principle, 
+and conserves probability (whatever that means).
+It also perfectly predicts $\psi(x,t)$, but does not predict
+the wave function collapse upon measurement.
+
+It is notable that when the potential $V$ doesn't change in time 
+(the particle's internal energy is constant) the wave function
+$ \psi(x,t) = \psi_0(x)f(t) $ still changes. 
+From TDSO we can derive the TISE
+(Time Independent Schrödinger Equation):
+\[
+  E\psi_0(x)
+  =
+  {-\frac{\hbar^2}{2m}\frac{\partial^2\psi_0(x)}{\partial^2x}}
+  +{V(x)\psi(x,t)}
+\]
+The solutions to TISE taking the general form of
+\[
+  f(t) = e^{-iEt/\hbar}
+\]
+But what is notable is that this change does not affect the probabilities directly!
+\[
+  \abs{\psi(x,t)^2}^2 
+  = \abs{\psi_0(x)}^2\cdot\abs{f(t)}^2 
+  = \abs{\psi_0(x)}^2
+\]
+\subsection{Free Electrons}
+The TISE for free electrons (negligible $V$)
+\[
+  E\psi_0(x)
+  =
+  {-\frac{\hbar^2}{2m}\frac{\partial^2\psi_0(x)}{\partial^2x}}
+\]
+Yields the solutions 
+\[
+  \psi_0(x) \sim Ae^{ikx}
+\]
+Where the momenta and energy can be found as
+\[
+  p = \hbar k \Rightarrow E = \frac{\hbar^2k^2}{2m}
+\]
+Supporting the idea that higher frequency is associated with higher energy.\par
+Since we only found the stationary part $\psi_0(x)$,
+we need to include the temporal part to get the full wave equation:
+\[
+  \psi = \psi_0(x)f(t) 
+  Ae^{i(kx-\omega t)}
+\]
+\subsection{Closed Boxes}
+Now, what about the waves that are spatially limited?
+Much like physical waves, we would expect limitations on frequencies.
+Let's consider a short copper wire of length $L$.
+Inside the wire, potential is $V_\mt{in}=0$, while outside the wire, 
+the potential is approximately equal to the work function of copper:
+$V_\mt{out}=4.7\,\mt{eV}$.
+This potential difference is so high, that we can consider 
+$V_\mt{out} = \infty$.
+\[
+\begin{cases}
+  V(x) = 0, \quad x\in(0,L) \\
+  V(x) = \infty, \quad x\in(-\infty,0)\cup(0,\infty)
+\end{cases}
+\]
+The general solution to TISE is 
+\[
+  \psi_0 = A\cos(kx) + B\sin(kx)
+\]
+We need to modify this solution to set the boundary conditions:
+\begin{align*}
+  \psi_0(0) &= 0 \Rightarrow A = 0 \\
+  \psi_0(L) &= 0 \Rightarrow B\sin(kx) = 0
+\end{align*}
+From this, the allowed values of $k$ become
+\[
+  k_n = \frac{n\pi}{L}, \quad n\in\N
+\]
+Making the energy for the particle in the wire
+\[
+  E_n = \frac{\hbar^2k_n^2}{2m} = \frac{\hbar^2n^2\pi^2}{2mL^2} = n^2E_1
+\]
+We've just derived the energy quantization in a closed box. 
+In addition to that, we observe that the "energy levels" are spaced quadratically.
+We know the eigenstates, and the wave function is the infinite sum of those states.
+
+\subsection{Zero-point Energy}
+The lowest eigenstate for the wave function's energy is called zero-point energy.
+It is associated with a wave of 0 amplitude or a particle with 0 kinetic energy.
+This zero-point is not a convention (like zero-point for potential energy), 
+and is of great significance to certain phenomena (???).
+
+\section{Gaussian Wavepacket}
+Let's start with a wave packet in momentum $k$ space, $p=\hbar k$
+\[
+  A(k) = \left(\frac{2\alpha}{\pi}\right)^{1/4} e^{-\alpha(k-k_0)^2}
+  ,\quad k_0,\alpha\in\R
+\]
+Normalized to unity in $k$-space, 
+$\int_{-\infty}^\infty\abs{A(k)}^2dk=1$.\par
+Let's find the Fourier transform of $A(k)$:
+\[
+  f(x) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty 
+  \left(\frac{2\alpha}{\pi}\right)^{1/4} e^{-\alpha(k-k_0)^2}
+  e^{ikx}dk
+\]
+Substituting $k'=k-k_0$ and pulling out the constant terms
+\[
+  f(x) = 
+  \left( \frac{\alpha}{2\pi^3}\right)^{1/4} e^{ik_0x}
+  \underbrace{
+  \int_{-\infty}^\infty 
+  e^{-\alpha k'^2}
+  e^{ik'x}dk'}
+  _{I}
+\]
+We would like to get $I$ into the form of the gamma function
+$\int_{-\infty}^\infty e^{-\alpha t^2}dt = \sqrt{\pi/\alpha}$.
+To achieve that, let's substitute 
+$k'' = k' - \frac{ix}{2\alpha}$. 
+With this substitution for $I$ to take the desired form, we want to see the term
+\[
+  e^{-\alpha k''^2} = 
+  e^{-\alpha (k' - \frac{ix}{2\alpha})^2} = 
+  e^{-\alpha k'^2 + ik'\alpha + x^2/4\alpha} =
+  \underbrace{e^{-\alpha k'^2} e^{ik'\alpha}} 
+  _{\text{already in }I} e^{x^2/4\alpha}
+\]
+Hence,
+\begin{align*}
+  f(x) 
+  &= 
+  \left( \frac{\alpha}{2\pi^3}\right)^{1/4} e^{ik_0x}
+  \int_{-\infty}^\infty 
+  e^{-\alpha k''^2}
+  e^{-(x^2/4\alpha)} dk''
+  \\&= 
+  \left( \frac{\alpha}{2\pi^3}\right)^{1/4} e^{ik_0x-(x^2/4\alpha)}
+  \int_{-\infty}^\infty 
+  e^{-\alpha k''^2}dk''
+  \\&= 
+  \left( \frac{\alpha}{2\pi^3}\right)^{1/4} e^{ik_0x-(x^2/4\alpha)}
+  \sqrt{\pi/\alpha}
+  \\&=
+  \left(\frac{1}{2\pi\alpha}\right)^{1/4} e^{ik_0x}e^{-x^2/4\alpha}
+\end{align*}
+Note that this transform is also a Gaussian.
+It can be completely specified by its mean and variance:
+\[
+  p(x) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-(-\mu)^2}/2\sigma^2
+\]
+Comparing the two forms 
+\begin{align*}
+  A(k) 
+  &= 
+  \left(\frac{2\alpha}{\pi}\right)^{1/4} e^{-\alpha(k-k_0)^2} 
+  \\
+  f(x)
+  &=
+  \left(\frac{1}{2\pi\alpha}\right)^{1/4} e^{ik_0x}e^{-x^2/4\alpha}
+\end{align*}
+We see that large $\alpha$ spreads out $A(k)$, but localizes $f(x)$ and vice versa.
+On a similar note
+\[
+  \abs{f(x)}^2 = \frac{1}{(2\pi\alpha)^{1/2}}e^{-x^2/2\alpha}, 
+  \langle x\rangle = 0, 
+  \sigma = \sqrt\alpha
+  \Rightarrow
+  \Delta x = \sqrt{\alpha}
+\]
+\[
+  p(k) = \frac{1}{\sqrt{2\pi\sigma_k^2}}e^{-(k-\mu_k)^2/2\sigma_k^2},
+  \Delta k = 1/\sqrt{4\alpha} = \sqrt{k}
+  \Rightarrow
+  \Delta p = \hbar/\sqrt{4\alpha}
+\]
+Hence
+\[
+  \Delta x\Delta p = \hbar/2
+\]
+\end{document}

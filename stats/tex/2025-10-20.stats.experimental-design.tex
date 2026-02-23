@@ -1,0 +1,270 @@
+\documentclass{note}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+
+\title{STAT350. Experimental Design}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Statistical Questions and Data}
+A statistical question is any question that tries to quantify the relationship among 
+variables and requires data to answer it. 
+The data has some statistical variation caused by the differences in subjects, 
+measurements, or noise. 
+
+Potential sources are:\par
+\begin{tabular}{c|l}
+  \textbf{Anecdotal data} &
+  Provides insights or inspiration, but not statistically rigorous. \\
+  \hline
+  \textbf{Available data} & 
+  Accessible, retrievable, and often inexpensive, but context dependent. \\
+  \hline
+  \textbf{Observational data} &
+  Researchers record data, but avoid influencing the subjects. \\
+  \hline
+  \textbf{Experimental study} &
+  Manipulate one or more variables in order to observe some effect.
+\end{tabular}
+
+Experimental design terminology: \par
+\begin{tabular}{c|l}
+  \textbf{Experimental unit} &
+  Object being studied for an experiment.\\
+  \hline
+  \textbf{Response variables} & 
+  The variables that the experiment desires to observe.\\
+  \hline
+  \textbf{Factors} & 
+  The experimental variables, manipulated to obtain results.\\
+  \hline
+  \textbf{Factor levels} &
+  The different values a factor can take. \\
+  \hline
+  \textbf{Statistically significant} &
+  The results that are more pronounced than the random chance.
+\end{tabular}
+
+Three principles of the experimental design: \par
+\begin{tabular}{c|l}
+  \textbf{Control} & Two or more treatments for comparison. \\
+  \hline
+  \textbf{Randomization} & Assign experimental units to treatments by chance. \\
+  \hline
+  \textbf{Replication} & Enough experimental units to reduce variation. 
+\end{tabular}
+
+Some popular designs are: \par
+\begin{tabular}{c|p{8.7cm}}
+  \textbf{Completely Randomized Design (CRD)} & 
+  Units are directly allocated to treatments at random. \\
+  \hline
+  \textbf{Randomized Block Design (RBD)} & 
+  Units are allocated to sub-groups, based on similarity,
+  and then assigned to treatments at random. \\
+  \hline
+  \textbf{Matched Pairs (Type 1)} & 
+  Split units into treatment-control pairs and compare the two units in each pair. \\
+  \hline
+  \textbf{Matched Pairs (Type 2)} & 
+  Each unit forms its own treatment-control pair.\par
+  (first take control, then take treatment, compare). 
+\end{tabular}
+
+Data collection has bias, which can be categorized as \par
+\begin{tabular}{c|p{12cm}}
+  \textbf{Self-selection bias} & 
+  The volunteers aren't representative of the general population \\
+  \hline
+  \textbf{Undercoverage bias} & 
+  Some members of the population are under-represented. \\
+  \hline
+  \textbf{Nonresponse bias} & 
+  Some members drop out of the study or fail to participate in some way.
+\end{tabular}
+
+\section{Bias}
+Let's denote some parameter of interest as $\theta$. 
+We used an estimator to get an estimate $\hat{\theta}$.
+With a perfect estimator, $E[\hat{\theta}] = \theta$ and 
+the variability of $\hat{\theta}$ is sufficiently small.
+We define bias as 
+\[ \mt{bias}(\hat{\theta}) \equiv E[\hat{\theta}] - \theta \]
+
+\subsection{Constructing Unbiased Estimators}
+Suppose you are estimating a probability mass function $p_X(x)$ of some variable $X$ 
+(e.g, a pmf of coin flipping outcomes).
+Then, let's denote the $X_i$ measured value of $X$ on the i-th measurement
+(e.g, the outcome of the i-th flip).
+Then $X_1, \dotsc X_n$ is the set of \textit{discrete independent random variables},
+that all share a probability mass function $p_X(x)$ we are trying to estimate.
+
+\fbox{
+Given this set $X_1, \dotsc X_n$, 
+how would we construct an unbiased estimator for $p_X(x)$?
+}
+
+One way to do the estimation, is by constructing an \textit{indicator function}:
+\[
+  1_{X_i}(x) = 
+  \begin{cases}
+    1,\quad\text{if ${X_i} = x$} \\
+    0,\quad\text{if ${X_i} \neq x$}
+  \end{cases}
+\]
+E.g,
+$1_{X_5}(1) = 0$ would indicate that the fifth measurement did not yield a 1, and
+$1_{X_2}(14) = 1$ would indicate that the second measurement did yield a 14.
+
+Now, we can find the unbiased estimator as
+\[
+  \hat{p}(x) = \frac{1}{n}\sum_{i=1}^n 1_{X_i}(x)
+\]
+This function tells us what percentage of measurements obtained some given value $x$,
+\textit{just like a mass probability function would}.
+It is easy to see how the expected value of our estimator matches the pmf perfectly:
+\[
+  \begin{aligned}
+    E[\hat{p}(x)] 
+    &= E \left[ \frac{1}{n} \sum_{i=1}^n 1_{X_i}(x) \right]
+    \\&= \frac{1}{n} \sum_{i=1}^n E[1_{X_i}(x)]
+    \\&= \frac{1}{n} \sum_{i=1}^n [1 \cdot P(X_i = x) + 0 \cdot P(X_i \neq x)]
+    \\&= \frac{1}{n} \sum_{i=1}^n P(X_i = x)
+    = p_X(x)
+  \end{aligned}
+\]
+
+If $\mu$ is known, than the estimator for the standard deviation is similarly
+\[
+  \hat{\sigma}^2 = \frac{1}{n} \sum_{i=1}^n (X_i - \mu)^2
+\]
+\fbox{
+Without knowing $\mu$, there is no general unbiased estimation for standard deviation.
+}
+
+There is a biased \textit{typical estimator} for the standard deviation, denoted $S$;
+\[
+  \begin{gathered}
+    S = \sqrt{ \frac{1}{n-1} \sum_{i=1}^n (X_i - \overline{X})^2 } \\
+    0 < \mt{Var}(S) = E[S^2] - \bigl(E[S]\bigr)^2 \\
+    \bigl(E[S]\bigr)^2 < E[S^2] \\
+    E[S] < \sigma 
+  \end{gathered}
+\]
+This proves that the typical estimator underestimates $\sigma$.
+
+\section{Confidence}
+\subsection{\texorpdfstring{$\boldsymbol{\sigma}$}{Std} Known Confidence Intervals}
+Let $X_1, \dotsc, X_n \overset{\mt{iid}}{\sim} f_X(x)$ 
+(independent and identically distrusted set of random variables)
+of a population with finite variance. 
+If $n$ is large enough, then $\overline{X}$ is approximately normally distributed by 
+the central limit theorem.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale = 0.5]
+    \draw [step = 1, gray, very thin] (-7.5,-0.5) grid (7.5,4.5);
+    \draw[->, thick] (-7.5,0) -- (7.5,0);
+    \draw[-, thick, dashed, red!60!black] (-1.5,-0.5) node [below] {$\bar{x}$} -- (-1.5,{4*exp(-1.5*1.5/15)});
+    \draw[-, thick, dashed] (0,-0.5) node [below] {$\mu$} -- (0,4);
+    \draw[-, thick, gray!60!black] (-sqrt{7.5},-0.5) node [below] {$\substack{\mu-\sigma}$} -- (-sqrt{7.5},{4*exp(-0.5)});
+    \draw[-, thick, gray!60!black] (sqrt{7.5},-0.5) node [below] {$\substack{\mu+\sigma}$} -- (sqrt{7.5},{4*exp(-0.5)});
+    \draw[thick, domain=-7:7, samples=100, smooth] plot (\x, {4*exp(-\x*\x/15)});
+  \end{tikzpicture}
+\end{figure}
+
+Instead of thinking about the underlying distribution, 
+it is easier to consider the distribution we construct from $\bar{x}$ and $\sigma$.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>=Stealth, scale = 0.5]
+    \draw [step = 1, gray, very thin] (-7.5,-0.5) grid (7.5,4.5);
+    \draw[->, thick] (-7.5,0) -- (7.5,0);
+    \draw[thick, gray!70!black, domain=-7:7, samples=100, smooth] 
+      plot (\x, {4*exp(-(\x)*(\x)/15)});
+    \draw[-, thick, dashed, red!60!black] (-1.5,-0.5) node [below] {$\bar{x}$} -- (-1.5,4);
+    \draw[-, thick, dashed] (0,-0.5) node [below] {$\mu$} -- (0,{4*exp(-1.5*1.5/15)});
+    \draw[-, thick, red!30!gray] (-sqrt{7.5}-1.5,-0.5) node [below] {$\substack{\bar{x}-\sigma}$} 
+      -- (-sqrt{7.5}-1.5,{4*exp(-0.5)});
+    \draw[-, thick, red!30!gray] (sqrt{7.5}-1.5,-0.5) node [below] {$\substack{\bar{x}+\sigma}$} 
+      -- (sqrt{7.5}-1.5,{4*exp(-0.5)});
+    \draw[thick, red!60!black, domain=-7:7, samples=100, smooth] 
+      plot (\x, {4*exp(-(\x+1.5)*(\x+1.5)/15)});
+  \end{tikzpicture}
+\end{figure}
+
+For this constructed distribution, what is the probability that 
+the real mean $\mu$ is within one standard deviation $\sigma$ from the estimated $\bar{x}$?
+In general, since $\bar{x}$ is normal, the following equality takes place:
+\[
+  P\left(
+    z_{\alpha/2} < \frac{\bar{x} - \mu}{\sigma/\sqrt{n}} < z_{\alpha/2}
+  \right)
+  = 1 - \alpha
+\]
+This holds true by definition of the $z$-values.
+From this equality, we can derive that 
+\[
+  P\left(\mu \in 
+    \left[\bar{x} \pm \frac{\sigma z_{\alpha/2}}{\sqrt{n}}\right]
+  \right) = 1 - \alpha
+\]
+In this equation we say that for the \textbf{confidence coefficient} $C = 1-\alpha$,
+the \textbf{margin of error} is $\mt{ME} = z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$,
+which means that the \textbf{confidence interval} is 
+$\mt{CI} = \bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$.
+If you are confident with some given margin of error, 
+the corresponding sample size is
+\[
+  n = \left( z_{\alpha/2} \frac{\sigma}{\mt{ME}} \right)^2
+\]
+
+Similarly, we can adapt this for one-sided confidence bounds, 
+where the confidence interval is 
+$\mt{CI} = \left(-\infty, \bar{x} + z_{\alpha} \frac{\sigma}{\sqrt{n}}\right)$,
+or $\mt{CI} = \left(\bar{x} - z_{\alpha} \frac{\sigma}{\sqrt{n}}, \infty\right)$.
+\[
+  P\left(\mu < 
+    \left[\bar{x} + \frac{\sigma z_\alpha}{\sqrt{n}}\right]
+  \right) = 1 - \alpha
+\]
+
+This only works if 
+\begin{enumerate}
+  \item Sample obtained is a simple random sample
+  \item The population's standard deviation is known
+  \item Either the data comes from normal distribution or the sample size is large.
+\end{enumerate}
+
+\subsection{\texorpdfstring{$\boldsymbol{\sigma}$}{Std} Unknown Confidence Intervals}
+Now, that we don't know $\sigma$, we can no longer use the distribution $N\sim(\bar{x}, \sigma)$.
+Estimated standard deviation $s$ helps, but we can't use it with a Gaussian; 
+instead we use the so-called $t$-distribution $T\sim(\bar{x}, s, \mt{df})$.
+"df" stands for \textit{degrees of freedom}; it is an extra parameter $\mt{df} = n - 1$.
+Now, similarly to the previous problem:
+\[
+  P\left(
+    t_{\frac{\alpha}{2}, \mt{df}} < \frac{\bar{x} - \mu}{\sigma/\sqrt{n}} < t_{\frac{\alpha}{2}, \mt{df}}
+  \right)
+  = 1 - \alpha
+\]
+Which leads to 
+\[
+  P\left(\mu \in 
+    \left[\bar{x} \pm \frac{\sigma t_{\frac{\alpha}{2}, \mt{df}}}{\sqrt{n}}\right]
+  \right) = 1 - \alpha
+\]
+
+If you are confident with some given margin of error, 
+the corresponding sample size can only be found having done a preliminary study 
+with $n'$ sample size $\;\Rightarrow\; \mt{df}' = n' - 1$.
+Then
+\[
+  n = \left( t_{\frac{\alpha}{2}, \mt{df}'} \frac{s'}{\mt{ME}}\right)^2
+\]
+
+
+\end{document}

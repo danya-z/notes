@@ -1,0 +1,300 @@
+\documentclass{problemset}
+\usepackage{physics}
+
+\title{PHYS344. Homework 1}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{Rotating Stern-Gerlach experiment}
+A Stern-Gerlach analyser is mounted so that it can be rotated to have a magnetic field point in any 
+of three directions that are separated by $120^{\circ}$ from each other: A, B, or C. 
+The analyser is switched randomly between these three orientations, 
+with each orientation having a probability of $1/3$. 
+Atoms are injected with $m_z = +m_B$ into the rotating analyser. 
+
+\begin{alphabetize}
+\item Determine the total probability for the atoms 
+to emerge from the + exit, assuming that the analyser switches randomly 
+between these three orientations. 
+What is the probability the atoms will emerge from the - exit?\par
+\textbf{Solution.}
+Assuming the analyser is oriented in the direction A, 
+we know that the probability of atoms emerging from the + exit is 
+\[
+  P[\ket{+}_A] = \cos^2{\theta/2} = \cos^2{0} = 1
+\]
+Similarly, for directions B and C
+\[
+  \begin{aligned}
+    P[\ket{+}_B] &= \cos^2{\theta/2} = \cos^2{60^\circ} = 0.25 \\
+    P[\ket{+}_C] &= \cos^2{\theta/2} = \cos^2{60^\circ} = 0.25
+  \end{aligned}
+\]
+To calculate total probability, 
+we will have to calculate some conditional probabilities:
+\[
+  P[\ket{+}] = 
+  P[A] P[\ket{+}_A] +
+  P[B] P[\ket{+}_B] +
+  P[C] P[\ket{+}_C] =
+  \frac{1+0.25+0.25}{3} = \boxed{0.5}
+\]
+The probability of the atoms emerging from the - exit can be found in the similar way:
+\[
+  P[\ket{-}] = 
+  P[A] P[\ket{-}_A] +
+  P[B] P[\ket{-}_B] +
+  P[C] P[\ket{-}_C] =
+  \frac{0+0.75+0.75}{3} = \boxed{0.5}
+\]
+The result is consistent with $P[\ket{-}] + P[\ket{+}] = 1$,
+which is necessary for our answer to be valid.
+
+\item Suppose the analyser breaks, so it no longer stops at C, 
+but still stops at random at A and B (each with probability 1/2). 
+Calculate the probability the atoms will emerge from the + and - exits now.\par
+\textbf{Solution}
+In this new setup our probabilities change, but the underlying structure doesn't 
+\[
+  P[\ket{+}] = 
+  P^*[A] P[\ket{+}_A] +
+  P^*[B] P[\ket{+}_B] +
+  P^*[C] P[\ket{+}_C] =
+  \frac{1}{2} + \frac{0.25}{2} + 0 
+  = \boxed{0.625}
+\]
+The same applies to the - exit:
+\[
+  P[\ket{-}] = 
+  P^*[A] P[\ket{-}_A] +
+  P^*[B] P[\ket{-}_B] +
+  P^*[C] P[\ket{-}_C] =
+  \frac{0}{2} + \frac{0.75}{2} + 0 = \boxed{0.375}
+\]
+The result is consistent with $P[\ket{-}] + P[\ket{+}] = 1$,
+which is necessary for our answer to be valid.
+\end{alphabetize}
+
+%\newpage
+%\problem{Bus waiting problem}
+%Suppose a bus arrives at the physics building bus stop at random times. 
+%There are either 5 minutes between buses or 10 minutes between buses. 
+%On average, the number of intervals with a period of 5 minutes 
+%equals the number of intervals with a period of 10 minutes.\par
+%If the bus stop has a clock that records the time since the last bus, 
+%and I arrive at the bus stop at some given time, such as noon, how long
+%would the period between the last bus and the bus I catch be, on average?
+%
+%\textbf{Solution.}
+%Suppose we have a large time period filled with some number $N$ of 
+%"waiting windows" lengths $T_1 = 5\,\mt{min}$ and $T_2 = 10\,\mt{min}$.
+%The whole time period is then $T_{\mt{total}} = NT_1+NT_2$.
+%The probability of us getting in a "waiting window" of a given length is
+%the total length of said windows $NT_i$ over the total time $T_{\mt{total}}$:
+%\begin{align*}
+  %P_1 &= 
+    %\frac{NT_1}{NT_1+NT_2} = \frac{5\,\mt{min.}}{15\,\mt{min.}} = 1/3 \\
+  %P_2 &= 
+    %\frac{NT_2}{NT_1+NT_2} = \frac{10\,\mt{min.}}{15\,\mt{min.}} = 2/3 \\
+%\end{align*}
+%This makes the average length of a "waiting window"
+%\[
+  %P_1T_1 + P_2T_2 = 
+  %\frac{1}{3}\cdot5\,\mt{min.} + 
+    %\frac{2}{3}\cdot10\,\mt{min.} =
+  %\boxed{8.33\,\mt{min.}}
+%\]
+%\textbf{P.S.}\par
+%We can make the average waiting time smaller
+%by waiting for the bus right after the bus line starts running 
+%(or after the last bus has left the station). 
+%Then, the probability of the bus coming after 5 minutes is the same
+%as the probability of the bus coming after 10 minutes, bringing the average 
+%time to $(10\mt{\,min.}+5\mt{\,min.})/2 = 7.5\mt{\,min}$.
+%
+%\newpage
+%\problem{Real vs. ideal experiments}
+%Propose one variation to the experiment that Stern and Gerlach 
+%could perform to show that \ul{the width of the observed peaks is related to 
+%the limitations of their instruments, and not to a property of the measured atoms}.
+%Explain the proposed change, expected results, and corresponding interpretation clearly.
+%
+%\textbf{Solution.}
+%One way to see if the peaks' width is related to instruments vs. atoms, 
+%is by controlling for one, and changing the other.
+%If we observe the same width of peaks for silver, gold, and hydrogen atoms,
+%there could be a reason to consider that atoms don't have a unique peak width 
+%associated with them. 
+%In addition to that, it makes sense to measure the resolution of our detector
+%(and whether we are consistently hitting the limit of said resolution). 
+%If the peak width is on the similar order of magnitude when the magnets are on vs off, 
+%the peak width is not a significant characteristic.\par
+%\begin{figure}[h!]
+  %\centering
+  %\includegraphics[width=0.5\textwidth]{hw-1.stern-gerlach-var.jpg}
+%\end{figure}
+%To conclude, one should run the experiment with different atoms, 
+%and also measure the limiting resolutions for the detectors. 
+%Knowing what we know about quantum mechanics (not much), 
+%one should expect the peak width to stay roughly same across different atoms, 
+%and hit the resolution limit consistently. 
+%The interpretation of these theoretical experiments 
+%(my preconceived assumption) is that due to the binary nature of spin 
+%there is little "wiggle room" for forming peaks of any width. 
+%The width that our devices detect is due to detector imperfections 
+%and how we launch atoms in the first place.
+%
+%\newpage
+%\problem{MRI machines}
+%\begin{alphabetize}
+%\item Suppose a specific MRI machine uses the hydrogen nucleus in water molecules
+%to image the human brain. 
+%How many water molecules are in 1 mm$^3$ of “typical” brain tissue? This is the size of a “typical” MRI voxel. 
+%A rough estimation would suffice. 
+%You can use scientific papers or other sources if you cite them.\par
+%\textbf{Solution.}
+%Assuming brain density of $\rho_\mt{tissue} = 1\mt{g/cm}^3$ 
+%and water fraction by mass $k = 0.80$ (for grey matter),
+%molar mass $M_{\mt{H_2O}} = 18 \mt{g/mol}$ 
+%we can find the number of molecules as 
+%\begin{align*}
+  %N &= n_\mt{moles}N_A 
+    %= \frac{m_{\mt{H_2O}}}{M_\mt{H2O}}N_A 
+    %= \frac{V_\mt{tissue}\rho_\mt{tissue}k}{M_\mt{H2O}}N_A \\
+    %&= \frac{0.001\mt{cm^3}\cdot1\mt{g/cm^3}\cdot0.80}
+    %{18\mt{g/mol}}6.02\times10^{23}\mt{molecules/mol} \\
+    %&= \boxed{2.68\times10^{19}\mt{molecules}}
+%\end{align*}
+%
+%\item If all $\mt{H}$ atoms in 1 mm$^3$ of water have their nuclear spins aligned, 
+%what is the total nuclear magnetic (dipole) moment of these hydrogen atoms? 
+%What is the strength of the magnetic field created by this effective magnetic dipole
+%at a distance of  half a meter along the direction of the magnetic dipole? 
+%Compare it to the strength of the Earth’s magnetic field.\par
+%\textbf{Solution.}
+%To find the magnetic moment, 
+%we first need to find the number of hydrogen atoms in $1\mt{mm}^3$ of water.
+%\begin{align*}
+  %N_\mt{H} 
+  %&= 2\cdot N_\mt{H_2O} = 2\cdot n_\mt{moles}N_A \\
+  %&= 2 \frac{m_\mt{H_2O}}{M_\mt{H_2O}}N_A
+   %= 2 \frac{V\rho}{M_\mt{H_2O}}N_A \\
+  %&= 2 \frac{0.001\mt{cm^3}\cdot1\mt{g/cm^3}}
+  %{18\mt{g/mol}} 6.02\cross10^{23}\mt{molecules/mol} \\
+  %&= 6.69\cross10^{19}\mt{molecules}
+%\end{align*}
+%If all hydrogen atoms in water have their nuclear spins aligned, 
+%we can expect the following total magnetic moment:
+%\begin{align*}
+  %\mu_\mt{total} 
+  %&= N_\mt{H}\mu_\mt{p} \\
+  %&= 6.69\cross10^{19} \cdot 1.41 \cross10^{-26}\mt{J/T}\\
+  %&= \boxed{9.43\cross10^{-7}\mt{J/T}}
+%\end{align*}
+%Fun fact! In reality, only a small number of spins contribute 
+%to the detected magnetic field, due to there being an 
+%approximately 50/50 mix of up and down spins in any given tissue!
+%Calculating the number of contributing spins is a difficult task of its 
+%own and could surely pose an interesting physics problem.\par
+%Let's find the strength of the magnetic field at distance $r = 0.5\,\mt{m}$ 
+%along the direction of the dipole:
+%\[
+  %B = \frac{\mu_0}{4\pi}
+  %\frac{2\mu_\mt{total}}{r^3} 
+  %= \boxed{1.51\cross10^{-12}\mt{T}}
+%\]
+%The strength of this magnetic field is approximately $10^8$ times smaller than that of the Earth  
+%$B_\mt{Earth} = 8\cross10^{-5}\mt{T}$.
+%
+%\item Purdue MRI Facility houses three research-dedicated MRI systems. 
+%Two of these are the Siemens MAGNETOM Prisma 3T at the College of Health and Human Sciences, 
+%and the Bruker Biospec 7T at the College of Engineering. 
+%Complete the table below, briefly explain how you arrived at the numbers.\par
+%\textbf{Solution.} Precession frequency of an atom can be found as
+%\[
+  %\omega_l = \gamma B
+%\]
+%Here, $\gamma$ is the gyromagnetic ratio of the atom in question.
+%We will use this relation to find the desired Larmor frequencies.
+%The gyromagnetic ratio values were taken from \url{https://www.kherb.io/docs/nmr_table.html}
+%\begin{table}[htbp]
+%\centering
+%\begin{tabular}{||p{15em}||c|c|c|c||} 
+  %\hline
+  %& $\gamma\,(\mt{Hz/T})$& Siemens & Bruker & Earth's $B$ field \\
+  %\hline
+  %\hline
+  %Precession frequency of hydrogen $^{1}\mt{H}$ 
+    %nuclear magnetic moment 
+  %& $4.22\times10^7$ & $100\,\mt{MHz}$ & $300\,\mt{MHz}$ & $3\,\mt{kHz}$ \\
+  %\hline
+  %Precession frequency of phosphorous $^{31}\mt{P}$ 
+    %nuclear magnetic moment 
+  %& $1.72\times10^7$& $50\,\mt{MHz}$ & $100\,\mt{MHz} $ & $1\,\mt{kHz} $ \\
+  %\hline
+  %Precession frequency of carbon $^{13}\mt{C}$ 
+    %nuclear magnetic moment 
+  %& $1.07\times10^7$ & $30\,\mt{MHz}$ & $70\,\mt{MHz}$ & $0.9\,\mt{kHz}$ \\
+  %\hline
+  %Precession frequency of the electron's magnetic moment 
+  %& $1.76\times10^{11}$ & $0.5\,\mt{THz}$ & $1\,\mt{THz}$ & $14\,\mt{MHz}$ \\
+  %\hline
+  %\hline
+  %Magnetic field strength (in Tesla) 
+  %& N/A & $3\,\mt{T}$ & $7\,\mt{T}$ & $8\cross10^{-5}\,\mt{T}$ \\
+  %\hline
+  %Magnetic field strength (in Gauss) 
+  %& N/A & $30000\,\mt{G}$ & $70000\,\mt{G}$ & $0.8\,\mt{G}$ \\
+  %\hline
+%\end{tabular}
+%\end{table}
+%
+%\item Suppose we want to create a large magnetic field 
+%using a solenoid made with copper wires. 
+%The solenoid has a diameter of 0.5 meters and a length of 1 meter. 
+%If we use copper wire with a diameter of 1 mm and apply 1 turn per mm 
+%(1000 turns total along the solenoid’s 1-meter length),
+%what current do you need to apply 
+%to generate a 1 Tesla field at the center of the solenoid? 
+%How much power would this solenoid dissipate 
+%due to the resistive heating of the copper wire?\par
+%\textbf{Solution.} Before solving the problem, let's first write down what we know:\par
+%\begin{table}[h]
+  %\centering
+  %\begin{tabular}{l|l|l} 
+  %Coil radius & $R$ & $0.25\,\mt{m}$\\
+  %\hline
+  %Coil length & $l$ & $1\,\mt{m}$\\
+  %\hline
+  %Wire radius & $r$ & $0.0005\,\mt{m}$\\
+  %\hline
+  %Turns per unit length & $n$ & $1000\,\mt{m^{-1}}$ \\
+  %\hline
+  %Magnetic field & $B$ & $1\,\mt{T}$\\
+  %\hline
+  %Resistivity of copper & $\rho$ & $1.7\times10^{-8}\,\Omega\,\mt{m}$
+%\end{tabular}
+%\end{table}
+%The field inside the solenoid can be expressed as $B = \mu_0nI$,
+%where $\mu_0$ is the magnetic permeability of vacuum, and $I$ is the current.
+%This relation allows us to directly find the current:
+%\[
+  %I = \frac{B}{\mu_0n} = \frac{1\,\mt{T}}
+  %{(1.26\cross10^{-6}\,\mt{T\,m/A})\cdot1000\,\mt{m^{-1}}}
+  %= \boxed{800\,\mt{A}}
+%\]
+%To find the resistive power, we need to find the resistance of the wire first:
+%\[
+  %R = \frac{(nl \cdot 2\pi R)\rho}{\pi r^2} = \frac{2nlR\rho}{r^2}
+%\]
+%Here, the term $(nl \cdot 2\pi R)$ comes from the length of the wire:
+%it is the number of coils $nl$, times the length of each coil $2\pi R$.\par
+%Now we kind find the resistive power as:
+%\[
+  %P = I^2R = 
+  %I^2 \frac{2nlR\rho}{r^2} =
+  %\boxed{20\,\mt{MW}}
+%\]
+%\end{alphabetize}
+\end{document}

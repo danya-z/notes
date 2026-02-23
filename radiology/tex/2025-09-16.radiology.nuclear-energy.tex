@@ -1,0 +1,146 @@
+\documentclass{note}
+\usepackage[version=4]{mhchem}
+\usepackage{physics}
+\usepackage{siunitx}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\title{HSCI312. Nuclear Energies}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Mass Defect and its Energy}
+For a reaction 
+\[
+  \ce{A + B + \dots \to C + D + \dots}
+\]
+Mass defect is defined as 
+\begin{align*}
+  \Delta M 
+  &= \{\text{mass of reactants}\} - \{\text{mass of products}\}\\
+  &= \{M_A+M_B+\dots\} - \{M_C+M_D+\dots\}
+\end{align*}
+For example, the hydrogen mass defect is 
+\[
+  \Delta M = M_H - (M_e+M_p) = \qty{1.4711e-8}{u}
+\]
+Note that this defect can be calculated for any reaction. 
+Not necessarily a "full composition" of an atom.
+
+By converting the defect mass to energy, we get the $Q$ value:
+\[
+  Q = \Delta Mc^2
+\]
+This value determines whether energy is released (exothermic) 
+or absorbed (endothermic) in a given nuclear reaction.
+When $Q<0$, and the reaction is endothermic, we often want to consider the
+activation energy -- the amount of energy required to start the reaction.
+Binding energies, nucleon separation energies, and energies of ionizations are 
+all special cases of a more general $Q$ calculation.
+
+From the general form, we can calculate the nuclear binding energy
+\[
+  ZM_pc^2 + (A-Z)M_nc^2 = M_\mt{nucleus}c^2 + \mt{BE}_n
+\]
+If we knew the mass of the nucleus, this would work. 
+However, since we don't, we must add electrons to both sides as follows:
+\[
+  Z(M_p+M_e) + (A-Z)M_n = (M_\mt{nucleus}+ZM_e) + \mt{BE}_n
+\]
+The term $(M_p+M_e)$ is the hydrogen mass $M_{\ce{^1H}}$ plus the electron binding energy $\mt{BE}_{\ce{H}}$.
+The term $(M_\mt{nucleus}+ZM_e)$ is the mass of our atom $M_{\ce{^AX}}$ plus the electron binding energy $\mt{BE}_{\ce{X}}$.
+Hence:
+\[
+  \mt{BE}_n = c^2(ZM_{\ce{^1H}} + (A-Z)M_n - M_{\ce{^AX}}) + (Z\mt{BE}_{\ce{H}}-\mt{BE}_{\ce{X}})
+\]
+With electron binding energy being relatively small, we can omit the rightmost term to obtain
+\[
+  \mt{BE}_n \approxeq c^2(ZM_{\ce{^1H}} + (A-Z)M_n - M_{\ce{^AX}})
+\]
+From this approximation alone, we can see that lower atomic masses are associated with higher binding energies (and higher stability).
+\newpage
+\section{Elementary Particles and Binary Nuclear Reactions}
+To notate nuclear reactions, we need to establish notation for the particles\par
+\begin{table}[h]
+  \begin{tabular}{|c|c|}
+    \hline
+    Particle & Symbols \\
+    \hline
+    Electron & $^0_{-1}e$ or $e^-$ or $\beta^-$\\
+    \hline
+    Positron & $^0_{+1}e$ or $e^+$ or $\beta^+$\\
+    \hline
+    Proton & $_1^1p$ or $p$ or \ce{^1H} \\
+    \hline
+    Neutron & $^1_0n$ or $n$\\
+    \hline
+    Alpha & $\alpha$ or \ce{He} \\
+    \hline
+    Neutrino & $v$ \\
+    \hline
+    Anti-neutrino & $\bar{v}$ \\
+    \hline
+  \end{tabular}
+\end{table}
+Here, superscript denotes approximate mass (\unit{u}). 
+Subscript denotes approximate charge (\unit{-e}).\par
+These sub/super-scripts will help us with balancing the reactions.
+See, to determine what exact reaction is taking place, 
+we can use conservation of mass and charge for the elements \& particles undergoing the reaction.
+For example, in the reaction $\ce{^9Be}(p,n)\ce{X}$
+\[
+  p+\ce{^9_4Be} \to \ce{X} + n
+\]
+we can find \ce{X} from balancing the mass $m_{\ce{X}} = 1 + 4 - 1 = 4$ 
+and the charge $c_{\ce{X}} = 1 + 0 - 0 = 1$.
+An element of mass $4$ and charge $1$ is $^9_5B$.
+
+\section{Radioactive Decay}
+Radioactive decay is the \textbf{spontaneous} transformation of the nucleus from one state to another.
+It only occurs when $Q>0$:
+\[ \ce{^A_ZX \to Y^*+y} \]
+Here, $Y^*$ is a nucleus in excited state (higher energy then usual) and 
+$y$ can be a $p$ or $n$. A $\gamma$-ray is often emitted at the same time:
+\[ Y^* \to Y + \gamma \]
+\subsection{Beta minus decay}
+In $\beta^-$ decay, a neutron is effectively converted into a proton and an electron:
+\[
+  \ce{^3_1H \to ^3_2He^+ + \beta^- +} \bar{v}
+\]
+To calculate the $Q$ value correctly, 
+we need to rewrite the equation in terms of neutral atoms:
+\[
+  \ce{^3_1H \to ^3_2He +} \bar{v}
+\]
+The energy released in the decay process is distributed between $\beta^-$ 
+and the anti-neutrino. Hence, the maximum kinetic energy of $\beta^-$ is
+\[
+  Q = c^2[M(\ce{^3_1H}) - M(\ce{^3_2He})]
+  = \qty{+18.59}{keV}
+\]
+\subsection{Beta plus decay}
+In $\beta^+$ decay, a proton is effectively converted into a neutron and an energetic positron:
+\[
+  \ce{^{22}_{11}Na \to ^{22}_{10}Ne^- + e^+} + v
+\]
+The atom has one too many electrons now, which leads to
+\[
+  \ce{^{22}_{11}Na \to ^{22}_{10}Ne} + e^- + e^+ + v
+\]
+Masses of $e$ are the same so we can compute $Q$ as 
+\[
+  Q = c^2[M(\ce{^{22}_{11}Na}) - M(\ce{^{22}_{10}Ne}) - 2m_e] = \qty{+1.8203}{MeV}
+\]
+\subsection{Fusion}
+An example of a fusion in a young star is 
+\[
+  \ce{^{1}_{1}H + ^{1}_{1}H \to ^{2}_{1}H^-} + \beta^- + v
+\]
+Rewriting this in terms of neutral atoms we get
+\[
+  \ce{^{1}_{1}H + ^{1}_{1}H \to ^{2}_{1}H} e^+ + e^- + v
+\]
+\subsection{Fission}
+Splitting big elements into smaller elements\dots
+
+\end{document}

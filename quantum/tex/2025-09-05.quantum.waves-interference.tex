@@ -1,0 +1,65 @@
+% Auto-generated: 2025-09-05 | subject=quantum | tag=waves-interference
+
+\documentclass{note}
+\usepackage{physics}
+
+\title{PHYS344. Waves, Interference}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section*{Waves}
+\subsection*{What's a wave?}
+Wave is a function, periodic in space and time:
+\[
+  \Psi(x,t) = A\cos(kx-\omega t)
+\]
+This example describes a sinusoidal wave "moving to the right."
+We can also use the complex notation:
+\[
+  \mt{Re}\left[Ae^{i(kx\pm\omega t+\varphi)}\right]
+\]
+These equations are derived from the "wave equation":
+\[
+  \frac{\partial^2\Psi}{\partial x^2} =
+  \frac{1}{v^2}\frac{\partial^2\Psi}{\partial t^2}
+\]
+\subsection*{Wave energy}
+In classical electromagnetism the frequency $\omega$ of the wave is \textbf{not} relevant
+to the energy of the wave. 
+The wave intensity $I$ is defined as power $P$ over the area $A$;
+it is proportional to the amplitude squared:
+\[
+  I = \frac{P}{A} = \frac{U/t}{A} \sim E_\mt{avg}^2 \sim E_\mt{max}^2
+\]
+\subsection*{Polarization}
+The polarization of waves describes the nature of the periodic motion:
+\begin{itemize}
+\item Mechanical waves
+\begin{itemize}
+  \item Longitudinal polarization (motion along the direction of propagation)
+  \item Transverse polarization (motion transverse to the direction of propagation)
+\end{itemize}
+\item Electromagnetic waves
+\begin{itemize}
+  \item Linear polarization
+  \item Circular polarization
+\end{itemize}
+\end{itemize}
+\section*{Interference}
+Due to the principle of superposition, 
+the result of overlapping waves is just the sum of the 
+appropriate wave functions $\Psi_\mt{net} = \Psi_1 + \Psi_2$. 
+The result of this addition of two waves is called interference.
+In one dimension, we often talk about constructive vs destructive interference,
+meaning interference that increases the amplitude vs decreases the amplitude of the resulting wave.
+In two dimensions, however, we often have a combination of the 
+constructive and destructive interference in one pattern.
+
+For example, in the classical double slit interference experiment 
+we see constructive interference when the difference in the path of 
+two waves $\Delta$ is $n\lambda$, and destructive interference 
+when $\Delta$ is $(n+0.5)\lambda$. 
+That leads to the creation of a \textbf{diffraction} pattern, 
+consisting of oscillating and modulating fringes of light. 
+\end{document}

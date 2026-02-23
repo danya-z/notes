@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb}
+
+\usepackage[most]{tcolorbox}
+
+\newtcbox{\dashedbox}[1][]{equal height group=dashedbox,
+  nobeforeafter,
+  colback=white,
+  boxrule=0pt,
+  enhanced jigsaw,
+  borderline horizontal={1pt}{0pt}{dashed},
+  borderline vertical={1pt}{0pt}{dashed},
+  #1
+}
+\begin{document}
+
+Applying the Euler's formula we obtain
+\begin{equation*}
+  \frac{e^{(2n+1)i\theta} - e^{i\theta}}{e^{2i\theta}-1} 
+  \;\Rightarrow\;
+  \dashedbox{
+    \frac{\bigl(\cos([2n+1]\theta)+i\sin([2n+1]\theta)\bigr) - \bigl(\cos(\theta)+i\sin(\theta)\bigr)}
+    {\cos(2\theta)+i\sin(2\theta)-1}
+  }
+\end{equation*}
+
+\end{document}

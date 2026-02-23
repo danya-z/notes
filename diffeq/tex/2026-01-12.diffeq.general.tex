@@ -1,0 +1,356 @@
+\documentclass{note}
+\usepackage{tikz}
+
+\title{MA266, Differential Equations}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\orth}{orth}
+
+\begin{document}
+
+\section{Necessary Background} % {{{
+\subsection{Differential Equations}
+Differential equation is an equation involving some variable function, 
+and its differential(-s). 
+Examples of differential equation are
+%
+\begin{equation}
+  \begin{aligned}
+    f(x) &= -\frac{d^2}{dx^2}\bigl(f(x)\bigr) \\
+    g(x) &= \frac{dg(x)}{dx} \cdot \sqrt{g(x)} \\
+    h(x,y) &= -\frac{\partial h(x,y)}{\partial x} \cdot h(x,y)
+  \end{aligned}
+\end{equation}
+%
+Often complex physical systems can be modelled by differential equations. 
+Then, solving said differential equations can give insight into said systems.
+
+This course studies ordinary differential equations -- 
+the ones, concerned with functions of one variable.
+
+\subsection{First-Order Differential Equations}
+First-order differential equations involve first-order derivatives.
+For example, consider the following differential equation of $y(t)$:
+\begin{equation}
+  \frac{dy}{dt} - y = 0
+\end{equation}
+First, let's try $y_1(t) = e^t$. It looks nice, and it is easy to differentiate:
+\begin{equation}
+  \frac{dy_1}{dt} - y_1 = e^t - e^t = 0
+\end{equation}
+This satisfies our equation. But is this the only solution?
+No, the more general form also works: $y_2 = e^{t+c},\; c\in\R$.
+But what about other functions? 
+It is intuitively obvious that all the solutions should be exponential, 
+but will there be proof? Not for now.
+
+\subsection{Initial Conditions}
+Another example takes in some "initial condition",
+that reduces our solution space from a whole family of functions, 
+to one specific function.
+%
+\begin{equation}
+  \frac{dy}{dt} = e^{-y}, \;\;
+  \boxed{y(0)=0} \;\leftarrow\; \text{initial condition}
+\end{equation}
+Is solved by "guessing" $y(t) = \ln(t+c)$:
+\begin{equation}
+  \frac{d\ln(t+c)}{dt} = 1/(t+c) = e^{-\ln(t+c)}
+\end{equation}
+%
+Now that we know the general form, we can the specifics ($c$).
+To do so, we will solve for the initial condition:
+\begin{equation}
+  y(0) = \ln(0+c) = 0 \;\Rightarrow\; c = 1
+\end{equation}
+
+\subsection{Direction Field}
+Consider a differential equation $y' = -2y+3$. 
+This equation defines $y'$ for each $y$, making it possible for us to visualize 
+said differential equation as a graph of $y'$ of $y$. 
+Alternatively, we could draw a "direction field," 
+that will display the direction of change of each point in the $y(t)$ space.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\linewidth]{"direction-field.png"}
+  \caption{Example of a direction field graph}
+  \label{fig:direction-field-graph}
+\end{figure}
+
+E.g, for the point $y=1$, $y'=1$, which corresponds to increase in $y$ over time $t$;
+therefore on the direction field graph, we will draw an arrow going diagonally up 
+everywhere on the line $y = 1$
+
+\subsection{Sample Problem}
+Suppose that for a function $y = g(x)$ the line tangent to $g(x)$ at $(x,y)$
+intersects the $x$-axis at $(x/2, 0)$.
+Define the function $y = g(x)$ as a differential equation. 
+
+\textbf{Solution.} For convenience, let $x=a$ and $y=b$.
+The tangent line has the slope of $g'(a)$ and passes the point $(a,b)$.
+Then it can be described by the equation
+%
+\begin{equation}
+  y = g'(a)(x-a)+b
+\end{equation}
+%
+Now, recall that it passes the point $(a/2, 0)$ which means that 
+\begin{equation}
+  0 = g'(a)(-a/2) + b
+\end{equation}
+
+Back substituting $x$ and $y$ we obtain $0 = g'(x)(-x/2) + y$, 
+which is equivalent to 
+\begin{equation}
+  y' = \frac{2y}{x}
+\end{equation}
+% }}}
+
+\section{Integral Equation} % {{{
+Let's find find a solution for the equation $y' = x^4 + 2x$.
+The easiest would be to just integrate both sides:
+\begin{equation}
+  \begin{aligned}
+    y' &= x^4 + 2x \\
+    \int y'\,dx &= \int (x^4 + 2x)\,dx \\
+    y &= \frac{x^5}{5} + x^2 + C
+  \end{aligned}
+\end{equation}
+And that's it!
+Similarly, any DE which can be reduced to $y' = f(x)$ can be solved by integration.
+For example:
+\begin{equation}
+  (x^3+1)y' = 3x^2 
+  \;\Rightarrow\; 
+  y' = \frac{3x^2}{x^3+1} 
+  \;\Rightarrow\; 
+  y = \int \frac{3x^2}{x^3+1} dx
+\end{equation}
+
+\textbf{Sample problem.} Consider a particle moving with the acceleration
+$a(t) = 2t+1$, from the point $x(0)=4$ and with initial velocity $v(0)=-7$.
+Find $x(t)$.
+
+\textbf{Solution.}
+This problem only requires us to consider two integral equations:
+\begin{equation}
+  v' = 2t+1 \;\Rightarrow\; v = \int 2t+1 dt \;\Rightarrow\; v = t^2 + t + C_v
+\end{equation}
+Considering the initial condition $v(0) = -7$, we can see that $C_v = -7$,
+and consequently $v = t^2+t-7$. Then
+\begin{equation}
+  \begin{aligned}
+    x' &= v \\
+    x &= \int v\,dt \\
+      &= \int (t^2+t-7)dt \\
+      &= t^3/3+t^2/2-7t + C
+  \end{aligned}
+\end{equation}
+And with initial conditions $x(0) = 4$ it is easy to see that 
+\begin{equation}
+  x(t) = t^3/3 + t^2/2 - 7t + 4
+\end{equation}
+
+\textbf{Sample problem.} Suppose we start at the origin and travel along the $x$-axis 
+with the velocity $v(t)=t, \; t\in[0,5]$ and $v(t)=5, \;t\in(5,\infty)$.
+What is $x(t)$?
+
+\textbf{Solution.}
+Another simple integration, with two possible outcomes.
+For $t < 5$
+\begin{equation}
+  x_{t<5}(t) = \int_0^t v\,dt = \int_0^t t\,dt = t^2/2 + C
+\end{equation}
+Accounting for initial conditions, $C = 0$, therefore $x_{t<5}(t) = t^2/2$.
+
+For $t>5$ we have to adjust, splitting the integral into two parts:
+\begin{equation}
+  x_{t>5}(t) = \int_0^t v\,dt = \int_0^5 t\,dt + \int_5^t 5\,dt = 5t - 12.5 + C
+\end{equation}
+This time the initial conditions are given by the first equation we obtained:
+$x_{t<5}(t) = t^2/2$. From it we know that $x(5) = 12.5$. Therefore 
+\begin{equation}
+  x(5) = 25 - 12.5 + C = 12.5 
+  \;\Rightarrow\;
+  C = 0
+  \;\Rightarrow\;
+  x_{t>5}(t) = 5t - 12.5
+\end{equation}
+% }}}
+
+\section{Linear Differential Equation} % {{{
+\subsection{Motivating example}
+Consider the following equation
+\begin{equation}
+  y' = e^{-x} - y
+\end{equation}
+This cannot be easily separated.
+Perhaps we should rearrange it first: $y' + y = e^{-x}$, 
+and multiply both sides by $\rho(x) = e^x$:
+\begin{equation}
+  e^xy' + e^xy = 1
+\end{equation}
+Left hand side resembles the product rule, which allows us to express it as
+\begin{equation}
+  \frac{d}{dx}\bigl(e^xy(x)\bigr) = 1
+\end{equation}
+Which in turn is easy to integrate as $e^xy(x) = x + C$, producing
+\begin{equation}
+   y(x) = e^{-x} (x+C) 
+\end{equation}
+%
+\subsection{General Case}
+In general, the first-order linear equation is 
+\begin{equation}
+  y' + p(x)y = Q(x)
+\end{equation}
+%
+We will solve it by reducing it to the form of $\rho y' + \rho' y = h$.
+Note that we can achieve it by multiplying both sides by any $\rho(x)$ that satisfies
+To do so, we need to find such integrating function $\rho(x)$, that
+\begin{equation}
+  \frac{d}{dx}\rho(x) = \rho(x)p(x)
+\end{equation}
+%
+This differential equation is separable, 
+therefore we can find the general solution to it by rearranging and integrating:
+\begin{equation}
+  \rho(x) = \pm \exp(\int p(x)dx)
+\end{equation}
+%
+\subsection{Subtleties}
+How do we find a general solution for 
+\begin{equation}
+  (1-4xy^2)\frac{dy}{dx} = y^3
+\end{equation}
+It is neither a separable or a linear equation.
+Let us recontextualize the equation in terms of $x$:
+\begin{equation}
+  y^{-3}-4xy^{-1} = \frac{dx}{dy} 
+\end{equation}
+This differential equation is linear in this context
+\begin{equation}
+  x' + 4y^{-1}x = y^{-3}
+\end{equation}
+The integrating function is then
+\begin{equation}
+  \rho(y) = \pm \exp(\int 4y^{-1} dy) = \pm e^{4\ln(y) + t} = \pm cy^4
+\end{equation}
+From which
+\begin{equation}
+  \begin{aligned}
+    (cy^4)x' + (cy^4)4y^{-1}x &= (cy^4)y^{-3} 
+    \\
+    \frac{d}{dy}\bigl[cy^4x\bigr] &= cy
+    \\
+    cy^4x &= cy^2/2
+    \\
+    \Aboxed{
+      2y^2x &= 1
+    }
+  \end{aligned}
+\end{equation}
+This example demonstrates that linearity is not exclusive to $y$,
+and we must search for linear equations with respect to all present variables.
+% }}}
+
+\newpage
+\section{Homogeneous Equations} % {{{
+Homogeneous equations are the ones, where the power of each term is the same. 
+For example;
+\begin{equation}
+  \begin{aligned}
+    xy^2 \frac{dy}{dx} &= x^3 + y^3
+    \\
+    \frac{y^2}{x^2} \frac{dy}{dx} &= 1 + \frac{y^3}{x^3}
+  \end{aligned}
+\end{equation}
+We can simplify this equation by substituting with $v = \frac{y}{x}$. 
+Note that $\frac{dv}{dx} = \frac{y'}{x} - \frac{y}{x^2}$, 
+and therefore $y' = \frac{dv}{dx}x + v$:
+\begin{equation}
+  \begin{aligned}
+    xy^2 \frac{dy}{dx} &= x^3 + y^3
+    \\
+    \frac{y^2}{x^2} \frac{dy}{dx} &= 1 + \frac{y^3}{x^3}
+    \\
+    v^2 \left(\frac{dv}{dx}x + v\right) &= 1 + v^3
+    \\
+    \frac{dv}{dx}x &= v^{-2}
+    \\
+    \frac{dx}{x} &= v^2 dv
+    \\
+    \ln{x} &= \frac{v^3}{3} + c
+  \end{aligned}
+\end{equation}
+Back substitute to solve for $y$:
+\begin{equation}
+  \begin{aligned}
+    xy^2 \frac{dy}{dx} &= x^3 + y^3
+    \\
+    \ln{x} &= \frac{v^3}{3} + c
+    \\
+    \ln{x} &= \frac{x^3}{3y^3} + c
+    \\
+    y &= \left(\frac{x^3}{3\bigl(\ln(x)-c\bigr)}\right)^{-3}
+  \end{aligned}
+\end{equation}
+% }}}
+
+\newpage
+\section{Bernoulli Equations} % {{{
+Another family of equations that can be solved with simple substitution 
+is the Bernoulli equation
+\begin{equation}
+  y' + P(x)y = Q(x)y^n, \quad \{n \neq 0, 1\}
+\end{equation}
+Substituting $v = y^{1-n}$, and noting that $v' = \bigl((1-n)y^{-n}\bigr)y' $ we obtain
+\begin{equation}
+  v' + (1-n)P(x)v = (1-n)Q(x)
+\end{equation}
+Where we can then separate, integrate, and solve.
+% }}}
+
+\section{Exact Equations} % {{{
+Let us recall implicit differentiation. Given a function $F(x,y) = C$, 
+it's derivative with respect to $x$ is given by
+\begin{equation}
+  \frac{dF}{dx} 
+  = \frac{\partial F}{\partial x} + \frac{\partial F}{\partial x} \frac{dy}{dx} 
+  = 0
+\end{equation}
+Can we find implicit differentials in differential equations?
+Sometimes we can. For example, consider 
+\begin{equation}
+  (6y-x^2)\frac{dy}{dx} + (4x-2xy) = 0
+\end{equation}
+This can be reduced to "implicit" form if we can find $F(x,y)$, such that 
+\begin{equation}
+  \frac{\partial F}{\partial x} = 4x-2xy, \quad
+  \frac{\partial F}{\partial y} = 6y-x^2
+\end{equation}
+We can obtain that with integration, or by simply \textit{guessing} that
+\begin{equation}
+  F(x,y) = 2x^2 - x^2y +3y^2 + C
+\end{equation}
+The function defines the solutions implicitly, as 
+\begin{equation}
+  2x^2-x^2y+3y^2 = C
+\end{equation}
+This type of solution is called exact, and can only be found if 
+the differential equation takes the form
+\begin{equation}
+  M(x,y) + N(x,y) \frac{dy}{dx} = 0,\text{ \textbf{and} }
+  \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}
+\end{equation}
+% }}}
+\end{document}

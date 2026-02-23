@@ -1,0 +1,366 @@
+\documentclass{problemset}
+\usepackage{physics}
+\usepackage{pifont}
+
+\newcommand{\cmark}{\mathord{\text{\ding{51}}}}% checkmark
+\newcommand{\xmark}{\mathord{\text{\ding{55}}}}% xmark
+
+\title{PHYS344. Homework 2}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+
+\problem{Young's double slit experiment}
+A double slit experiment is performed with a coherent 
+(single frequency) beam of laser light.
+\begin{enumerate}
+  \item
+    Suppose that the two slits are separated by a distance $D=0.1$ mm;
+    the distance ($y$) between the center of the pattern and the 
+    \textit{second} ($m=2$) bright region is $1.0$ cm; 
+    and the distance ($L$) between the screen and the slits is $1.0$ m.
+    Use the results of this experiment to determine the wavelength of the light.
+
+  \item 
+    Suppose that the frequency of the laser light is doubled. 
+    Determine the new spacing between the center of the pattern and the first ($m=1$) maximum
+\end{enumerate}
+
+\solution
+\begin{enumerate}
+  \item  
+    For double slit interference the position of fringes can be approximated as 
+    \begin{equation}
+      y_m \approx \frac{m\lambda L}{D},\qquad m = \Z
+      \label{eq:y-of-fringes}
+    \end{equation}
+    Hence, the wavelength of light can be found as 
+    \begin{equation}
+      \lambda = \frac{Dy_2}{2L}
+      \label{eq:wavelength-1}
+    \end{equation}
+    Plugging in the given values we obtain 
+    $\boxed{\lambda = 5\cross10^{-7}\,\mt{m}}$.
+    
+  \item 
+    From (\ref{eq:y-of-fringes}) we can find the new spacing for 
+    $\lambda^* = 2\lambda$ as 
+    \begin{equation}
+      y_1^* \approx \frac{\lambda^*L}{D} 
+      = \frac{2\lambda L}{D}
+      \quad\xRightarrow{\text{From \ref{eq:wavelength-1}}}\quad
+      \frac{2L}{D}\cdot \frac{Dy_2}{2L}
+      = y_2
+    \end{equation}
+    Hence, $\boxed{y_1^* = 1.0\,\mt{cm}}$.
+\end{enumerate}
+\newpage %Done 
+
+\problem{Multi-slit interference and diffraction}
+Shown in the figure are 4 diffraction patterns such as might be produced by 
+shining laser light (nearly a plane wave) through a slit or slits at normal incidence,
+and projecting the pattern onto a photographic plate far away. 
+The patterns are each produced by about 500 individual photons striking the plate with 
+a probability density proportional to the intensity of the diffracted wave
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{hw-2.diffraction-patterns.png}
+\end{figure}
+The four objects that produced these patterns were, in a random order,
+\begin{enumerate}
+  \item A single slit, 1 mm wide;
+  \item A single slit, 0.6 mm wide;
+  \item Two slits, each 0.6 mm wide, with centers 1.5 mm apart;
+  \item Six slits, each 0.6 mm wide, with adjacent centers 1.5 mm apart.
+\end{enumerate}
+Which is which? Explain your answers
+
+\solution
+Due to the high amount of constructive interference, 
+single slit experiments (1 and 2) are supposed to produce wider bands (C and D),
+compared to their multiple-slit counterparts. 
+Wider slit will produce narrower interference pattern ($y_n=\frac{n\lambda L}{w}$);
+hence, we can connect \textbf{1-D} and \textbf{2-C}.
+
+More slits, more destructive interference (more out-of-phase waves), 
+and therefore tighter bands. 
+From that, it is safe to assume that \textbf{3-A} and \textbf{4-B}.
+\newpage %Done
+
+\problem{Photomultiplier tubes}
+Photomultiplier tubes (PMTs) are used in many instruments 
+that need to measure very small amounts of light. 
+These PMTs use the photoelectric effect to detect single photons of light.
+A common design is to have the detector metal sitting at the end of a long tube.
+Light hitting the detector can release electrons via the photoelectric effect. 
+A voltage is placed on a series of plates, called dynodes, 
+within the photomultiplier tube, which accelerates the electrons successively. 
+The incident photon kicks a single electron out of the detector 
+which is then accelerated so that 
+when the photo-electron hits the first dynode it knocks out multiple electrons, 
+each of which knock out more electrons from the second dynode, etc., 
+so that by the end of the series of dynodes there is a large pulse of electrons. 
+These can then be detected by a standard ammeter at the end of 
+the photomultiplier tube.
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{hw-2.PMT-scheme.png}
+\end{figure}
+\begin{enumerate}
+  \item
+    If you want to manufacture a series of PMTs to sell to customers 
+    interested in measuring different wavelengths of light,
+    which material would you use if you wanted to 
+    \begin{enumerate}
+      \item Detect only wavelengths of 450.9 nm and shorter?
+      \item Detect only wavelengths of 450.9 nm and longer?
+      \item Detect only wavelengths of 289.7 nm and shorter?
+    \end{enumerate}
+  \item For many applications there is a need to detect near infrared light.
+    There is an exotic alloy -- Gallium Arsenide (GaAs) -- that can detect light 
+    up to wavelengths of 920 nm. 
+    What is the work function of this material (in eV)?
+  \item As with all real metals, 
+    GaAs has electrons distributed in a whole range of energy levels
+    If you used a GaAs PMT to measure 700 nm light, 
+    what is the minimum kinetic energy that you would expect 
+    for the electrons kicked off of the detector's surface (in eV)?
+    What is the maximum kinetic energy?
+  \item As metals are heated the electrons gain energy.
+    The average amount of thermal energy for an electron is given by
+    $E=\frac{3}{2}k_BT$, where $k_B$ is Boltzmann's constant, 
+    and $T$ is the temperature in Kelvin. 
+    On average, how much thermal energy (in eV) 
+    does an electron have at room temperature (25$^\circ$C)?
+  \item The thermal energy above represent only the average. 
+    The energies of individual electrons vary and are distributed according to 
+    the Fermi-Dirac distribution. \par
+    At what temperature (in K) will those electrons with 25 times the average 
+    thermal energy come out of a GaAs cathode in a PMT?
+\end{enumerate}
+
+\solution
+\begin{enumerate}
+  \item 
+    The threshold frequency of the photoelectric effect will 
+    only allow high-energy photons to be observed
+    (e.g, wavelengths of 450.9 nm and shorter):
+    \[ W_0 = hf_0 = hc/\lambda = 4.406\times10^{-19}\,\mt{J} = 2.753\,\mt{eV} \]
+    Any element with this work energy will suit for (a). 
+    \par
+    Hypothetically, a similar element could be used as a filter for (b).
+    It will absorb all the photons of higher energies, letting 
+    the lower energies (e.g, wavelengths of 450.9 nm and longer) 
+    pass through to the actual detector.
+    \par
+    Finding the element for (c) is the same as (a):
+    \[ W_0 = hf_0 = hc/\lambda = 4.285\,\mt{eV} \]
+    Any element with this work energy will work.
+
+  \item 
+    We can use the same formula to find the work function of GaAs:
+    \[ W_0 = hc/\lambda = 1.34\,\mt{eV} \]
+
+  \item 
+    The minimum kinetic energy would always be 0, but the maximum is limited:
+    \[ KE_\mt{max} = \frac{hc}{\lambda} - W_0 = 0.424\,\mt{eV} \]
+
+  \item 
+    The average energy of an electron at room temperature ($T_0=298.15\,\mt{K}$) is 
+    \[ E = \frac{3}{2}k_BT_0 = 0.0386\,\mt{eV} \]
+
+  \item
+    From the same formula, the temperature associated with energy 25 times the average is 
+    \[ T = [25E]\frac{2}{3k_B} = 25T_0 = 7450\,\mt{K} \]
+\end{enumerate}
+\newpage
+
+\problem{Bell test with entangled photons}
+We start with a source that generates pairs of polarization-entangled photons.
+For each pair, the two photons travel in opposite directions towards Alice and Bob.
+Alice and Bob are each equipped with a linear polariser and a single photon detector. 
+Here are the experimental observations for these entangled photon pairs
+\footnote{
+  We will use $\ket{\cmark_\theta}$ to denote the state of a photon 
+  being transmitted through a polariser at angle $\theta$, 
+  and $\ket{\xmark_\theta}$ when the photon is blocked.
+  To describe the state of the photon \textit{pair}, 
+  we write for example $\ket{\cmark_\alpha,\xmark_\beta}$ to denote that 
+  Alice's photon measured to have transmitted at angle $\alpha$ \textit{and}
+  Bob's photon measured to have been blocked at angle $\beta$.}:
+
+\begin{enumerate}
+  \item 
+    For any given orientation of Alice’s polariser, 
+    Alice measures that the photons coming towards her have a 50\% probability 
+    of transmitting through her polariser and subsequently being detected, 
+    and 50\% probability of being blocked by her polarizer. 
+    The same is true when Bob measures the polarization of the photons 
+    going towards him. 
+
+  \item 
+    When Alice and Bob have their polarisers oriented at the same angle 
+    (regardless of what that angle is), Alice and Bob’s polarization measurements 
+    have perfectly correlated outcomes: 
+    If Alice measures her photon being transmitted, 
+    so will Bob when measuring his with 100\% certainty. 
+    If Alice measures her photon being blocked, so will Bob with 100\% certainty.
+    We can write the quantum state of such entangled photon pair as a superposition: 
+    $\Psi = \frac{1}{\sqrt2}\bigl(\ket{\cmark_\theta,\cmark_\theta}+\ket{\xmark_\theta,\xmark_\theta}\bigr)$
+    \par 
+    Alice and Bob are now going to perform three experiments, 
+    with different angle settings for their polarisers:
+    \begin{itemize}
+      \item Alice's polariser at 0, Bob's polariser at $\theta$;
+      \item Alice's polariser at $\theta$, Bob's polariser at 0;
+      \item Alice's polariser at 0, Bob's polariser at $2\theta$.
+    \end{itemize}
+\end{enumerate}
+
+Answer the following questions:
+\begin{alphabetize}
+  \item \textbf{Warm up.}  
+    Suppose Alice’s polariser is set at angle 0, and Bob’s at angle $\theta$. 
+    If Alice measures her photon to transmit through her polariser, 
+    what is the probability that Bob will measure his photon 
+    to be blocked by his polariser? 
+    That is, what is $P(\ket{\cmark_0, \xmark_\theta})$?
+    \textit{Hint: Recall Malus’s law applied to single photons.}
+
+  \item \textbf{Predictions of a local-realist.}
+    If one believes that the world is local and real, 
+    such that all randomness observed
+    in quantum experiments are classical probabilities 
+    arising from our ignorance of hidden variables, 
+    show that the following “Bell’s inequality” should hold true 
+    for the results of the three experiments listed above:
+    \[
+      P(\ket{\cmark_0, \xmark_\theta}) 
+      + P(\ket{\cmark_\theta, \xmark_{2\theta}}) 
+      \geq P(\ket{\cmark_0, \xmark_{2\theta}}) 
+    \]
+    Having defined three classical deterministic binary properties
+    \begin{itemize}
+      \item $X = \ket{\cmark_0}, \bar{X} = \ket{\xmark_0}$
+      \item $Y = \ket{\cmark_\theta}, \bar{Y} = \ket{\xmark_\theta}$
+      \item $Z = \ket{\cmark_{2\theta}}, \bar{Z} = \ket{\xmark_{2\theta}}$
+    \end{itemize}
+    show that the Bell inequality above becomes
+    \[ P(X,\bar{Y}) + P(Y,\bar{Z}) \geq P(X,\bar{Z}) \]
+    where $P(X,Y)$ is the probability of $X$ \textit{and} $Y$.
+
+  \item \textbf{Quantum predictions.}
+    Now calculate the quantum probabilities
+    $P(\ket{\cmark_0, \xmark_\theta})$,
+    $P(\ket{\cmark_\theta, \xmark_{2\theta}})$, and
+    $P(\ket{\cmark_0, \xmark_{2\theta}})$.\par
+    Is the Bell's inequality consistent with the quantum prediction,
+    what does that imply about local realism? 
+    In particular, what can you conclude if Alice and Bob perform 
+    the experiments with $\theta=0$? What if $\theta =\pi/4$ or $\theta=\pi/8$?
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\item   
+Given that Alice \textbf{transmitted} the photon, 
+its counterpart is set in the opposite state
+\textit{as if it was \textbf{not transmitted}) by Alice}. 
+This photon's probability of being detected in a direct counterpart 
+of Alice's polariser is 1, but Bob's polariser is not a direct counterpart;
+it's shifted by $\theta$.
+From Malus's law, the probability of a photon in a given state (say, $\uparrow$) 
+to be detected by such polariser is: $P(\ket{\uparrow_\theta}) = \cos^2\theta$.
+By changing notation (but not the substance) we obtain
+\[
+  \underbrace{P(\ket{\cmark_\theta}|\ket{\cmark_0})}
+  _{P \text{ of } \ket{\cmark_\theta} \text{ given } \ket{\cmark_0}}
+  = \cos^2\theta 
+  \quad\Rightarrow\quad
+  \underbrace{P(\ket{\xmark_\theta}|\ket{\cmark_0})}
+  _{P \text{ of } \ket{\xmark_\theta} \text{ given } \ket{\cmark_0}}
+  = \sin^2\theta
+  \quad\Rightarrow\quad
+  \boxed{
+  P(\ket{\cmark_0,\xmark_\theta}) = \frac{1}{2}\sin^2\theta}
+\]
+
+\item
+If the world is local and real, 
+we must assume that the photon-pairs are encoded with some state,
+determines whether photons pass through a polariser at the given angle.
+For our problem, such state can be described with a state function
+$s(\alpha)\colon [0,2\pi]\to\{\cmark,\xmark\}$,
+that maps the angle of the polariser to the outcome ($\cmark$-blocked, $\xmark$-transferred).
+For this problem we only care about $s(0), s(\theta)$, and $s(2\theta)$, 
+so we can describe state as the ordered set of those three values:\par
+\begin{table}[h]
+  \centering
+  \begin{tabular}{c|c|c|c}
+    State \# & $s(0)$ & $s(\theta)$ & $s(2\theta)$ \\
+    \hline
+    1  & $\cmark$ & $\cmark$ & $\cmark$ \\
+    2  & $\cmark$ & $\cmark$ & $\xmark$ \\
+    $\cdots$  & $\cdots$ & $\cdots$ & $\cdots$ \\
+    7  & $\xmark$ & $\xmark$ & $\cmark$ \\
+    8  & $\xmark$ & $\xmark$ & $\xmark$
+  \end{tabular}
+  $\quad\Rightarrow\quad$
+  \begin{tabular}{c|c|c|c}
+    State \# & $s(0)$ & $s(\theta)$ & $s(2\theta)$ \\
+    \hline
+    1  & $X$ & $Y$ & $Z$ \\
+    2  & $X$ & $Y$ & $\bar{Z}$ \\
+    $\cdots$  & $\cdots$ & $\cdots$ & $\cdots$ \\
+    7  & $\bar{X}$ & $\bar{Y}$ & $Z$ \\
+    8  & $\bar{X}$ & $\bar{Y}$ & $\bar{Z}$
+  \end{tabular}
+\end{table}
+From the first representation, we can see that 2 out of 8 states 
+represent any given ket:
+\[
+  P(\ket{\cmark_0, \xmark_\theta}) 
+  + P(\ket{\cmark_\theta, \xmark_{2\theta}}) = 
+  2/8 + 2/8
+  \geq
+  2/8 = 
+  P(\ket{\cmark_0, \xmark_{2\theta}}) 
+\]
+And the second representation is equivalent:
+\[ 
+  P(X,\bar{Y}) + P(Y,\bar{Z}) = 
+  2/8 + 2/8
+  \geq 
+  2/8 =
+  P(X,\bar{Z})
+\]
+
+\item 
+The logical process we presented in (a) applies to any two polarisers 
+with a given angle difference $\theta$. Hence, 
+\begin{gather*}
+  P(\ket{\cmark_0,\xmark_\theta}) =
+  P(\ket{\cmark_\theta,\xmark_{2\theta}}) = \frac{1}{2}\sin^2\theta \\
+  P(\ket{\cmark_0,\xmark_{2\theta}}) = \frac{1}{2}\sin^2(2\theta)
+\end{gather*}
+Plugging this into Bell's inequality:
+\begin{gather*}
+  P(\ket{\cmark_0,\xmark_\theta}) 
+  + P(\ket{\cmark_\theta,\xmark_{2\theta}}) 
+  \geq P(\ket{\cmark_0,\xmark_{2\theta}}) 
+  \\
+  \frac{1}{2}\sin^2\theta + \frac{1}{2}\sin^2\theta 
+  \geq \frac{1}{2}\sin^2(2\theta)
+  \\
+  1/2 \geq \cos^2\theta
+  \\
+  \theta \in \left[\frac{\pi}{4},\frac{3\pi}{4}\right]
+  \cup \left[\frac{5\pi}{4},\frac{7\pi}{4}\right]
+\end{gather*}
+\end{alphabetize}
+For angles $0$ and $\pi/8$ we will observe a violation of 
+Bell's inequality, contradicting the local realism model. 
+For the angle of $pi/4$, however, our experiment would not be conclusive 
+(doesn't contradict the Bell's inequality).
+\end{document}

@@ -1,0 +1,528 @@
+\documentclass{problemset}
+
+\title{MA351. Homework 11}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+
+
+\begin{document}
+\problem*[Exercise 5.5]{}
+For the following matrices, find all eigenvalues and a basis for each eigenspace.
+State whether or not the given matrix is diagonalizable over $\R$.\par
+I will assume that this problem does not require finding complex values or eigenspace.
+
+\begin{alphabetize}
+  \skipto{e}
+  \item $A = \begin{bmatrix}
+      10 & -17 \\ 
+      6 & -10
+    \end{bmatrix}$ \par
+    \textbf{Solution.}
+    The characteristic polynomial for this matrix is 
+    \begin{equation}
+      \begin{aligned}
+        p(\lambda) 
+        &= \det(A - \lambda I)
+        \\&= \begin{vmatrix}
+          (10-\lambda) & -17 \\
+          6 & (-10-\lambda)
+        \end{vmatrix}
+        \\&= (10-\lambda)(-10-\lambda) - (-17)(6)
+        \\&= \lambda^2 + 2
+      \end{aligned}
+    \end{equation}
+    For $p(\lambda)=0$ the only solutions are $\lambda = \pm i\sqrt{2}$.
+    Over the real space, there are no eigenvalues and eigenspace is null.
+    The matrix is therefore is not diagonalizable over $\R$ 
+    (since the eigenbasis in $\R$ does not span $\R^2$).
+
+  \skipto{h}
+  \item $A = \begin{bmatrix}
+      -2 & -1 & 1 \\ 
+      -6 & -2 & 0 \\ 
+      13 &  7 & -4 
+    \end{bmatrix}$ \par
+    \textbf{Solution.}
+    The characteristic polynomial for this matrix is 
+    \begin{equation}
+      \begin{aligned}
+        p(\lambda) 
+        &= \det(A - \lambda I)
+        \\&= \begin{vmatrix}
+          (-2-\lambda) & -1 & 1 \\
+          -6 & (-2-\lambda) & 0 \\
+          13 & 7 & (-4-\lambda)
+        \end{vmatrix}
+        \\&= -(2+\lambda)^2(4+\lambda) + 6(4+\lambda) -42 + 13(2+\lambda) 
+        \\&= -(4+4\lambda+\lambda^2)(4+\lambda) + 24+6\lambda -42 + 26+13\lambda
+        \\&= (-16-16\lambda-4\lambda^2-4\lambda-4\lambda^2-\lambda^3) + 19\lambda + 8
+        \\&= -(\lambda^3 + 8\lambda^2 + \lambda + 8)
+        \\&= -(\lambda^2 + 1)(\lambda + 8)
+      \end{aligned}
+    \end{equation}
+    For $p(\lambda)=0$ the solutions are $\lambda = \pm i$ and $\lambda = -8$.
+    Over the real space, the only eigenvalue is $\lambda = -8$,
+    and its corresponding eigenspace is defined by the 
+    $X$ solutions to $(A - \lambda I)X = 0$:
+    \begin{equation}
+      \begin{aligned}
+        A - \lambda I 
+        &= \begin{bmatrix}
+          (-2+8) & -1 & 1 \\
+          -6 & (-2+8) & 0 \\
+          13 & 7 & (-4+8)
+        \end{bmatrix}
+        = \begin{bmatrix}
+          6 & -1 & 1 \\
+          -6 & 6 & 0 \\
+          13 & 7 & 4
+        \end{bmatrix}
+        \\&\sim \begin{bmatrix}
+          1 & -1 & 0 \\
+          6 & -1 & 1 \\
+          13 & 7 & 4
+        \end{bmatrix}
+        \sim \begin{bmatrix}
+          1 & -1 & 0 \\
+          0 & 5 & 1 \\
+          0 & 20 & 4
+        \end{bmatrix}
+        \sim \begin{bmatrix}
+          1 & -1 & 0 \\
+          0 & 5 & 1 \\
+          0 & 0 & 0
+        \end{bmatrix}
+      \end{aligned}
+    \end{equation}
+    This solutions space has only one degree of freedom, 
+    and therefore the eigenspace is one-dimensional:
+    \begin{equation}
+      \left\{
+        s_1 \begin{bmatrix} 1 \\ 1 \\ -5 \end{bmatrix};\;
+        s_1 \in \R
+      \right\}
+    \end{equation}
+    Hence, the matrix is therefore is not diagonalizable over $\R$ 
+    (since the eigenbasis in $\R$ does not span $\R^2$).
+
+  \skipto{j}
+  \item $A = \begin{bmatrix}
+      1 & 3 & 0 & 0 \\
+      3 & 1 & 0 & 0 \\
+      0 & 0 & -1 & 2 \\
+      0 & 0 & -1 & -4
+    \end{bmatrix}$ \par
+    \textbf{Solution.}
+    The characteristic polynomial for this matrix is 
+    \begin{equation}
+      \begin{aligned}
+        p(\lambda) 
+        &= \det(A - \lambda I) = \begin{vmatrix}
+          (1-\lambda) & 3 & 0 & 0 \\
+          3 & (1-\lambda) & 0 & 0 \\
+          0 & 0 & (-1-\lambda) & 2 \\
+          0 & 0 & -1 & (-4-\lambda)
+        \end{vmatrix}
+        \\&= \begin{vmatrix}
+          (1-\lambda) & 3 \\
+          3 & (1-\lambda)
+        \end{vmatrix}\cdot\begin{vmatrix}
+          (-1-\lambda) & 2 \\
+          -1 & (-4-\lambda)
+        \end{vmatrix}
+        \\&= \bigl((1-\lambda)(1-\lambda)-9\bigr)\bigl((-1-\lambda)(-4-\lambda)+2\bigr)
+        \\&= (\lambda^2 - 2\lambda - 8)(\lambda^2 + 5\lambda + 6)
+        \\&= (\lambda-4)(\lambda+2)(\lambda+3)(\lambda+2)
+      \end{aligned}
+    \end{equation}
+    For $p(\lambda)=0$ the solutions are $\lambda \in \{-3,-2,4\}$.
+    The corresponding eigenspaces are defined by $X$ solutions to $(A - \lambda I)X = 0$.
+    For $\lambda = -3$ it takes the following form
+    \begin{equation}
+      \begin{aligned}
+        A + 3I 
+        &= \begin{bmatrix}
+          (1+3) & 3 & 0 & 0 \\
+          3 & (1+3) & 0 & 0 \\
+          0 & 0 & (-1+3) & 2 \\
+          0 & 0 & -1 & (-4+3)
+        \end{bmatrix}
+        = \begin{bmatrix}
+          4 & 3 & 0 & 0 \\
+          3 & 4 & 0 & 0 \\
+          0 & 0 & 2 & 2 \\
+          0 & 0 & -1 & -1
+        \end{bmatrix}
+        \\&\sim \begin{bmatrix}
+          1 & 0 & 0 & 0 \\
+          0 & 1 & 0 & 0 \\
+          0 & 0 & 1 & 1 \\
+          0 & 0 & 0 & 0
+        \end{bmatrix}
+        \;\Rightarrow\;
+        \mt{Eigenspace}:\left\{
+          s_1\begin{bmatrix} 0 \\ 0 \\ 1 \\ -1 \end{bmatrix} +
+          s_1 \in \R
+        \right\}
+      \end{aligned}
+    \end{equation}
+    Then for $\lambda = -2$
+    \begin{equation}
+      \begin{aligned}
+        A + 2I 
+        &= \begin{bmatrix}
+          (1+2) & 3 & 0 & 0 \\
+          3 & (1+2) & 0 & 0 \\
+          0 & 0 & (-1+2) & 2 \\
+          0 & 0 & -1 & (-4+2)
+        \end{bmatrix}
+        = \begin{bmatrix}
+          3 & 3 & 0 & 0 \\
+          3 & 3 & 0 & 0 \\
+          0 & 0 & 1 & 2 \\
+          0 & 0 & -1 & -2
+        \end{bmatrix}
+        \\&\sim \begin{bmatrix}
+          1 & 1 & 0 & 0 \\
+          0 & 0 & 1 & 2 \\
+          0 & 0 & 0 & 0 \\
+          0 & 0 & 0 & 0 
+        \end{bmatrix}
+        \;\Rightarrow\;
+        \mt{Eigenspace}:\left\{
+          s_1\begin{bmatrix} 1 \\ -1 \\ 0 \\ 0 \end{bmatrix} +
+          s_2\begin{bmatrix} 0 \\ 0 \\ 2 \\ -1 \end{bmatrix} ;\;
+          s_1,s_2 \in \R
+        \right\}
+      \end{aligned}
+    \end{equation}
+    And for $\lambda = 4$:
+    \begin{equation}
+      \begin{aligned}
+        A - 4I 
+        &= \begin{bmatrix}
+          (1-4) & 3 & 0 & 0 \\
+          3 & (1-4) & 0 & 0 \\
+          0 & 0 & (-1-4) & 2 \\
+          0 & 0 & -1 & (-4-4)
+        \end{bmatrix}
+        = \begin{bmatrix}
+          -3 & 3 & 0 & 0 \\
+          3 & -3 & 0 & 0 \\
+          0 & 0 & -5 & 2 \\
+          0 & 0 & -1 & -8
+        \end{bmatrix}
+        \\&\sim \begin{bmatrix}
+          1 & -1 & 0 & 0 \\
+          0 &  0 & 1 & 0 \\
+          0 &  0 & 0 & 1 \\
+          0 &  0 & 0 & 0
+        \end{bmatrix}
+        \;\Rightarrow\;
+        \mt{Eigenspace}: \left\{
+          s_1 \begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix};\;
+          s_1 \in \R
+        \right\}
+      \end{aligned}
+    \end{equation}
+    Combining the eigenspaces we obtain the total eigenspace for the matrix:
+    \begin{equation}
+      \mt{Eigenspace} : \left\{
+        s_1 \begin{bmatrix} 0 \\ 0 \\ 1 \\ -1 \end{bmatrix} +
+        s_2 \begin{bmatrix} 1 \\ -1 \\ 0 \\ 0 \end{bmatrix} +
+        s_3 \begin{bmatrix} 0 \\ 0 \\ 2 \\ -1 \end{bmatrix} +
+        s_4 \begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix};\;
+        s_i \in \R
+      \right\}
+    \end{equation}
+    These are 4 linearly independent vectors.
+    Therefore, they span $\R^4$, and the eigenbasis can be expressed as
+    \begin{equation}
+      \mt{Eigenbasis} : \left\{
+        \begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \end{bmatrix},\;
+        \begin{bmatrix} 0 \\ 1 \\ 0 \\ 0 \end{bmatrix},\;
+        \begin{bmatrix} 0 \\ 0 \\ 1 \\ 0 \end{bmatrix},\;
+        \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1 \end{bmatrix}
+      \right\}
+    \end{equation}
+    Since eigenbasis spans $\R^4$, the matrix $A$ is diagonalizable.
+\end{alphabetize}
+
+\newpage
+\problem*[Exercise 5.14]{}
+Suppose that $A$ is a square matrix with characteristic polynomial 
+$p(\lambda) = \lambda^2(\lambda+5)^3(\lambda-7)^5$.
+\begin{alphabetize}
+\item What is the size of $A$?\par
+  The characteristic polynomial has the highest order term $\lambda^{10}$.
+  That can only be possible if there are exactly ten entries on the main diagonal, 
+  hence $A$ is size 10.
+  
+\item Can $A$ be invertible?\par
+  No it cannot. 
+  Zero is an eigenvalue, meaning that $AX = 0$ and $A(2X) = 0$ for some nonzero $X$.
+  Therefore, $A$ is not bijective (multiple values mapped to zero), 
+  and cannot be invertible.
+
+\item What are the possible dimensions for the nullspace of $A$?\par
+  Since $\lambda = 0$ is an eigenvalue (it is a solution to $p(0)=0$),
+  there must be at least one nonzero vector $X$ such that $AX = 0$;
+  i.e, $X$ is in the nullspace.
+  It follows that any scalar multiple of $X$ is also in the nullspace, 
+  and therefore nullspace has \ul{at least dimension 1}.\par
+  By Theorem 5.2 the dimension $d_i$ of the $\lambda_i$-eigenspace is 
+  at most the multiplicity of $\lambda_i$.
+  Since $\lambda = 0$ has multiplicity of $2$, the nullspace (0-eigenspace) 
+  has \ul{at most dimension 2}.\par
+  For this proof to be complete, one would need to show that both nullspace of
+  dimension 1 and 2 are achievable. I will not do so.
+
+\item What can you say about the dimension of the $\lambda=7$ eigenspace?\par
+  Since $\lambda = 7$ is an eigenvalue (it is a solution to $p(7)=0$),
+  there must be at least one nonzero vector $X$ such that $AX = 7X$;
+  i.e, $X$ is in the eigenspace.
+  It follows that any scalar multiple of $X$ is also in the eigenspace, 
+  and therefore the eigenspace has \ul{at least dimension 1}.\par
+  By Theorem 5.2 the dimension $d_i$ of the $\lambda_i$-eigenspace is 
+  at most the multiplicity of $\lambda_i$.
+  Since $\lambda = 7$ has multiplicity of $5$, the $\lambda=7$ eigenspace)
+  has \ul{at most dimension 7}.\par
+  For this proof to be complete, one would need to show that eigenspaces of
+  dimension 1 through 7 are achievable. I will not do so.
+\end{alphabetize}
+
+\newpage
+\problem*[Exercise 5.29]{}
+For the following matrices, find (if possible) an invertible matrix $Q$ 
+and a diagonal matrix $D$ such that $A = QDQ^{-1}$. 
+\begin{alphabetize}
+  \skipto{b} \item $
+  A =
+  \begin{bmatrix}
+    1 & 2 & 0 \\
+    -3 & 2 & 3 \\
+    -1 & 2 & 2
+  \end{bmatrix},\;
+  p_A(\lambda) = (\lambda-1)(\lambda-2)^2
+  $\par
+  \textbf{Solution.}
+  First, we shall consider the eigenvalues which are solutions to $p_A(\lambda) = 0$.
+  For the eigenvalues $\lambda$ we will solve $(A - \lambda I)X = 0$ to obtain the 
+  eigenbasis.
+  \begin{equation}
+    \begin{aligned}
+      &[\lambda = 1]: 
+      &&A - \lambda I = \begin{bmatrix}
+         0 & 2 & 0 \\
+        -3 & 1 & 3 \\
+        -1 & 2 & 1 
+      \end{bmatrix}\sim\begin{bmatrix}
+        -1 &  2 & 1 \\
+         0 &  2 & 0 \\
+         0 & -5 & 0
+      \end{bmatrix} 
+      &\sim\begin{bmatrix}
+        1 & 0 & -1 \\
+        0 & 1 & 0 \\
+        0 & 0 & 0 
+      \end{bmatrix}
+      \\
+      &[\lambda = 2]: 
+      &&A - \lambda I = \begin{bmatrix}
+        -1 & 2 & 0 \\
+        -3 & 0 & 3 \\
+        -1 & 2 & 0 
+      \end{bmatrix}\sim\begin{bmatrix}
+        1 & -2 & 0 \\
+        0 & -6 & 3 \\
+        0 &  0 & 0
+      \end{bmatrix} 
+      &\sim\begin{bmatrix}
+        1 & 0 & 0 \\
+        0 & 2 & -1 \\
+        0 & 0 & 0 
+      \end{bmatrix}
+    \end{aligned}
+  \end{equation}
+  The eigenspace is then described as follows:
+  \begin{equation}
+    \left\{
+      s_1 \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} +
+      s_2 \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix};\;
+      s_1,s_2 \in \R
+    \right\}
+  \end{equation}
+  Note that the vectors are independent and therefore describe the eigenbasis.
+  This eigenbasis does not span $\R^3$, and therefore this matrix is not diagonalizable,
+  and cannot be expressed as $QDQ^{-1}$.
+
+  \skipto{d} \item 
+  $ A = \begin{bmatrix}
+    -7 & 3 \\
+    -18 & 8 \end{bmatrix}
+  $\par
+  \textbf{Solution.}
+  First, we shall consider the eigenvalues which are solutions to $p_A(\lambda) = 0$
+  \begin{equation}
+    p_A(\lambda) = \begin{vmatrix} 
+      -7-\lambda & 3 \\
+      -18 & 8-\lambda
+    \end{vmatrix}
+    = (-7-\lambda)(8-\lambda)+18\cdot3
+    = \lambda^2 - \lambda - 2
+    = (\lambda - 2)(\lambda + 1)
+  \end{equation}
+  For the eigenvalues $\lambda$ we will solve $(A - \lambda I)X = 0$ to obtain the 
+  eigenbasis.
+  \begin{equation}
+    \begin{aligned}
+      &[\lambda = -1]: 
+      &&A - \lambda I = 
+      \begin{bmatrix} -6 & 3 \\ -18 & 9 \end{bmatrix}
+      &\sim
+      \begin{bmatrix} 2 & -1 \\ 0 & 0 \end{bmatrix} 
+      \\
+      &[\lambda = 2]: 
+      &&A - \lambda I = 
+      \begin{bmatrix} -9 & 3 \\ -18 & 6 \end{bmatrix}
+      &\sim
+      \begin{bmatrix} 3 & -1 \\ 0 & 0 \end{bmatrix} 
+    \end{aligned}
+  \end{equation}
+  The eigenspace is then described as follows:
+  \begin{equation}
+    \left\{
+      s_1 \begin{bmatrix} 1 \\ 2  \end{bmatrix} +
+      s_2 \begin{bmatrix} 1 \\ 3  \end{bmatrix} +
+      s_1,s_2 \in \R
+    \right\}
+  \end{equation}
+  Note that the vectors are independent and therefore describe the eigenbasis.
+  We will now consider 
+  \begin{itemize}
+    \item The diagonal matrix constructed from the eigenvalues   
+      $D = \begin{bmatrix} -1 & 0 \\ 0 & 2 \end{bmatrix}$.
+    \item The invertible matrix constructed from the eigenbasis
+      $Q = \begin{bmatrix} 1 & 1 \\ 2 & 3 \end{bmatrix}$.
+    \item The inverse
+      $Q^{-1} = \begin{bmatrix} 3 & -1 \\ -2 & 1 \end{bmatrix}$.
+  \end{itemize}
+  To prove that we have indeed found the proper vectors, we shall multiply them:
+  \begin{equation}
+    QDQ^{-1} = 
+    \begin{bmatrix} 1 & 1 \\ 2 & 3 \end{bmatrix}
+    \begin{bmatrix} -1 & 0 \\ 0 & 2 \end{bmatrix}
+    \begin{bmatrix} 3 & -1 \\ -2 & 1 \end{bmatrix}
+    = 
+    \begin{bmatrix} -1 & 2 \\ -2 & 6 \end{bmatrix}
+    \begin{bmatrix} 3 & -1 \\ -2 & 1 \end{bmatrix}
+    = 
+    \begin{bmatrix} -7 & 3 \\ -18 & 8 \end{bmatrix}
+  \end{equation}
+\end{alphabetize}
+
+\newpage
+\problem*[Exercise 5.39]{}
+\begin{alphabetize}
+\item Suppose that $A$ and $B$ are $n \times n$ matrices such that $A = QBQ^{-1}$ 
+  for some invertible matrix $Q$.
+  Prove that $A$ and $B$ have the same characteristic polynomials.\par
+  \textbf{Solution.}
+  We will try obtain the relation $\det(A - \lambda I) = \det(B - \lambda I)$ 
+  from the defining $A = QBQ^{-1}$. 
+  We can start by establishing a clear symmetry:
+  \begin{equation}\label{eq:symmetry}
+    \begin{aligned}
+      A &= QBQ^{-1} \\
+      AQ &= QB
+    \end{aligned}
+  \end{equation}
+  Now, we can introduce the $\lambda I$ term, multiplied by the common $Q$:
+  \begin{equation}
+    \begin{aligned}
+      AQ &= QB \\
+      AQ - \lambda Q &= QB - \lambda Q \\
+      AQ - (\lambda I)Q &= QB - Q(\lambda I) \\
+      (A - \lambda I)Q &= Q(B - \lambda I)
+    \end{aligned}
+  \end{equation}
+  Now, we will leverage the fact that in general $\det(AB) = \det(A)\det(B)$
+  \begin{equation}
+    \begin{aligned}
+      (A - \lambda I)Q &= Q(B - \lambda I) \\
+      \det\bigl((A - \lambda I)Q\bigr) &= \det\bigl(Q(B - \lambda I)\bigr) \\
+      \det(A - \lambda I)\det(Q) &= \det(Q)\det(B - \lambda I) \\
+      \det(A - \lambda I) &= \det(B - \lambda I) \\
+      p_A(\lambda) &= p_B(\lambda)
+    \end{aligned}
+  \end{equation}
+  Note that we could divide both sides of the equation by $\det(Q)$ because 
+  $Q$ is invertible and therefore $\det(Q) \neq 0$.
+
+\item Suppose that $X$ is an eigenvector for $B$.
+  Show that $QX$ is an eigenvector for $A$.\par
+  \textbf{Solution.} For this proof we will use the fact that $QB=AQ$ and that 
+  matrix multiplication is associative. $X$ is an eigenvector for $B$, therefore
+  \begin{equation}
+    \begin{aligned}
+      BX &= \lambda X \\
+      QBX &= \lambda QX \\
+      AQX &= \lambda QX
+    \end{aligned}
+  \end{equation}
+\end{alphabetize}
+
+\newpage
+\problem*[Exercise 5.46]{}
+Find all eigenvalues for the following matrix $A$:
+\begin{equation}
+  A = \begin{bmatrix}
+    2 & 3 & 6 \\
+    6 & 2 & -3 \\
+    3 & -6 & 2
+  \end{bmatrix}
+\end{equation}
+It might help to know that $-7$ is one eigenvalue.\par
+\textbf{Solution.}
+Eigenvalues can be found as a solution to the characteristic polynomial:
+\begin{equation}
+  \begin{aligned}
+    p(\lambda) &= \begin{vmatrix}
+      2-\lambda & 3 & 6 \\
+      6 & 2-\lambda & -3 \\
+      3 & -6 & 2-\lambda 
+    \end{vmatrix}
+    \\&=
+    (2-\lambda)\bigl((2-\lambda)^2-18\bigr)
+    +3\bigl(-9-6(2-\lambda)\bigr)
+    +6\bigl(-36-3(2-\lambda)\bigr)
+    \\&=
+    (2-\lambda)(\lambda^2-4\lambda-14)
+    +3\bigl(-81-12(2-\lambda)\bigr)
+    \\&=
+    2\lambda^2-8\lambda-28
+    -\lambda^3+4\lambda^2+14\lambda
+    -243-72+36\lambda
+    \\&=
+    -\lambda^3 + 6\lambda^2 + 42\lambda - 343
+    \\&=
+    -(\lambda^3 - 6\lambda^2 - 42\lambda + 343)
+    \\&=
+    -(\lambda+7)(\lambda^2 - 13\lambda + 49)
+  \end{aligned}
+\end{equation}
+We can further solve this using the quadratic formula: 
+$\lambda = \frac{13 \pm \sqrt{13^2 - 4\cdot49}}{2} = \frac{13 \pm \sqrt{-27}}{2}$.
+The eigenvalues are then 
+$\lambda = -7$, $\lambda = \frac{13 + i\sqrt{27}}{2}$, 
+and $\lambda = \frac{13 - i\sqrt{27}}{2}$.
+\end{document}
+

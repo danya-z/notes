@@ -1,0 +1,594 @@
+\documentclass{problemset}
+
+\title{MA351. Homework 6}
+\author{Danya Zh}
+\date{\today}
+
+\usepackage{arydshln}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+
+\newenvironment{amatrix}[1]{%
+  \left(
+    \begin{array}{@{}*{#1}{c}|c@{}}
+}{
+    \end{array}
+  \right)
+}
+
+\begin{document}
+\problem*[T/F 3.3]{}
+It is impossible for a linear transformation from $R^2$ into $R^2$ to transform a
+parallelogram onto a square.
+
+\textbf{Solution (False).}
+We can imagine a "skewed" parallelogram being "straightened out" 
+with a proper linear transform as shown in the following figure:
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>=Stealth]
+    % Original parallelogram on the left
+    \begin{scope}[shift={(0,0)}]
+      % The parallelogram (pre-transform)
+      \filldraw[fill=red!20,draw=red,thick,opacity=0.7] 
+        (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+
+      % Light grid
+      \draw[step=1cm,blue,very thin] (-0.5,-0.5) grid (3.5,2.5);
+
+      % Axes
+      \draw[->,thick] (-0.3,0) -- (3,0) node[right] {$x$};
+      \draw[->,thick] (0,-0.3) -- (0,2) node[above] {$y$};
+
+      % Unit vectors
+      \draw[blue,->,thick] (0,0) -- (1,0) node[below] {$\hat{x}$};
+      \draw[blue,->,thick] (0,0) -- (0,1) node[left] {$\hat{y}$};
+    \end{scope}
+    
+    % Arrow between spaces
+    \draw[->,ultra thick,red!70!black] (3.5+0.25,1) -- node[above] {$T$} (5-0.25,1);
+    
+    % Transformed unit square on the right
+    \begin{scope}[shift={(6.5,0)}]
+      % Parallelogram transformed
+      \filldraw[fill=red!20,draw=red,thick,opacity=0.7] 
+        (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+
+      % Axes
+      \draw[->,thick] (-0.3,0) -- (3,0) node[right] {$x'$};
+      \draw[->,thick] (0,-0.3) -- (0,2) node[above] {$y'$};
+
+      % Unit vectors (post-transform)
+      \draw[blue,->,thick] (0,0) -- (1,0) node[below] {$\hat{x}$};
+      \draw[blue,->,thick] (0,0) -- (-1,1) node[left] {$\hat{y}$};
+      \begin{scope}
+        \clip (-0.5,-0.5) rectangle (3.5,2.5);
+        % Apply transformation T = [1, -1; 0, 1]
+        % cm format is {a, b, c, d, (shift)} where new point = (ax+cy, bx+dy)
+        \draw[step=1cm,blue!50,thin,transform canvas={cm={1,0,-1,1,(0,0)}}] 
+          (-0.5,-0.5) grid (3.5,2.5);
+      \end{scope}
+    \end{scope}
+  \end{tikzpicture}
+\end{figure}
+
+Here, the parallelogram $\{(0,0), (1, 0), (2,1), (1,1)\}$ can be transformed 
+into a square by a linear skew operation that moves 
+$\hat{y}$ to $(-1,1)$: $A = \begin{bmatrix} 1 & -1 \\ 0 & 1 \end{bmatrix}$.\par
+Transforming every point of the parallelogram we get 
+the square $\{(0,0), (1, 0), (1,1), (0,1)\}$.
+\qed
+
+
+\problem*[T/F 3.4]{}
+It is impossible for a linear transformation from R2 into R2 to transform a
+parallelogram onto a line segment.
+
+\textbf{Solution (False).}
+We can imagine a parallelogram being flattened
+with a proper linear transform as shown in the following figure:\par
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[>=Stealth]
+    % Original parallelogram on the left
+    \begin{scope}[shift={(0,0)}]
+      % The parallelogram (pre-transform)
+      \filldraw[fill=red!20,draw=red,thick,opacity=0.7] 
+        (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+
+      % Light grid
+      \draw[step=1cm,blue,very thin] (-0.5,-0.5) grid (3.5,2.5);
+
+      % Axes
+      \draw[->,thick] (-0.3,0) -- (3,0) node[right] {$x$};
+      \draw[->,thick] (0,-0.3) -- (0,2) node[above] {$y$};
+
+      % Unit vectors
+      \draw[blue,->,thick] (0,0) -- (1,0) node[below] {$\hat{x}$};
+      \draw[blue,->,thick] (0,0) -- (0,1) node[left] {$\hat{y}$};
+    \end{scope}
+    
+    \draw[->,ultra thick,red!70!black] (3.5+0.25,1) -- node[above] {$T$} (5-0.25,1);
+    
+    % Semi-squished state
+    \begin{scope}[shift={(5.5,0)}]
+      % Parallelogram transformed
+      \filldraw[fill=red!20,draw=red,thick,opacity=0.7] 
+        (0,0) -- (1,0) -- (2,0.5) -- (1,0.5) -- cycle;
+
+      % Axes
+      \draw[->,thick] (-0.3,0) -- (3,0) node[right] {$x'$};
+      \draw[->,thick] (0,-0.3) -- (0,2) node[above] {$y'$};
+
+      % Unit vectors (post-transform)
+      \draw[blue,->,thick] (0,0) -- (1,0) node[below] {$\hat{x}$};
+      \draw[blue,->,thick] (0,0) -- (0,0.5) node[left] {$\hat{y}$};
+
+      % Light grid (post-transform)
+      \draw[xstep=1cm,ystep=.5cm,blue,very thin] (-0.5,-0.499) grid (3.5,2.499);
+    \end{scope}
+
+    \draw[->,ultra thick,red!70!black] (9+0.25,1) -- node[above] {$T$} (10.5-0.25,1);
+    
+    % Squished state
+    \begin{scope}[shift={(11,0)}]
+      % Axes
+      \draw[->,thick] (-0.3,0) -- (3,0) node[right] {$x''$};
+      \draw[->,thick] (0,-0.3) -- (0,2) node[above] {$y''$};
+
+      % Parallelogram transformed
+      \draw[draw=red,very thick] (0,0) -- (2,0);
+
+      % Unit vectors (post-transform)
+      \draw[blue,->,thick] (0,0) -- (1,0) node[below] {$\hat{x}$};
+      \filldraw[blue] (0,0) circle (2pt) node[above left] {$\hat{y}$};
+
+      % Light grid (post-transform)
+      \draw[xstep=1cm,ystep=0cm,blue,very thin] (-0.5,-0.5) grid (3.5,2.5);
+    \end{scope}
+  \end{tikzpicture}
+\end{figure}
+Here, the parallelogram $\{(0,0), (1, 0), (2,1), (1,1)\}$ can be transformed 
+into a line segment by a linear operation that moves $\hat{y}$ to $(0,0)$:
+$ A = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$.\par
+Transforming every point of the parallelogram to $\{(0,0), (1, 0), (2,0), (1,0)\}$,
+or the equivalent line segment $\{(0,0),(0,2)\}$.
+\qed
+
+
+\problem*[Ex. 3.9]{}
+Describe geometrically the effect of the transformation of $\R^3 \to \R^3$,
+defined by multiplication by the following matrices.
+\begin{alphabetize}
+\item $R_\psi^x = \begin{bmatrix}
+    1 & 0 & 0 \\
+    0 & \cos\psi & -\sin\psi \\
+    0 & \sin\psi & \cos\psi
+  \end{bmatrix}$ \par
+  \textbf{Solution.}
+  This transform 
+  moves $\hat{y}$ to $[0,\cos\psi,\sin\psi]$
+  and $\hat{z}$ to $[0,-\sin\psi,\cos\psi]$, 
+  effectively rotating the unit vectors about $x$-axis:
+  \begin{equation*}
+    \begin{aligned}
+    \hat{y} 
+    &= [0, \cos\psi, \sin\psi]_{\substack{\text{cartesian}}}
+    &&\xRightarrow{[x,y,z]\to[x,r,\theta]}
+    &&= [0, 1, \psi]_{\substack{\text{cylindrical}}}
+    \\ 
+    \hat{z} 
+    &= [0, -\sin\psi, \cos\psi]_{\substack{\text{cartesian}}}
+    &&\xRightarrow{[x,y,z]\to[x,r,\theta]}
+    &&= [0, 1, \frac{\pi}{2} + \psi]_{\substack{\text{cylindrical}}}
+    \end{aligned}
+  \end{equation*}
+  Even visually plotting transformed $\hat{y}$ and $\hat{z}$ on the 
+  $zy$ plane we observe rotation about $x$:\par
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth]
+      % Light grid
+      \draw[step=1cm,gray,very thin] (-2.5,-1.5) grid (2.5,2.5);
+      \fill (0,0) circle (2pt);
+      
+      % Unit circle
+      \draw[black!30] (0,0) circle (1cm);
+      
+      % Rotated unit vectors and angles
+      \def\p{30}
+      \draw[double] (0.5,0) arc (0:\p:0.5) node[midway,right] {$\substack{\psi}$};
+      \draw[double] (0,0.5) arc (90:\p+90:0.5) node[midway,above] {$\substack{\psi}$};
+      \draw[blue,->,thick] (0,0) -- ({cos(\p)},{sin(\p)}) node[above right] {$\hat{y}$};
+      \draw[blue,->,thick] (0,0) -- ({-sin(\p)},{cos(\p)}) node[above left] {$\hat{z}$};
+
+      % Axes
+      \node at (-1.5, 1.5) {$\odot\,x'$};
+      \draw[->,thick] (-2,0) -- (2,0) node[right] {$y'$};
+      \draw[->,thick] (0,-1.25) -- (0,2) node[above] {$z'$};
+    \end{tikzpicture}
+  \end{figure}
+  Since $R_\psi^x$ rotates $\hat{x}$, $\hat{y}$, and $\hat{z}$ about $x$-axis, 
+  \textbf{and} any vector in $\R^3$ is a linear sum of $\hat{x}$, $\hat{y}$, and $\hat{z}$, 
+  we conclude that
+  \ul{$R_\psi^x$ rotates $\R^3$ in accordance to the right-hand-rule about $x$-axis}.
+  
+\item $R_\psi^y = \begin{bmatrix}
+    \cos\psi & 0 & -\sin\psi \\
+    0 & 1 & 0 \\
+    \sin\psi & 0 & \cos\psi
+  \end{bmatrix}$\par
+  \textbf{Solution.}
+  Similarly to part (a), this transform
+  moves $\hat{x}$ to $[\cos\psi, 0, -\sin\psi]$
+  and $\hat{z}$ to $[\sin\psi, 0, \cos\psi]$.
+  Visually we confirm that this effectively rotates unit vectors about $x$-axis:\par
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth]
+      % Light grid
+      \draw[step=1cm,gray,very thin] (-2.5,-1.5) grid (2.5,2.5);
+      \fill (0,0) circle (2pt);
+      
+      % Unit circle
+      \draw[black!30] (0,0) circle (1cm);
+      
+      % Rotated unit vectors and angles
+      \def\p{-30}
+      \draw[double] (0.5,0) arc (0:\p:0.5) node[midway,right] {$\substack{\psi}$};
+      \draw[double] (0,0.5) arc (90:\p+90:0.5) node[midway,above] {$\substack{\psi}$};
+      \draw[blue,->,thick] (0,0) -- ({cos(\p)},{sin(\p)}) node[above right] {$\hat{x}$};
+      \draw[blue,->,thick] (0,0) -- ({-sin(\p)},{cos(\p)}) node[above left] {$\hat{z}$};
+
+      % Axes
+      \node at (-1.5, 1.5) {$\otimes\,y'$};
+      \draw[->,thick] (-2,0) -- (2,0) node[right] {$x'$};
+      \draw[->,thick] (0,-1.25) -- (0,2) node[above] {$z'$};
+    \end{tikzpicture}
+  \end{figure}
+  Since $R_\psi^y$ rotates $\hat{x}$, $\hat{y}$, and $\hat{z}$ about $y$-axis, 
+  \textbf{and} any vector in $\R^3$ is a linear sum of $\hat{x}$, $\hat{y}$, and $\hat{z}$, 
+  we conclude that 
+  \ul{$R_\psi^y$ rotates $\R^3$ in accordance to the right-hand-rule about $y$-axis}.
+
+\item $R_\psi^z = \begin{bmatrix}
+    \cos\psi & -\sin\psi & 0 \\
+    \sin\psi & \cos\psi & 0 \\
+    0 & 0 & 1 
+  \end{bmatrix}$\par
+  \textbf{Solution.}
+  Similarly to part (a), this transform
+  moves $\hat{x}$ to $[\cos\psi, -\sin\psi, 0]$
+  and $\hat{y}$ to $[-\sin\psi, \cos\psi, 0]$.
+  Visually we confirm that this effectively rotates unit vectors about $z$-axis:\par
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[>=Stealth]
+      % Light grid
+      \draw[step=1cm,gray,very thin] (-2.5,-1.5) grid (2.5,2.5);
+      \fill (0,0) circle (2pt);
+      
+      % Unit circle
+      \draw[black!30] (0,0) circle (1cm);
+      
+      % Rotated unit vectors and angles
+      \def\p{30}
+      \draw[double] (0.5,0) arc (0:\p:0.5) node[midway,right] {$\substack{\psi}$};
+      \draw[double] (0,0.5) arc (90:\p+90:0.5) node[midway,above] {$\substack{\psi}$};
+      \draw[blue,->,thick] (0,0) -- ({cos(\p)},{sin(\p)}) node[above right] {$\hat{x}$};
+      \draw[blue,->,thick] (0,0) -- ({-sin(\p)},{cos(\p)}) node[above left] {$\hat{y}$};
+
+      % Axes
+      \node at (-1.5, 1.5) {$\odot\,z'$};
+      \draw[->,thick] (-2,0) -- (2,0) node[right] {$x'$};
+      \draw[->,thick] (0,-1.25) -- (0,2) node[above] {$y'$};
+    \end{tikzpicture}
+  \end{figure}
+  Since $R_\psi^z$ rotates $\hat{x}$, $\hat{y}$, and $\hat{z}$ about $z$-axis, 
+  \textbf{and} any vector in $\R^3$ is a linear sum of $\hat{x}$, $\hat{y}$, and $\hat{z}$, 
+  we conclude that 
+  \ul{$R_\psi^z$ rotates $\R^3$ in accordance to the right-hand-rule about $z$-axis.}
+\end{alphabetize}
+
+
+\problem*[Ex. 3.15]{(a,b,d)}
+Prove that each of the transformations (a)–(f) is linear and find a matrix $A$
+such that $T(X) = AX$.
+\begin{alphabetize}
+\skipto{a}
+\item $T \colon \R^3 \to \R^2, T([x,y,z]^t) = [2x + 3y -7z, 0]^t$\par
+  \textbf{Solution.} The transformation $T$ is linear iff $T$ is additive:
+  \begin{equation*}
+    \begin{aligned}
+      T([x_1,y_1,z_1]^t + [x_2,y_2,z_2]^t) 
+      &= [2(x_1+x_2) + 3(y_1+y_2) - 7(z_1+z_2), 0]^t
+      \\&= [2x_1 + 3y_1 - 7z_1, 0]^t + [2x_2 + 3y_2 - 7z_2, 0]^t
+      \\&= T([x_1,y_1,z_1]^t) + T([x_2,y_2,z_2]^t) 
+    \end{aligned}
+  \end{equation*}
+  And $T$ is scalar:
+  \begin{equation*}
+    \begin{aligned}
+      T(c[x,y,z]^t)
+      &= [2(cx) + 3(cy) - 7(cz), 0]^t
+      \\&= c[2x + 3y - 7z, 0]^t
+      \\&= cT([x,y,z]^t)
+    \end{aligned}
+  \end{equation*}
+  The transformation is linear 
+  since both the additive and scalar properties are satisfied.
+  The matrix can be found as
+  \begin{equation*}
+    T([x,y,z]^t) = 
+    \begin{bmatrix} 2x + 3y -7z \\ 0 \end{bmatrix}
+    =
+    x \begin{bmatrix} 2 \\ 0 \end{bmatrix} +
+    y \begin{bmatrix} 3 \\ 0 \end{bmatrix} +
+    z \begin{bmatrix} -7 \\ 0 \end{bmatrix}
+    =
+    \begin{bmatrix}
+      2 & 3 & -7 \\
+      0 & 0 & 0
+    \end{bmatrix}
+    \begin{bmatrix} x \\ y \\ z \end{bmatrix}
+  \end{equation*}
+
+\skipto{b}
+\item $T \colon \R^2 \to \R^3, T([x,y]^t) = [x + y, x - y, x + 2y]^t$ \par
+  \textbf{Solution.} The transformation $T$ is linear iff $T$ is additive:
+  \begin{equation*}
+    \begin{aligned}
+      T([x_1,y_1]^t + [x_2,y_2]^t) 
+      &= 
+      \begin{bmatrix}
+        (x_1+x_2) + (y_1+y_2) \\ (x_1+x_2) - (y_1+y_2) \\ (x_1+x_2) + 2(y_1+y_2)
+      \end{bmatrix}
+      \\&=
+      \begin{bmatrix} x_1 + y_1 \\ x_1 - y_1 \\ x_1 + 2y_1 \end{bmatrix} +
+      \begin{bmatrix} x_2 + y_2 \\ x_2 - y_2 \\ x_2 + 2y_2 \end{bmatrix}
+      \\&= T([x_1,y_1]^t) + T([x_2,y_2]^t) 
+    \end{aligned}
+  \end{equation*}
+  And $T$ is scalar:
+  \begin{equation*}
+    T(c[x,y,z]^t)
+    = \begin{bmatrix} c(x + y) \\ c(x - y) \\ c(x + 2y) \end{bmatrix}
+    = c\begin{bmatrix} x + y \\ x - y \\ x + 2y \end{bmatrix}
+    = cT([x,y,z]^t)
+  \end{equation*}
+  The transformation is linear 
+  since both the additive and scalar properties are satisfied.
+  The matrix can be found as
+  \begin{equation*}
+    T([x,y,z]^t)
+    = \begin{bmatrix} x + y \\ x - y \\ x + 2y\end{bmatrix}
+    = x \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} + y \begin{bmatrix} 1 \\ -1 \\ 2 \end{bmatrix}
+    =
+    \begin{bmatrix}
+      1 & 1  \\
+      1 & -1 \\
+      1 & 2
+    \end{bmatrix}
+    \begin{bmatrix} x \\ y \end{bmatrix}
+  \end{equation*}
+
+\skipto{d}
+\item $T \colon \R^5 \to \R^3, T([x_1, x_2, x_3, x_4, x_5]^t) = [x_1, x_2, x_3]^t$\par
+  \textbf{Solution.} The transformation $T$ is linear iff $T$ is additive:
+  \begin{equation*}
+    \begin{aligned}
+      T([x_1,x_2,x_3,x_4,x_5]^t + [y_1,y_2,y_3,y_4,y_5]^t) 
+      &= [(x_1+y_1), (x_2+y_2), (x_3+y_3)]^t
+      \\&= [x_1, x_2, x_3]^t + [y_1, y_2, y_3]^t
+      \\&= T([x_1,x_2,x_3,x_4,x_5]^t) + T([y_1,y_2,y_3,y_4,y_5]^t) 
+    \end{aligned}
+  \end{equation*}
+  And $T$ is scalar:
+  \begin{equation*}
+    \begin{aligned}
+      T(c[x_1,x_2,x_3,x_4,x_5]^t)
+      &= [cx_1,cx_2,cx_3]^t
+      \\&= c[x_1, x_2, x_3]^t
+      \\&= cT([x_1,x_2,x_3,x_4,x_5]^t)
+    \end{aligned}
+  \end{equation*}
+  The transformation is linear 
+  since both the additive and scalar properties are satisfied.
+  The matrix can be found as
+  \begin{equation*}
+    \begin{aligned}
+      T([x_1,x_2,x_3,x_4,x_5]^t) 
+      = [x_1, x_2, x_3]
+      &=
+      x_1 \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} +
+      x_2 \begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix} +
+      x_3 \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} +
+      x_4 \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} +
+      x_5 \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}
+    \\&=
+      \begin{bmatrix}
+        1 & 0 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0
+      \end{bmatrix}
+      \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5 \end{bmatrix}
+    \end{aligned}
+  \end{equation*}
+\end{alphabetize}
+
+
+\problem*[T/F 3.15]{}
+Assume that $A$ and $B$ are matrices such that $AB$ is defined and 
+$B$ has a column that has all its entries equal to zero. 
+Then one of the columns of $AB$ also has all its entries equal to zero.
+
+\textbf{Solution (True).}
+The product $AB$ can be expressed as
+\begin{equation*}
+  AB = 
+  T_A \begin{bmatrix} b_{1,1} \\ b_{2,1} \\ \vdots \\ b_{n,1} \end{bmatrix}
+  + T_A \begin{bmatrix} b_{1,2} \\ b_{2,2} \\ \vdots \\ b_{n,2} \end{bmatrix}
+  + \dots
+  + T_A \begin{bmatrix} b_{1,m} \\ b_{2,m} \\ \vdots \\ b_{n,m} \end{bmatrix}
+\end{equation*}
+If some column of $B$ is all zeros, then one of the terms is all zeros:
+\begin{equation*}
+    AB = 
+    T_A \begin{bmatrix} b_{1,1} \\ b_{2,1} \\ \vdots \\ b_{n,1} \end{bmatrix}
+    + T_A \begin{bmatrix} b_{1,2} \\ b_{2,2} \\ \vdots \\ b_{n,2} \end{bmatrix}
+    + \dots
+    + T_A \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}
+    + \dots
+    + T_A \begin{bmatrix} b_{1,m} \\ b_{2,m} \\ \vdots \\ b_{n,m} \end{bmatrix}
+\end{equation*}
+With every term constituting a column, 
+$T_A[0,\dots,0]^t$ constitutes the column of zeros to $AB$.
+\qed
+
+\problem*[T/F 3.20]{}
+Suppose that matrices $A$ and $B$ satisfy $AB = 0$. Then either $A = 0$ or $B = 0$.
+
+\textbf{Solution (False).}
+An elementary example of $A,B \neq 0$ would be the following:
+\begin{equation*}
+  \begin{bmatrix} 0 & 1 \end{bmatrix}
+  \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+  =
+  \begin{bmatrix} 0 \cdot 1 + 1 \cdot 0 \end{bmatrix}
+  =
+  \begin{bmatrix} 0 \end{bmatrix}
+\end{equation*}
+\qed
+
+\problem*[Ex. 3.30]{}
+Let 
+$A = \begin{bmatrix} 1 & 2 \\ 2 & 2 \end{bmatrix}$,
+$B = \begin{bmatrix} 2 & 3 \\ 0 & -1 \end{bmatrix}$, and
+$C = \begin{bmatrix} 1 & 2 & 0 \\ 2 & 3 & -1 \end{bmatrix}$.
+\begin{alphabetize}
+\item Explicitly write the following matrices, where $U$ is $4 \times 4$ and $V$ is $4 \times 5$:
+  \begin{equation*}
+    U = \begin{bmatrix} I & A \\ B & 0 \end{bmatrix}
+    ,\quad
+    V = \begin{bmatrix} A & 0 \\ B & C \end{bmatrix}
+  \end{equation*}\par
+  \textbf{Solution.} $I$ being the identity and $C$ being the matrix from 3.36.a:
+  \begin{equation*}
+    U = 
+    \left[
+      \begin{array}{cc;{2pt/1pt}cc}
+        1 & 0 & 1 & 2 \\
+        0 & 1 & 2 & 2 \\
+        \hdashline[2pt/1pt]
+        2 &  3 & 0 & 0 \\
+        0 & -1 & 0 & 0
+    \end{array}
+    \right]
+    ,\quad
+    V = 
+    \left[
+      \begin{array}{cc;{2pt/1pt}ccc}
+        1 & 2 & 0 & 0 & 0 \\
+        2 & 2 & 0 & 0 & 0 \\
+        \hdashline[2pt/1pt]
+        2 & 3  & 1 & 2 & 0 \\
+        0 & -1 & 2 & 3 & -1
+    \end{array}
+    \right]
+  \end{equation*}
+
+\item Compute $UV$. \par
+  \textbf{Solution.} Easier to do this by multiplying the partitioned parts first:
+  \begin{equation*}
+    \begin{aligned}
+      UV &= 
+      \begin{bmatrix} I & A \\ B & 0 \end{bmatrix}
+      \begin{bmatrix} A & 0 \\ B & C \end{bmatrix}
+      \\&= 
+      \begin{bmatrix} 
+        IA + AB & I0 + AC \\ 
+        BA + 0C & B0 +0C
+      \end{bmatrix}
+      \\&=
+      \left[
+        \begin{array}{cc;{2pt/1pt}ccc}
+          1+2 & 2+1 & 5 & 8  & -2 \\
+          2+4 & 2+4 & 6 & 10 & -2 \\
+          \hdashline[2pt/1pt]
+          8  & 10 & 0 & 0 & 0 \\
+          -2 & -2 & 0 & 0 & 0
+        \end{array}
+      \right]
+      \\&=
+      \begin{bmatrix}
+        3 & 3 & 5 & 8 & -2 \\
+        6 & 6 & 6 & 10 & -2 \\
+        8 & 10 & 0 & 0 & 0 \\
+        -2 & -2 & 0 & 0 & 0
+      \end{bmatrix}
+    \end{aligned}
+  \end{equation*}
+\end{alphabetize}
+
+\problem*[Ex. 3.38]{}
+Define a transformation $T^*\colon \R^2 \to \R^2$ by the following rule:
+$T^*(X)$ is the result of first rotating $X$ counterclockwise about the origin
+by $\frac{\pi}{4}$ radian, then multiplying by
+\begin{equation*}
+  A = \begin{bmatrix} 2 & 0 \\ 0 & 1 \end{bmatrix}
+\end{equation*}
+and, finally, rotating the result by $\frac{\pi}{4}$.
+
+\textbf{Solution.}
+Let's denote the transformation that rotates $X$ 
+counterclockwise by $\pi/4$ as $R$.
+Then the desired transformation can be expressed as
+\begin{equation*}
+  T^* = R \circ T_A \circ R = R \cdot T_A \cdot R
+\end{equation*}
+Hence, we can find it as the product
+\begin{equation*}
+\begin{aligned}
+  T^* &=
+  \begin{bmatrix}
+    \cos(\pi/4) & -\sin(\pi/4) \\
+    \sin(\pi/4) & \cos(\pi/4) \\
+  \end{bmatrix}
+  \begin{bmatrix}
+    2 & 0 \\
+    0 & 1
+  \end{bmatrix}
+  \begin{bmatrix}
+    \cos(\pi/4) & -\sin(\pi/4) \\
+    \sin(\pi/4) & \cos(\pi/4) \\
+  \end{bmatrix}
+      \\&=
+  \begin{bmatrix}
+    \sqrt2/2 & -\sqrt2/2 \\
+    \sqrt2/2 & \sqrt2/2 \\
+  \end{bmatrix}
+  \begin{bmatrix}
+    2 & 0 \\
+    0 & 1
+  \end{bmatrix}
+  \begin{bmatrix}
+    \sqrt2/2 & -\sqrt2/2 \\
+    \sqrt2/2 & \sqrt2/2 \\
+  \end{bmatrix}
+      \\&=
+  \begin{bmatrix}
+    \sqrt2/2 & -\sqrt2/2 \\
+    \sqrt2/2 & \sqrt2/2 \\
+  \end{bmatrix}
+  \begin{bmatrix}
+    \sqrt2 & -\sqrt2 \\
+    \sqrt2/2 & \sqrt2/2
+  \end{bmatrix}
+      \\&=
+  \begin{bmatrix}
+    1/2 & -3/2 \\
+    3/2 & -1/2
+  \end{bmatrix}
+\end{aligned}
+\end{equation*}
+\end{document}

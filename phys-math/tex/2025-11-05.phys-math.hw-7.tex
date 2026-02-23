@@ -1,0 +1,681 @@
+\documentclass{problemset}
+\usepackage{physics}
+
+\title{PHYS306. Homework 7}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+
+\problem[6.2.16]{}
+Give all the values of $i^i$.
+
+\textbf{Solution.}
+Let's denote the solution to $i^i$ as a complex number in polar form $re^{i\theta}$.
+Then 
+\begin{equation}
+  \begin{aligned}
+    i^i &= re^{i\theta}
+    \\
+    i^{ii} &= [re^{i\theta}]^i
+    \\
+    i^{-1} &= r^ie^{-\theta}
+    \\
+    -i &= e^{-\theta}e^{i\ln{r}}
+  \end{aligned}
+\end{equation}
+Analysing this geometrically 
+($e^{-\theta}$ is the radial component and $e^{i\ln{r}}$ is the angular component), 
+we can find $r$ and $\theta$ from
+\begin{equation}
+  \begin{cases}
+    e^{-\theta} = 1 \\
+    \ln{r} = \pi/2 + 2\pi n,\; n\in\Z
+  \end{cases}
+  \;\Rightarrow\;
+  \begin{cases}
+    r = e^{\pi/2 + 2\pi n},\; n\in\Z \\
+    \theta = 0 
+  \end{cases}
+\end{equation}
+Hence 
+\begin{equation}
+  \boxed{
+    i^i = e^{\pi/2 + 2\pi n}, \; \forall n\in\Z
+  }
+\end{equation}
+
+\newpage
+\problem[6.2.15]{}
+Write $1 + i$ in polar form and find its cube roots in Cartesian form. 
+Check that their cubes do give the original number.
+
+\textbf{Solution.}
+Let's denote our value $z = 1 + i$. 
+Then, its polar form can be expressed as
+\begin{equation}
+  \begin{cases}
+    r_z = \sqrt{\Re(z)^2 + \Im(z)^2} = \sqrt{1 + 1} = \sqrt{2} \\
+    \theta_z = \arctan(\frac{\Im{z}}{\Re{z}}) = \arctan{1} = \pi/4
+  \end{cases}
+  \;\Rightarrow\;
+  \boxed{z = \sqrt{2}e^{i\pi/4}}
+\end{equation}
+Any cube root of $z$, denoted $c$, must satisfy the equation
+\begin{equation}
+  c^3 = z = \sqrt{2}e^{i\pi/4}
+\end{equation}
+Expressing complex $c$ in its polar form $r e^{i\theta}$ we obtain
+\begin{equation}
+  r^3 e^{i3\theta} = \sqrt{2}e^{i\pi/4}
+\end{equation}
+Both radial and angular components of the equation should match, hence:
+\begin{equation}
+  \begin{cases}
+    r^3 = \sqrt{2} \\
+    3\theta = \pi/4 + 2\pi n, \; n\in\Z
+  \end{cases}
+  \label{eq:cases}
+\end{equation}
+Note how equating the angular components is equivalent to equating 
+the angle values mod $2\pi$, which in turn is equivalent to what we wrote down in (\ref{eq:cases}).
+Now, our solution is 
+\begin{equation}
+  \begin{cases}
+    r = \sqrt[6]{2} \\
+    \theta = \frac{\pi/4 + 2\pi n}{3}, \; n\in\Z
+  \end{cases}
+  \;\xRightarrow{\theta \in [0,2\pi)}\;
+  \begin{cases}
+    r = \sqrt[6]{2} \\
+    \theta \in \left\{ \frac{\pi}{12}, \frac{3\pi}{4}, \frac{17\pi}{12}\right\}
+  \end{cases}
+\end{equation}
+The three distinct solutions $c_1$, $c_2$, and $c_3$ are described by the three angles
+we obtained. Now, we just need to convert the solutions to Cartesian form:
+\begin{equation}
+  \begin{cases}
+    c_1 
+    = \sqrt[6]{2} e^{i\pi/12} 
+    &= \sqrt[6]{2}\cos(\pi/12) + i\sqrt[6]{2}\sin(\pi/12) \\
+    c_2 
+    = \sqrt[6]{2} e^{i9\pi/12} 
+    &= \sqrt[6]{2}\cos(3\pi/4) + i\sqrt[6]{2}\sin(3\pi/4) \\
+    c_3
+    = \sqrt[6]{2} e^{i17\pi/12} 
+    &= \sqrt[6]{2}\cos(17\pi/12) + i\sqrt[6]{2}\sin(17\pi/12) \\
+  \end{cases}
+\end{equation}
+
+To check that the cubes of $c_1$, $c_2$, and $c_3$ are indeed equal $z$,
+let's first calculate some trigonometric identities 
+that are going to help us in the near future.
+The derivation of all of the following can be found in the 
+\hyperref[sec:appendix]{Appendix}:
+\begin{equation}
+  \begin{aligned}
+    \cos(\frac{\pi}{12}) &= \frac{\sqrt{2}(\sqrt{3}+1)}{4}
+    \\
+    \sin(\frac{\pi}{12}) &= \frac{\sqrt{2}(\sqrt{3}-1)}{4}
+  \end{aligned}
+  \qquad
+  \begin{aligned}
+    \cos(\frac{17\pi}{12}) &= \frac{-\sqrt{2}(\sqrt{3}-1)}{4}
+    \\
+    \sin(\frac{17\pi}{12}) &= \frac{-\sqrt{2}(\sqrt{3}+1)}{4}
+  \end{aligned}
+  \qquad
+  \cos(\frac{17\pi}{6}) = -\frac{\sqrt{3}}{2}
+\end{equation}
+
+Now, we can find $c_1^3$ as:\par
+(\textit{Note}: $\alpha$ will denote relevant angles
+to save space and enhance readability)
+\begin{equation}
+  \begin{aligned}
+    c_1^3 
+    &= \left[\sqrt[6]{2}\cos(\frac{\pi}{12}) + i\sqrt[6]{2}\sin(\frac{\pi}{12})\right]^3 
+    \\&= \sqrt{2}\left[\cos(\alpha) + i\sin(\alpha)\right]^3 
+    \\&= \sqrt{2}\left[
+      \cos^3(\alpha) 
+      + 3i\sin(\alpha)\cos^2(\alpha) 
+      - 3\sin^2(\alpha)\cos(\alpha) 
+      - i\sin^3(\alpha)
+    \right]
+    \\&= \sqrt{2}
+    \left[
+      \cos(\alpha)
+      \bigl( \cos^2(\alpha) - 3\sin^2(\alpha) \bigr) + 
+      i\sin(\alpha)
+      \bigl( 3\cos^2(\alpha) - \sin^2(\alpha) \bigr)
+    \right]
+    \\&= \sqrt{2}
+    \left[
+      \cos(\alpha)
+      \bigl(2\cos(2\alpha) - 1\bigr) + 
+      i\sin(\alpha)
+      \bigl(2\cos(2\alpha) + 1\bigr)
+    \right]
+    \\&= \sqrt{2}
+    \left[
+      \cos(\frac{\pi}{12})
+      \left(2\cos(\frac{\pi}{6}) - 1\right) + 
+      i\sin(\frac{\pi}{12})
+      \left(2\cos(\frac{\pi}{6}) + 1\right)
+    \right]
+    \\&= \sqrt{2} 
+    \left[
+      \frac{\sqrt{2}(\sqrt{3} + 1)}{4}(\sqrt{3} - 1) 
+      + i\frac{\sqrt{2}(\sqrt{3} - 1)}{4}(\sqrt{3} + 1)
+    \right]
+    \\&= \sqrt{2}
+    \left[
+      \frac{2\sqrt{2}}{4} + 
+      i\frac{2\sqrt{2}}{4}
+    \right]
+    = \boxed{1 + i}
+  \end{aligned}
+\end{equation}
+A much simpler procedure required for $c_2$:
+\begin{equation}
+  \begin{aligned}
+    c_2^3 
+    &= \left[\sqrt[6]{2}\cos(\frac{3\pi}{4}) + i\sqrt[6]{2}\sin(\frac{3\pi}{4})\right]^3 
+    \\&= \sqrt{2}
+    \left[
+      \left(\frac{-\sqrt{2}}{2}\right) + 
+      i\left(\frac{\sqrt{2}}{2}\right)
+    \right]^3 
+    \\&= \frac{1}{2} [i - 1]^3
+    = \frac{1}{2} [ i^3 - 3i^2 + 3i - 1 ]
+    \\&= \frac{1}{2} [2 + 2i]
+    = \boxed{1 + i}
+  \end{aligned}
+\end{equation}
+And for $c_3$ we will use mostly the same formula as for $c_1$:
+\begin{equation}
+  \begin{aligned}
+    c_3^3 
+    &= \left[\sqrt[6]{2}\cos(\frac{17\pi}{12}) + i\sqrt[6]{2}\sin(\frac{17\pi}{12})\right]^3 
+    \\&= 
+    \sqrt{2}\bigl[\cos(\alpha) + i\sin(\alpha)\bigr]^3 
+    \\&=\dots
+    \\&=\sqrt{2}
+    \left[
+      \cos(\alpha)
+      \bigl( 2\cos(2\alpha) - 1\bigr)
+      + i\sin(\alpha)
+      \bigl( 2\cos(2\alpha) + 1\bigr)
+    \right]
+    \\&= \sqrt{2}
+    \left[
+      \cos(\frac{17\pi}{12})\left(2\cos(\frac{17\pi}{6}) - 1\right) + 
+      i\sin(\frac{17\pi}{12})\left(2\cos(\frac{17\pi}{6}) + 1\right)
+    \right]
+    \\&= \sqrt{2}
+    \left[
+      \frac{-\sqrt{2}(\sqrt{3}-1)}{4}\left(-\sqrt{3} - 1\right) + 
+      i\frac{-\sqrt{2}(1+\sqrt{3})}{4})\left(-\sqrt{3} + 1\right)
+    \right]
+    \\&= \sqrt{2}
+    \left[
+      \frac{2\sqrt{2}}{4} + 
+      i\frac{2\sqrt{2}}{4}
+    \right]
+    = \boxed{1 + i}
+  \end{aligned}
+\end{equation}
+
+\newpage
+\problem[6.2.12]{}
+Find all the roots of $e^z + 2 = 0$.
+
+\textbf{Solution.}
+Any complex $z$ can be represented as $x + i\theta$ 
+where $x,y \in \R$
+Then our equation can be rewritten as
+\begin{equation}
+  e^z + 2 = e^{x + iy} + 2 = 0
+  \;\Rightarrow\;
+  e^x e^{iy} = -2
+\end{equation}
+Applying Euler's identity we obtain
+\begin{equation}
+  e^z  
+  = e^xe^{iy} 
+  = e^x[\cos(y) + i\sin(y)] 
+  = -2
+\end{equation}
+Meaning that 
+\begin{equation}
+  \begin{cases}
+    \Re[e^z] = e^x\cos(y) = -2 \\
+    \Im[e^z] = e^x\sin(y) = 0
+  \end{cases}
+\end{equation}
+Since $e^x$ is always positive, it is easy to see that
+$\sin(y) = 0$, and $\cos(y) < 0$, 
+from which $y = \pi + 2\pi n,\; n\in\Z$. 
+Plugging it in $e^x\cos(y) = -2$ we obtain $x = \ln(2)$. \par
+Bringing $x$ and $y$ together, we find that the solution is
+\begin{equation}
+  \boxed{
+    z = x + iy = \ln(2) + i(\pi + 2\pi n),\; n\in\Z
+  }
+\end{equation}
+
+\newpage
+\problem[6.2.6]{}
+Show that solutions to $\sin(z) = 5$ are $z = \frac{\pi}{2} + 2n\pi + i\cosh^{-1}(5)$.
+
+\textbf{Solution.}
+First, let's express $\sin(z)$ in its hyperbolic-like form,
+$\sin(z) = \frac{e^{iz} - e^{-iz}}{2i}$.
+From which we can express $z$ as $x + iy$, where $x,y \in \R$:
+\begin{equation}
+  \sin(z) 
+  = \frac{e^{iz} - e^{-iz}}{2i} 
+  = \frac{e^{i(x+iy)} - e^{-i(x+iy)}}{2i}
+  = \frac{e^{-y+ix} - e^{y-ix}}{2i}
+  = \frac{e^{-y}e^{ix} - e^{y}e^{-ix}}{2i}
+\end{equation}
+We can now use Euler's identity. Regrouping terms simplifies the equation further:
+\begin{equation}
+  \begin{aligned}
+    \sin(z) 
+    &= \frac{e^{-y}e^{ix} - e^{y}e^{-ix}}{2i}
+    \\&= \frac{e^{-y}[\cos(x)+i\sin(x)] - e^{y}[\cos(x)-i\sin(x)]}{2i}
+    \\&= \frac{i(e^{-y} + e^y)\sin(x) + (e^{-y} - e^y)\cos(x)}{2i}
+    \\&= \frac{(e^{-y} + e^y)\sin(x)}{2} + \frac{-i(e^{-y} - e^{y})\cos(x)}{2}
+    \\&=  \sin(x)\frac{e^{-y} + e^y}{2} + i\cos(x)\frac{e^{y} - e^{-y}}{2}
+    \\&= \sin(x)\cosh(y) + i\cos(x)\sinh(y) 
+  \end{aligned}
+\end{equation}
+This expression reduces the original equation to basic trigonometry:
+\begin{equation}
+  \sin(z) = \sin(x)\cosh(y) + i\cos(x)\sinh(y) = 5
+  \;\Rightarrow\;
+  \begin{cases}
+    \sin(x)\cosh(y) = 5 \\
+    \cos(x)\sinh(y) = 0
+  \end{cases}
+\end{equation}
+For $\cos(x)\sinh(y) = 0$ to hold, \textbf{either} 
+$\cos(x)$ or $\sinh(y)$ have to be $0$. 
+Hence, at least one of the following has to be true:
+\begin{equation}
+  \left[
+  \begin{aligned}
+    &x = \pi/2 + 2\pi n, && \text{for some or all $n\in\Z$}  \\
+    &x = -\pi/2 + 2\pi m, && \text{for some or all $m\in\Z$} \\
+    &y = 0
+  \end{aligned}
+  \right.
+\end{equation}
+Of these solutions, only $x = \pi/2 + 2\pi n$ is valid. 
+The other two are not consistent with $\sin(x)\cosh(y) = 5$ because:
+\begin{itemize}
+  \item 
+  If $x = -\pi/2 + 2\pi m$, then $\sin(x) = -1$, and $\sin(x)\cosh(y)$ is negative.
+  \item 
+  If $y = 0$, then $\cosh(y) = 1$, and $\sin(x)\cosh(y)$ is constrained by $[-1,1]$.
+\end{itemize}
+Hence, $x = \pi/2 + 2\pi n$. Then:
+\begin{equation}
+  \sin(z) = \sin(x)\cosh(y) + i\cos(x)\sinh(y) = \cosh(y) = 5
+\end{equation}
+And $y = \cosh^{-1}(5)$. Bringing the $x$ and $y$ together, we see that 
+\begin{equation}
+  \boxed{
+    z = x + iy = \pi/2 + 2\pi n + i\cosh^{-1}(5), \; n\in\Z
+  }
+\end{equation}
+\qed
+
+\newpage
+\problem[2]{Cauchy-Riemann}
+\begin{alphabetize}
+\item Find the Cauchy-Riemann equations in polar coordinates.\par
+\textbf{Solution.} We will follow the same procedure as when deriving CRE.
+If the function $f$ is an analytic function of $z$,
+then $r$ and $\theta$ will influence it as
+\begin{equation}
+  f(r,\theta) = f(re^{i\theta})
+\end{equation}
+Now, taking the partial derivative with respect to $r$ and $\theta$ 
+will produce very similar results:
+\begin{align}
+  &\frac{\partial f(z)}{\partial r}
+  = 
+  \frac{df(z)}{d(z)}\cdot
+  \frac{\partial(re^{i\theta})}{\partial r}
+  = 
+  \frac{df(z)}{d(z)}
+  e^{i\theta}
+  \\
+  &\frac{\partial f(z)}{\partial \theta}
+  = 
+  \frac{df(z)}{d(z)}\cdot
+  \frac{\partial(re^{i\theta})}{\partial \theta}
+  = 
+  \frac{df(z)}{d(z)}
+  ire^{i\theta}
+\end{align}
+By equating the common parts of these equations: $\frac{df(z)}{d(z)}e^{i\theta}$,
+we can obtain the following
+\begin{equation}
+  \frac{\partial f(z)}{\partial r} =
+  \frac{df(z)}{d(z)} e^{i\theta} = 
+  \frac{\partial f(z)}{\partial \theta} \cdot \frac{1}{ir}
+\end{equation}
+That can be further rewritten as 
+\begin{equation}
+  f_\theta = irf_r
+\end{equation}
+If we write $f = u + iv$ we find 
+\begin{equation}
+  \begin{gathered}
+    u_\theta + iv_\theta = ir(u_r + iv_r) 
+    \\
+    (u_\theta + rv_r) + i(v_\theta-ru_r) = 0
+  \end{gathered}
+\end{equation}
+Hence, for polar coordinates Cauchy-Riemann can be written as
+\begin{equation}
+  \begin{gathered}
+    u_\theta = -rv_r \\
+    v_\theta = ru_r
+  \end{gathered}
+\end{equation}
+
+
+\item Using polar coordinates find out if the following satisfy the CRE:
+$\sqrt{z},\; \abs{z},\; \ln{z},\; z^n$.\par
+\textbf{Solution.}
+\begin{alphabetize}
+\item $\sqrt{z}$ satisfies CRE:
+  \begin{equation}
+    \begin{aligned}
+      \sqrt{z} &= \sqrt{r}e^{i\theta/2} = \sqrt{r}\cos(\theta/2) + i\sqrt{r}\sin(\theta/2)
+      \\&\quad\Rightarrow
+      \begin{cases}
+        u = \sqrt{r}\cos(\theta/2) \\
+        v = \sqrt{r}\sin(\theta/2)
+      \end{cases}
+      \Rightarrow
+      \begin{cases}
+        u_\theta = \frac{-\sqrt{r}\sin(\theta/2)}{2} = -rv_r \\
+        v_\theta = \frac{\sqrt{r}\cos(\theta/2)}{2} = ru_r \\
+      \end{cases}
+    \end{aligned}
+  \end{equation}
+
+\item $\abs{z}$ does not satisfy CRE:
+  \begin{equation}
+    \abs{z} = r
+    \;\Rightarrow
+    \begin{cases}
+      u = r \\
+      v = 0
+    \end{cases}
+    \Rightarrow
+    \begin{cases}
+      u_\theta = 0 = -rv_r \\
+      v_\theta = 0 \neq r = ru_r
+    \end{cases}
+  \end{equation}
+
+\item $\ln{z}$ satisfies CRE, but only for $r \neq 0$. Undefined otherwise:
+  \begin{equation}
+    \ln{z} = \ln{re^{i\theta}} = \ln{r} + i\theta
+    \;\Rightarrow
+    \begin{cases}
+      u = \ln{r} \\
+      v = \theta
+    \end{cases}
+    \Rightarrow
+    \begin{cases}
+      u_\theta = 0 = -rv_r \\
+      v_\theta = 1 = ru_r
+    \end{cases}
+  \end{equation}
+
+\item $z^n$ satisfies CRE (assuming $n\in\N$):
+  \begin{equation}
+    \begin{aligned}
+      z^n &= r^ne^{in\theta} = r^n\cos(n\theta) + ir^n\sin(n\theta)
+      \\&\quad\Rightarrow
+      \begin{cases}
+        u = r^n\cos(n\theta) \\
+        v = r^n\sin(n\theta)
+      \end{cases}
+      \Rightarrow
+      \begin{cases}
+        u_\theta = -nr^n\sin(n\theta) = -rv_r \\
+        v_\theta = nr^n\cos(n\theta) = ru_r
+      \end{cases}
+    \end{aligned}
+  \end{equation}
+\end{alphabetize}
+\end{alphabetize}
+
+\newpage
+\problem[3]{Harmonic Function}
+\begin{alphabetize}
+\item Decide if the following functions are Harmonic:
+  $xy ,\; \cosh(y)\cos(x) ,\; e^x\cos(y) ,\; \ln(x^2+y^2)$\par
+  \textbf{Solution.} 
+  \begin{alphabetize}
+    \item $xy$ is harmonic:
+      \begin{equation}
+        \nabla^2(xy) \
+        = \frac{\partial^2(xy)}{\partial x^2} + \frac{\partial^2(xy)}{\partial y^2}
+        = \frac{\partial y}{\partial x} + \frac{\partial x}{\partial y}
+        = 0
+      \end{equation}
+    \item $\cosh(y)\cos(x)$ is harmonic:
+      \begin{equation}
+        \begin{aligned}
+          \nabla^2\bigl(\cosh(y)\cos(x)\bigr)
+          &= \frac{\partial^2\bigl(\cosh(y)\cos(x)\bigr)}{\partial x^2} 
+          + \frac{\partial^2\bigl(\cosh(y)\cos(x)\bigr)}{\partial y^2}
+          \\&= -\cosh(y)\cos(x) + \cosh(y)\cos(x)
+          \\&= 0
+        \end{aligned}
+      \end{equation}
+    \item $e^x\cos(y)$ is harmonic:
+      \begin{equation}
+        \begin{aligned}
+          \nabla^2\bigl(e^x\cos(y)\bigr)
+          &= \frac{\partial^2\bigl(e^x\cos(y)\bigr)}{\partial x^2} 
+          + \frac{\partial^2\bigl(e^x\cos(y)\bigr)}{\partial y^2}
+          \\&= e^x\cos(y) - e^x\cos(y)
+          \\&= 0
+        \end{aligned}
+      \end{equation}
+    \item $\ln(x^2+y^2)$ is harmonic:
+      \begin{equation}
+        \begin{aligned}
+          \nabla^2\bigl(\ln(x^2+y^2)\bigr)
+          &= \frac{\partial^2\bigl(\ln(x^2+y^2)\bigr)}{\partial x^2} 
+          + \frac{\partial^2\bigl(\ln(x^2+y^2)\bigr)}{\partial y^2}
+          \\&= \frac{\partial }{\partial x} \left(
+            \frac{2x}{x^2 + y^2}
+          \right)
+          + \frac{\partial }{\partial y} \left(
+            \frac{2y}{x^2 + y^2}
+          \right)
+          \\&= 
+          \frac{2y^2 - 2x^2}{(x^2 + y^2)^2} +
+          \frac{2x^2 - 2y^2}{(x^2 + y^2)^2}
+          \\&= 0
+        \end{aligned}
+      \end{equation}
+  \end{alphabetize}
+
+\item Assume that each function above is the real part of an analytic function.
+  Find the imaginary part and show that it is also harmonic.\par
+  \textbf{Solution.}
+  \begin{alphabetize}
+    \item From CRE: 
+      \begin{equation}
+        \begin{cases}
+          v_x = -u_y = -x \\
+          v_y = u_x  = y
+        \end{cases}
+        \Rightarrow\;
+        v = \frac{y^2 - x^2}{2} + C
+      \end{equation}
+      And this function is harmonic:
+      \begin{equation}
+        \nabla^2(\frac{y^2 - x^2}{2} + C) \
+        = \frac{\partial^2}{\partial x^2} \left(\frac{y^2 - x^2}{2} + C\right)
+          + \frac{\partial^2}{\partial y^2} \left(\frac{y^2 - x^2}{2} + C\right)
+        = -1 + 1
+        = 0
+      \end{equation}
+    \item From CRE:
+      \begin{equation}
+        \begin{cases}
+          v_x = -u_y = -\cosh(y)\cos(x) \\
+          v_y = u_x = -\cosh(y)\sin(x)
+        \end{cases}
+        \Rightarrow\;
+        v = -\cosh(y)\sin(x) + C
+      \end{equation}
+      And this function is harmonic:
+      \begin{equation}
+        \begin{aligned}
+          \nabla^2\bigl(-\cosh(y)\sin(x) + C\bigr)
+          &= \frac{\partial^2(-\cosh(y)\sin(x) + C)}{\partial x^2} 
+          + \frac{\partial^2(-\cosh(y)\sin(x) + C)}{\partial y^2} 
+          \\&= \cosh(y)\sin(x) - \cosh(y)\sin(x)
+          \\&= 0
+        \end{aligned}
+      \end{equation}
+    \item From CRE:
+      \begin{equation}
+        \begin{cases}
+          v_x = -u_y = e^x\sin(y) \\
+          v_y = u_x = e^x\cos(y)
+        \end{cases}
+        \Rightarrow\;
+        v = e^x\sin(y)
+      \end{equation}
+      And this function is harmonic:
+      \begin{equation}
+        \begin{aligned}
+          \nabla^2\bigl(e^x\sin(y)\bigr)
+          &= \frac{\partial^2\bigl(e^x\sin(y)\bigr)}{\partial x^2} 
+          + \frac{\partial^2\bigl(e^x\sin(y)\bigr)}{\partial y^2}
+          \\&= e^x\sin(y) - e^x\sin(y)
+          \\&= 0
+        \end{aligned}
+      \end{equation}
+    \item From CRE:
+      \begin{equation}
+        \begin{cases}
+          v_x = -u_y = -\frac{2y}{x^2+y^2} \\
+          v_y = u_x = \frac{2x}{x^2+y^2}
+        \end{cases}
+        \Rightarrow\;
+        v = 2\arctan(\frac{x}{y})
+      \end{equation}
+      And this function is harmonic:
+      \begin{equation}
+        \begin{aligned}
+          \nabla^2\left[2\arctan(\frac{x}{y})\right]
+          &= \frac{\partial^2}{\partial x^2} \left[2\arctan(\frac{x}{y})\right]
+          + \frac{\partial^2}{\partial y^2} \left[2\arctan(\frac{x}{y})\right]
+          \\&= \frac{-4yx}{(x^2+y^2)^2} + \frac{4yx}{(x^2+y^2)^2}
+          \\&= 0
+        \end{aligned}
+      \end{equation}
+  \end{alphabetize}
+\end{alphabetize}
+
+\newpage
+\problem[4]{Radius of Convergence}
+The following functions can be written as a power series about the origin:
+\[
+  \ln(1-z) ,\; 
+  \sqrt{1+z^2} ,\;
+  (2i+z)^{-1} ,\;
+  e^{iz} ,\;
+  \sinh(z)
+\]
+No need to write the power series, however 
+find the radius of convergence for the power series. 
+Look for the point nearest the origin at which the function does
+not have a derivative in the C-plane. 
+The disk of convergence has its center at the origin and extends to that point.
+
+\textbf{Solution.}
+\begin{itemize}
+\item $\ln(w)$ is analytic for all $w \in \C \backslash (-\infty,0]$;
+  there is a discontinuity at $w \in (-\infty, 0]$ 
+  if $\theta_w \in (-\pi,\pi]$.
+  Therefore $\ln(1-z)$ is not analytic for $z \in [1,\infty)$,
+  hence the radius of convergence is 1 (the closest point to the origin).
+
+\item $\sqrt{1+z^2}$ has a branch point at $1+z^2 = 0$, which corresponds to $z = \pm i$.
+  Therefore the radius of convergence is 1.
+
+\item $(2i+z)^{-1}$ has a pole at $2i+z = 0$, therefore $z = -2i$ is a singularity, 
+  and the radius of convergence is 2.
+
+\item $\sinh(z)$ is defined as $\frac{e^z - e^{-z}}{2}$.
+  Both $e^{z}$ and $e^{-z}$ are entire functions and 
+  linear combination of said functions are also an entire function,
+  therefore $\sinh(z)$ is an entire function and has no singularities.
+  The radius of convergence is $\infty$.
+\end{itemize}
+
+\newpage
+\section{Appendix}\label{sec:appendix}
+\setproblem{A}
+\begin{align}
+  &\begin{aligned}
+    \cos(\frac{\pi}{12})
+    &= \cos(\frac{\pi}{3} - \frac{\pi}{4})
+    \\&= \cos(\frac{\pi}{3})\cos(\frac{\pi}{4}) + \sin(\frac{\pi}{3})\sin(\frac{\pi}{4})
+    \\&= \frac{1}{2}\cdot\frac{\sqrt{2}}{2} + \frac{\sqrt{3}}{2}\cdot\frac{\sqrt{2}}{2}
+    = \boxed{\frac{\sqrt{2}(1 + \sqrt{3})}{4}}
+  \end{aligned}
+  \\
+  &\begin{aligned}
+    \sin(\frac{\pi}{12})
+    &= \sin(\frac{\pi}{3} - \frac{\pi}{4})
+    \\&= \sin(\frac{\pi}{3})\cos(\frac{\pi}{4}) - \cos(\frac{\pi}{3})\sin(\frac{\pi}{4})
+    \\&= \frac{\sqrt{3}}{2}\cdot\frac{\sqrt{2}}{2} - \frac{1}{2}\cdot\frac{\sqrt{2}}{2}
+    = \boxed{\frac{\sqrt{2}(\sqrt{3} - 1)}{4}}
+  \end{aligned}
+  \\
+  &\begin{aligned}
+    \sin(\frac{17\pi}{12}) 
+    &= \sin(\frac{18\pi}{12} - \frac{\pi}{12}) 
+    \\&= \sin(\frac{18\pi}{12})\cos(\frac{\pi}{12}) - \cos(\frac{18\pi}{12})\sin(\frac{\pi}{12})
+    \\&= \sin(\frac{3\pi}{2})\cos(\frac{\pi}{12}) - \cos(\frac{3\pi}{2})\sin(\frac{\pi}{12})
+    \\&= -\cos(\frac{\pi}{12})
+    = \boxed{\frac{-\sqrt{2}(1 + \sqrt{3})}{4}}
+  \end{aligned}
+  \\
+  &\begin{aligned}
+    \cos(\frac{17\pi}{12}) 
+    &= \cos(\frac{18\pi}{12} - \frac{\pi}{12}) 
+    \\&= \cos(\frac{18\pi}{12})\cos(\frac{\pi}{12}) + \sin(\frac{18\pi}{12})\sin(\frac{\pi}{12})
+    \\&= \cos(\frac{3\pi}{2})\cos(\frac{\pi}{12}) + \sin(\frac{3\pi}{2})\sin(\frac{\pi}{12})
+    \\&= -\sin(\frac{\pi}{12})
+    = \boxed{\frac{-\sqrt{2}(\sqrt{3} - 1)}{4}}
+  \end{aligned}
+  \\
+  &\begin{aligned}
+    \cos(\frac{17\pi}{6}) 
+    &= \cos(\frac{18\pi}{6} - \frac{\pi}{6}) 
+    \\&= \cos(\frac{18\pi}{6})\cos(\frac{\pi}{6}) + \sin(\frac{18\pi}{6})\sin(\frac{\pi}{6})
+    \\&= \cos(3\pi)\cos(\frac{\pi}{6}) + \sin(3\pi)\sin(\frac{\pi}{6})
+    \\&= -\cos(\frac{\pi}{6})
+    = \boxed{-\frac{\sqrt{3}}{2}}
+  \end{aligned}
+\end{align}
+\end{document}

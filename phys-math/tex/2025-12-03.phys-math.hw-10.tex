@@ -1,0 +1,460 @@
+\documentclass{problemset}
+\usepackage[f]{esvect}
+\usepackage{physics}
+\usepackage{esint}
+
+\title{PHYS306. Homework 10}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{Line Integral}
+For the following vector field
+\begin{equation}
+  \vv{F} = y^2\hat{x} + xy\hat{y} + xz\hat{z}
+\end{equation}
+Show that its line integral along the straight line,
+connecting $(0,0,0)$ and $(1,1,1)$ is $1$.
+Then show that the line integral connecting the same points along the curve 
+$(t,t^2,t^3)$ is $36/35$.
+
+\textbf{Solution.}
+We will first parametrize the straight path: 
+$\vec{r}_{\mt{str}} = (x,y,z) = (t,t,t)$.
+This allows us to parametrize the vector field on the said path:
+\begin{equation}
+  \vv{F} = y^2\hat{x} + xy\hat{y} + xz\hat{z} 
+    \quad\xRightarrow{\text{on $\vec{r}_\mt{str}$}}\quad
+  \vv{F} = t^2\hat{x} + t^2\hat{y} + t^2\hat{z}
+\end{equation}
+Now, that we have both $\vv{F}$ and $\vec{r}$ parametrized,
+we can evaluate the line integral as
+\begin{equation}
+  \begin{aligned}
+    \int \vv{F} \cdot d\vec{r}_{\mt{str}}
+    &=
+    \int_{0}^{1} \vv{F(t)} \cdot \frac{d\vec{r}_{\mt{str}}(t)}{dt} dt
+    \\&=
+    \int_{0}^{1} (t^2\hat{x} + t^2\hat{y} + t^2\hat{z}) 
+    \cdot (\hat{x} + \hat{y} + \hat{z}) dt
+    \\&=
+    \int_0^1 3t^2 dt = \boxed{1}
+  \end{aligned}
+\end{equation}
+\qed
+
+For the curved path we already have it parametrized
+$\vec{r}_{\mt{curv}} = (x,y,z) = (t,t^2,t^3)$.
+Then the vector field on this path is
+\begin{equation}
+  \vv{F} = y^2\hat{x} + xy\hat{y} + xz\hat{z} 
+    \quad\xRightarrow{\text{on $\vec{r}_\mt{curv}$}}\quad
+  \vv{F} = t^4\hat{x} + t^3\hat{y} + t^4\hat{z}
+\end{equation}
+Now, that we have both $\vv{F}$ and $\vec{r}$ parametrized,
+we can evaluate the line integral as
+\begin{equation}
+  \begin{aligned}
+    \int \vv{F} \cdot d\vec{r}_{\mt{curv}}
+    &=
+    \int_{0}^{1} \vv{F(t)} \cdot \frac{d\vec{r}_{\mt{curv}}(t)}{dt} dt
+    \\&=
+    \int_{0}^{1} (t^4\hat{x} + t^3\hat{y} + t^4\hat{z}) 
+    \cdot (\hat{x} + 2t\hat{y} + 3t^2\hat{z}) dt
+    \\&=
+    \int_0^1 (t^4 + 2t^4 + 3t^6) dt
+    \\&=
+    3/5 + 3/7 = \boxed{36/35}
+  \end{aligned}
+\end{equation}
+\qed
+
+\newpage
+\problem{Gradient}
+Given the following potential function
+\begin{equation}
+  \phi = x^2y + xy
+\end{equation}
+\begin{alphabetize}
+\item Find the gradient in cartesian and polar coordinates.\par
+  \textbf{Solution.} 
+  The gradient in cartesian coordinates is found as 
+  \begin{equation}
+    \vv\nabla\phi = \vv\nabla(x^2y + xy) 
+    = \frac{(x^2y + xy)}{dx}\hat{x} + \frac{(x^2y + xy)}{dy}\hat{y}
+    = \boxed{(2xy+y)\hat{x} + (x^2+x)\hat{y}}
+  \end{equation}
+  To find the gradient in polar coordinates,
+  we fist need to convert $\phi$ to polar:
+  \begin{align}
+    \phi = x^2y+xy 
+    &= r^3\cos^2\theta\sin\theta + r^2\cos\theta\sin\theta
+    \label{eq:r-based}
+    \\&= \frac{r^2}{2}\bigl(r\cos\theta\sin(2\theta) + \sin(2\theta)\bigr) 
+    \label{eq:theta-based}
+  \end{align}
+  And now we will apply the gradient formula, adjusted for polar:
+  \begin{equation}
+    \begin{aligned}
+      \vv\nabla\phi 
+      &= \frac{d\phi}{dr}\hat{r} + \frac{1}{r}\frac{d\phi}{d\theta}\hat{\theta}
+      \\&= 
+      \frac{d}{dr}
+      \underbrace{
+        (r^2\cos\theta\sin\theta + r^3\cos^2\theta\sin\theta)
+      }_{\text{Using (\ref{eq:r-based})}}\hat{r} +
+      \frac{r^2}{2r}\frac{d}{d\theta}
+      \underbrace{
+        \bigl(r\cos\theta\sin(2\theta) + \sin(2\theta)\bigr)
+      }_{\text{Using (\ref{eq:theta-based})}}\hat{\theta}
+      \\&= 
+      (2r\cos\theta\sin\theta + 3r^2\cos^2\theta\sin\theta)\hat{r} 
+      \\&\qquad+
+      \frac{r}{2}
+      \bigl(
+        -r\sin\theta\sin(2\theta) + 2r\cos\theta\cos(2\theta)
+        + 2\cos(2\theta)
+      \bigr)\hat{\theta}
+      \\&= 
+      \boxed{
+        (2r\cos\theta\sin\theta + 3r^2\cos^2\theta\sin\theta)\hat{r} +
+        (r^2\cos^3\theta - 2r^2\cos\theta\sin^2\theta + r\cos2\theta)\hat{\theta}
+      }
+    \end{aligned}
+  \end{equation}
+
+\item Evaluate $\abs{\vv{\nabla}\phi}$ at $x=y=1$ in both coordinate systems 
+  and make sure they agree.\par
+  \textbf{Solution.}
+  In the cartesian coordinate system, at the point $(1,1)$
+  \begin{equation}
+    \abs{\vv\nabla\phi} 
+    = \abs{(2xy+y)\hat{x} + (x^2+x)\hat{y}} 
+    = \abs{3\hat{x} + 2\hat{y}}
+    = \boxed{
+      \sqrt{13}
+    }
+  \end{equation}
+  In the polar coordinate system, the point $x=1, y=1$ corresponds to 
+  $r=\sqrt{2}$ and $\theta = \pi/4$. Therefore
+  \begin{equation}
+    \begin{aligned}
+      \abs{\vv\nabla\phi} 
+      &= \abs{ 
+        (2r\cos\theta\sin\theta + 3r^2\cos^2\theta\sin\theta)\hat{r} 
+        + (r^2\cos^3\theta - 2r^2\cos\theta\sin^2\theta + r\cos2\theta)\hat{\theta} 
+      }
+      \\&= \sqrt{ 
+        (2r\cos\theta\sin\theta + 3r^2\cos^2\theta\sin\theta)^2 
+        + (r^2\cos^3\theta - 2r^2\cos\theta\sin^2\theta + r\cos2\theta)^2
+      }
+      \\&= \sqrt{
+        \left(\sqrt2 + \frac{3}{\sqrt{2}}\right)^2 
+        + \left(\frac{1}{\sqrt2} - \sqrt2\right)^2
+      }
+      \\&= \sqrt{ 
+        \left(\frac{5}{\sqrt{2}}\right)^2 
+        + \left(\frac{-1}{\sqrt2}\right)^2
+      }
+      = \sqrt{ 
+        \frac{25 + 1}{2}
+      }
+      = \boxed{\sqrt{13}}
+    \end{aligned}
+  \end{equation}
+\end{alphabetize}
+
+\newpage
+\problem{Curl}
+Are the following vector fields conservative? Use the curl operator to check.
+\begin{alphabetize}
+\item The field takes the form $\vv{W} = f(x)\cdot\hat{x} + g(y)\cdot\hat{y}$,
+  which will make finding the curl trivial.
+  \begin{equation}
+    \vv{W} = \sin(x)\hat{x} + \cos(y)\hat{y}
+  \end{equation}
+  \textbf{Solution.}
+  Any 2D field can written as $\vv{W} = f\hat{x} + g\hat{y}$,
+  which allows us to express the curl as
+  \begin{equation}
+    \begin{aligned}
+      \nabla\cross\vv{W} 
+      &= \frac{\partial g}{\partial x} - \frac{\partial f}{\partial y}
+      \\&= \frac{\partial }{\partial x}\cos(y) - \frac{\partial }{\partial y}\sin(x)
+      \\&= 0 - 0 = \boxed{0}
+    \end{aligned}
+  \end{equation}
+  The curl is zero, therefore the field must be conservative.
+
+\item This field has such a nice form, it is easy to see that it is conservative
+  \begin{equation}
+    \vv{W} = 2xy^3\hat{x} + 3y^2x^2\hat{y}
+  \end{equation}
+  \textbf{Solution.}
+  Same as with (a), we shall write the field as $\vv{W} = f\hat{x} + g\hat{y}$,
+  which allows us to express the curl as
+  \begin{equation}
+    \begin{aligned}
+      \nabla\cross\vv{W} 
+      &= \frac{\partial g}{\partial x} - \frac{\partial f}{\partial y}
+      \\&= \frac{\partial}{\partial x}3y^2x^2 - \frac{\partial}{\partial y}2xy^3
+      \\&= 6y^2x - 6xy^2
+      = \boxed{0}
+    \end{aligned}
+  \end{equation}
+  The curl is zero, therefore the field must be conservative.
+
+\item Hyperbolic trig is easy to differentiate; 
+  it is easy to predict that the following field will be conservative.
+  \begin{equation}
+    \vv{W} = \cosh(x)\cosh(y) \hat{x} + \sinh(x)\sinh(y) \hat{y}
+  \end{equation}
+  \textbf{Solution.}
+  Same as with (a), we shall write the field as $\vv{W} = f\hat{x} + g\hat{y}$,
+  which allows us to express the curl as
+  \begin{equation}
+    \begin{aligned}
+      \nabla\cross\vv{W} 
+      &= \frac{\partial g}{\partial x} - \frac{\partial f}{\partial y}
+      \\&= \frac{\partial}{\partial x}\sinh(x)\sinh(y) 
+      - \frac{\partial}{\partial y}\cosh(x)\cosh(y)
+      \\&= \cosh(x)\sinh(y) - \cosh(x)\sinh(y)
+      = \boxed{0}
+    \end{aligned}
+  \end{equation}
+  The curl is zero, therefore the field must be conservative.
+\end{alphabetize}
+
+\newpage
+\problem{Potential Function}
+Show that the vector field $\vv{F} = 2xy\hat{x} + x^2\hat{y}$ is conservative
+and find its corresponding potential function $\phi$.
+
+\textbf{Solution.}
+A vector field is conservative iff its curl is zero.
+Therefore, to show that $\vv{F} = f\hat{x} + g\hat{y}$ is conservative,
+we need to find its curl:
+\begin{equation}
+  \begin{aligned}
+    \nabla\cross\vv{F} 
+    &= \frac{\partial g}{\partial x} - \frac{\partial f}{\partial y}
+    \\&= \frac{\partial}{\partial x}(x^2) - \frac{\partial}{\partial y}(2xy)
+    \\&= 2x - 2x
+    = \boxed{0}
+  \end{aligned}
+\end{equation}
+The curl is zero, and therefore the field is conservative.
+Now, we can find a potential function 
+by looking at the line integral from the origin 
+$O\colon (0,0)$ to some point $A\colon(x_0,y_0)$. I.e,
+\begin{equation}
+  \phi(x_0,y_0) + \mt{const} = \int_O^A \vv{F} \cdot d\vec{r} 
+\end{equation}
+Note that there is a family of functions that satisfy this equation; 
+there are infinitely many valid potential function, 
+but they all differ from each other by a constant.
+
+Now, to evaluate the integral, let us consider the straight path connecting $O$ and $A$,
+expressed in a parametric form $\vec{r} \colon (tx_0, ty_0)$ where $t\in[0,1]$.
+On this path, the field can be expressed as 
+\begin{equation}
+  \vv{F}(t) = (2t^2x_0y_0)\hat{x} + (t^2x_0^2)\hat{y}
+\end{equation}
+Meaning that we can evaluate the integral as
+\begin{equation}
+  \begin{aligned}
+    \phi(x_0,y_0) + \mt{const} 
+    &= \int_O^A \vv{F} \cdot d\vec{r} 
+    \\&= \int_0^1 \vv{F} \cdot \frac{d\vec{r}}{dt} dt
+    \\&= \int_0^1 
+    \bigl[(2t^2x_0y_0)\hat{x} + (t^2x_0^2)\hat{y}\bigr] 
+    \cdot 
+    \bigl[x_0\hat{x} + y_0\hat{y}\bigr]\; dt
+    \\&= \int_0^1 
+    \bigl[(2t^2x_0^2y_0) + (t^2x_0^2y_0)\bigr] dt
+    \\&= \int_0^1 3t^2x_0^2y_0  dt
+    \\&= x_0^2y_0
+  \end{aligned}
+\end{equation}
+This way we have just shown that any function of the form 
+$\boxed{\phi = x^2y + \mt{const}}$ 
+is a potential function (and that any potential function takes this form).
+
+\newpage
+\problem{Green's Theorem and Stokes' Theorem}
+Evaluate the following (counterclockwise-oriented path) integral around the unit circle
+\begin{equation}
+  \oint \bigl(
+    (x-2y)\hat{x} - x\hat{y}
+  \bigr) \cdot d\vec{r} 
+\end{equation}
+Use both the direct numerical method and the Green's Theorem
+to show they agree and equal $\pi$.
+\textit{Note:} This may require work in polar coordinates;
+you can take the curl first in cartesian, and then convert the integral to polar.
+
+\textbf{Solution.}
+First, notation. We shall denote the field we are integrating $\vv{F}$, 
+and its cartesian coordinates as follows:
+\begin{equation}
+  \vv{F} = F_x\hat{x} + F_y\hat{y} = (x-2y)\hat{x} - x\hat{y}
+\end{equation}
+Similarly, in the polar form we will express the field as 
+$\vv{F} = F_r\hat{r} + F_\theta\hat{\theta}$.
+
+Now, let's evaluate the integral using the direct method.
+To integrate, we shall first convert the integrated field to its polar form.
+Luckily, we will only need to find the angular component:
+\begin{equation}\label{eq:angular}
+  \begin{aligned}
+    F_\theta
+    &= -F_x\sin\theta + F_y\cos\theta
+    \\&= -(x-2y)\sin\theta + (-x)\cos\theta
+    \\&= -(r\cos\theta-2r\sin\theta)\sin\theta + (-r\cos\theta)\cos\theta
+    \\&= r(-\cos\theta\sin\theta + 2\sin^2\theta -\cos^2\theta)
+  \end{aligned}
+\end{equation}
+Then, on the path about the unit circle, $\theta$ is the parameter:
+\begin{equation}\label{eq:circle-integral}
+  \begin{aligned}
+    \oint \vv{F} \cdot d\vec{r}
+    &=
+    \int_0^{2\pi}
+    \bigl[ \hat{r}F_r + \hat{\theta}F_\theta \bigr] \cdot 
+    \left[\frac{d\vec{r}}{d\theta}\right]d\theta
+    \\&=
+    \int_0^{2\pi}
+    \bigl[ \hat{r}F_r + \hat{\theta}F_\theta \bigr] \cdot 
+    \left[\frac{d(r\hat{r} + r\theta\hat{\theta})}{d\theta}\right]d\theta
+    \\&=
+    \int_0^{2\pi}
+    \bigl[ \hat{r}F_r + \hat{\theta}F_\theta \bigr] \cdot 
+    [r\hat{\theta}]\,d\theta
+    \\&=
+    \int_0^{2\pi} rF_\theta \,d\theta
+  \end{aligned}
+\end{equation}
+Substituting (\ref{eq:angular}) into (\ref{eq:circle-integral}) we obtain
+\begin{equation}
+  \begin{aligned}
+    \oint \vv{F} \cdot d\vec{r}
+    &= \int_0^{2\pi} rF_\theta \,d\theta
+    \\&= \int_{0}^{2\pi} 
+    r^2(-\cos\theta\sin\theta + 2\sin^2\theta -\cos^2\theta)d\theta
+    \\&= \int_{0}^{2\pi} 
+    \left(-\frac{1}{2}\sin2\theta + 2\sin^2\theta -\cos^2\theta\right)d\theta
+    \\&= \frac{1}{4}\cos(2\theta) + \left[\theta - \frac{1}{2}\sin2\theta\right] 
+    - \frac{1}{2}\left[\theta + \frac{1}{2}\sin2\theta\right]
+    \;\Big\vert_{0}^{2\pi} 
+    \\&= \left(\theta - \frac{1}{2}\theta\right)\,\Big\vert_{0}^{2\pi} 
+    = \boxed{\pi}
+  \end{aligned}
+\end{equation}
+
+Now, let's evaluate the integral using the Green's Theorem:
+\begin{equation}\label{eq:green's}
+  \begin{aligned}
+    \oint \vv{F} \cdot d\vec{r}
+    &=
+    \oint F_xdx + F_ydy
+    \\&=
+    \iint \left(
+      \frac{\partial F_y}{\partial x} - \frac{\partial F_x}{\partial y}
+    \right)dA
+    \\&=
+    \iint \left(
+      \frac{\partial (-x)}{\partial x} - \frac{\partial (x-2y)}{\partial y}
+    \right)dA
+    \\&= \iint \bigl( (-1) - (-2) \bigr)dA
+    \\&= \iint dA
+    = A = \boxed{\pi}
+  \end{aligned}
+\end{equation}
+
+\newpage
+\problem{Gauss's Theorem}
+Evaluate the surface integral of the following vector field
+\begin{equation}
+  \vv{W} = x^3y\hat{x} + xy^2\hat{y} + z\hat{z}
+\end{equation}
+over the unit cube centered at the origin, with its edges parallel to the axis.
+Use direct calculation, and then Gauss's theorem.
+Compare the results for the two methods.
+
+\textbf{Solution.}
+First, notation. 
+We shall denote the face of the unit cube
+intersecting the positive $x$-axis as $F_{x+}$.
+Similarly, $F_{x-}$ intersects the negative $x$-axis.
+Similarly, $F_{y\pm}$ and $F_{z\pm}$ intersect their appropriate axis.
+We will also denote the normal to $F_{x+}$ as $\hat{n}_{x+}$,
+with similar notation for other normals.
+
+Let's use direct calculation to evaluate the surface integral:
+\begin{equation}
+  \begin{aligned}
+    \oiint_{\mt{cube}} (\vv{W} \cdot \hat{n}) dS
+    &=
+    \iint_{F_{x+}} (\vv{W} \cdot \hat{n}_{x+}) dS
+    + \dots + 
+    \iint_{F_{z-}} (\vv{W} \cdot \hat{n}_{z-}) dS
+    \\&=
+    \iint_{F_{x+}} (\vv{W} \cdot \hat{x}) dS
+    + \dots + 
+    \iint_{F_{z-}} (\vec{W} \cdot [-\hat{z}]) dS
+    \\&=
+    \iint_{-1}^{1} (\vv{W}_{x=1} \cdot \hat{x}) dy\,dz
+    - \iint_{-1}^{1} (\vv{W}_{x=-1} \cdot \hat{x}) dy\,dz
+    \\&\,\qquad
+    + \iint_{-1}^{1} (\vv{W}_{y=1} \cdot \hat{y}) dx\,dz
+    - \iint_{-1}^{1} (\vv{W}_{y=-1} \cdot \hat{y}) dx\,dz
+    \\&\,\qquad
+    + \iint_{-1}^{1} (\vv{W}_{z=1} \cdot \hat{z}) dx\,dy
+    - \iint_{-1}^{1} (\vv{W}_{z=-1} \cdot \hat{z}) dx\,dy
+    \\&=
+    \iint_{-1}^{1} (x^3y)_{x=1} dy\,dz
+    - \iint_{-1}^{1} (x^3y)_{x=-1} dy\,dz
+    \\&\,\qquad
+    + \iint_{-1}^{1} (xy^2)_{y=1} dx\,dz
+    - \iint_{-1}^{1} (xy^2)_{y=-1} dx\,dz
+    \\&\,\qquad
+    + \iint_{-1}^{1} (z)_{z=1} dx\,dy
+    - \iint_{-1}^{1} (z)_{z=-1} dx\,dy
+    \\&=
+    \iint_{-1}^{1} \bigl((y) - (-y)\bigr) dy\,dz
+    + \iint_{-1}^{1} \bigl((x) - (x)\bigr) dx\,dz
+    + \iint_{-1}^{1} \bigl((1) - (-1)\bigr) dx\,dy
+    \\&=
+    \iint_{-1}^{1} 2y\,dy\,dz
+    + \iint_{-1}^{1} 2\,dx\,dy
+    \\&=
+    \int_{-1}^{1} \left(y^2\Big\vert_{-1}^{1}\right) dz
+    + \int_{-1}^{1} \left(2x\Big\vert_{-1}^{1}\right) dy
+    \\&=
+    \int_{-1}^{1} 4 dy
+    = \boxed{8}
+  \end{aligned}
+\end{equation}
+
+Now, let's use Gauss's theorem to evaluate the surface integral:
+\begin{equation}
+  \begin{aligned}
+    \oiint_{\mt{cube}} (\vv{W} \cdot \hat{n}) dS
+    &= \iiint (\nabla \cdot \vv{W}) dV
+    \\&= \iiint \left(
+      \frac{\partial x^3y}{\partial x} 
+      + \frac{\partial xy^2}{\partial y}
+      + \frac{\partial z}{\partial z}
+    \right) dV
+    \\&= \iiint_{-1}^1 (3x^2y + 2xy + 1) \,dz\,dy\,dx
+    \\&= 2\iint_{-1}^1 (
+    \underbracket{3x^2y + 2xy}_{
+    \substack{\text{odd w/respect to $y$} \\ 
+              \text{$\Rightarrow$ integrates to 0}}}
+      + 1
+    ) \,dy\,dx
+    \\&= 2\int_{-1}^1 2\,dx
+    = \boxed{8}
+  \end{aligned}
+\end{equation}
+\end{document}

@@ -1,0 +1,603 @@
+\documentclass{problemset}
+\usepackage{physics}
+
+\title{PHYS344. Homework 3}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\D}{\Delta\!}
+
+\begin{document}
+\problem{Classical or quantum gas?}
+\begin{alphabetize}
+\item Find the de Broglie wavelength of a nitrogen molecule ($\mt{N}_2$) 
+  in air at room temperature.
+
+\item Find the average distance between air molecules at this 
+  temperature and ambient pressure, 
+  and compare this distance with the de Broglie wavelength.
+  What can you conclude about the importance of quantum effects in air at room
+  temperature? \par
+  \textit{Hint: You might find it useful to look up the ideal gas law.}
+
+\item Estimate the temperature at which quantum effects 
+  might become important for nitrogen gas. 
+  This happens when the de Broglie wavelength is the same 
+  order of magnitude as the inter-molecular spacing.
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\item 
+While we can't definitively find the de Broglie wavelength of a 
+nitrogen molecule, we can find the wavelength through the average kinetic energy
+$KE \approx 3kT/2$ (not accounting for the rotation and vibration). 
+\begin{equation}
+  \lambda 
+  = \frac{h}{p} 
+  = \frac{h}{\sqrt{p^2/2m}\sqrt{2m}} 
+  = \frac{h}{\sqrt{KE}\sqrt{2m}}
+  = \frac{h}{\sqrt{3kT}\sqrt{m}}
+  = \boxed{2.76\times10^{-11}\,\mt{m}}
+  \label{eq:wavelength-1}
+\end{equation}
+Here, $T$ is assumed to be $300\,\mt{K}$ and mass $m$ is $4.65\times10^{-26}\,\mt{kg}$
+(calculated as molar mass of $\mt{N}_2$ divided by the Avogadro's number).
+
+\item 
+We can use the ideal gas law to approximate the volume of a single molecule 
+at a given temperature and momentum as follows:
+\begin{align}
+  pV &= \mu RT 
+  = \frac{1}{N_A} RT \\
+  V &= \frac{RT}{pN_A} 
+  = 4.14\times10^{-26}\,\mt{m}^3
+\end{align}
+The distance between the molecules is then approximately
+\begin{equation}
+  r \approx \sqrt[3]{V} = 
+  \sqrt[3]{\frac{RT}{pN_A}} =
+  \boxed{3.46\times10^{-9}\,\mt{m}}
+  \label{eq:atomic-distance-1}
+\end{equation}
+
+\item 
+The ratio of the two scales can be expressed using 
+(\ref{eq:wavelength-1}) and (\ref{eq:atomic-distance-1}):
+\begin{equation}
+  \frac{\lambda}{r}
+  = 
+  \frac{h}{\sqrt{3kTm}} \divisionsymbol
+  \sqrt[3]{\frac{RT}{pN_A}}
+  = 
+  \frac{h\sqrt[3]{pN_A}}{\sqrt{3km}\sqrt[3]{R}}\cdot T^{-5/6}
+\end{equation}
+Now, assuming the scales are comparable, this ratio is equal to one. 
+Hence, the temperature can be expressed as
+\begin{equation}
+  T = 
+  \left(\frac{\sqrt{3km}\sqrt[3]{R}}{h\sqrt[3]{pN_A}}\right)^{6/5} =
+  \boxed{1.1\,\mt{K}}
+\end{equation}
+\end{alphabetize}
+
+\newpage
+%Done
+
+\problem {Uncertainty principle in solids}
+\subsection{Part 1.}
+In a metal, the conduction electrons are not attached to any one atom,
+but are relatively free to move throughout the entire metal.
+Consider a cube of copper measuring $L=1.0\,\mt{cm}$ on each edge.
+\begin{alphabetize}
+\item 
+  What is the uncertainty in any one component of the momentum of an electron
+  confined to the metal?
+
+\item 
+  Estimate the average kinetic energy of an electron in the metal.
+  You can assume that $\Delta p = \sqrt{\Delta p_x^2 + \Delta p_y^2 +\Delta p_z^2}$.
+
+\item 
+  The heat capacity of copper is about 24.5 Joules per Kelvin per mole.
+  Would the contribution of this motion to the internal energy of the copper 
+  be important at room temperature? What do you conclude from this?
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\item
+If we model the cube as a three dimensional infinite potential well, 
+the allowed wavefunctions for a given dimension are
+\begin{equation}
+  \psi_n(x) = \sqrt{\frac{2}{L}}\sin(k_n x), \quad k_n = \frac{n\pi}{L}
+  \label{eq:wavefunction-2}
+\end{equation}
+Assuming the electrons are in the ground state ($n = 1$), 
+their wavefunction is 
+\begin{equation}
+  \psi_1(x) = \sqrt{\frac{2}{L}}\sin(\frac{\pi x}{L})
+\end{equation}
+We will find $\D{p_x}$ for $\psi_1$ using 
+\begin{equation}
+  \D{p_x} = \sqrt{\langle p_x^2 \rangle - \langle p_x \rangle^2}
+  \label{eq:uncertainty-2}
+\end{equation}
+But first, we need to find $\langle p_x \rangle$ and $\langle p_x^2 \rangle$.
+The former is zero, by symmetry. 
+The latter we will have to find using the operator 
+$\hat{p_x}^2 = \left( -i\hbar \frac{\partial }{\partial x} \right)^2 = -\hbar^2 \frac{\partial^2 }{\partial x^2}$.
+\begin{equation}
+\begin{aligned}
+  \langle p_x^2 \rangle 
+  &=
+  \int_{0}^{L} \psi_1^*(x) \hat{p}^2 \psi_1(x) \, dx
+  \\&=
+  \int_{0}^{L} 
+  \sqrt{\frac{2}{L}}\sin(\frac{\pi x}{L})
+  \left[
+    -\hbar^2 \frac{\partial^2 }{\partial x^2}
+    \left(
+    \sqrt{\frac{2}{L}}\sin(\frac{\pi x}{L})
+    \right)
+  \right] dx
+  \\&=
+  \int_{0}^{L} 
+  \sqrt{\frac{2}{L}}\sin(\frac{\pi x}{L})
+  \left[
+    -\hbar^2
+    \left(
+      -\sqrt{\frac{2}{L}}
+      \sin(\frac{\pi x}{L})\cdot\frac{\pi^2}{L^2}
+    \right)
+  \right] dx
+  \\&=
+  \frac{2\pi^2\hbar^2}{L^3}\int_{0}^{L} 
+  \sin^2\left(\frac{\pi x}{L}\right)
+  dx
+  \\&=\dots\\&=
+  \frac{2\pi^2\hbar^2}{L^2}
+  \left[
+  \frac{x}{2L} - \frac{\sin(2\pi x/L)}{4\pi}
+  \right]_0^L
+  =
+  \frac{\pi^2\hbar^2}{L^2}
+\end{aligned}
+\end{equation}
+Substituting this result into (\ref{eq:uncertainty-2}), 
+we obtain the uncertainty:
+\begin{equation}
+  \D{p_x} 
+  = \sqrt{\langle p_x^2 \rangle - \langle p_x \rangle^2}
+  = \sqrt{\frac{\pi^2\hbar^2}{L^2} - 0} 
+  = \frac{\pi\hbar}{L} 
+  = \boxed{3.3\times10^{-32}\;\mt{kg\,m/s}} 
+  \label{eq:uncertainty-complete-2}
+\end{equation}
+
+\item 
+The average total energy can be found as the energy of the ground state 
+$E_1 = \frac{\hbar^2\pi^2}{2mL}$, 
+but counted thrice (once for each dimension):
+\begin{equation}
+  E = E_x + E_y + E_z = 3\cdot\frac{\hbar^2\pi^2}{2mL} 
+  = \boxed{1.8\times10^{-35}\,\mt{J}}
+  \label{eq:kinetic-energy-2}
+\end{equation}
+
+\item 
+With mole of electrons only carrying around $E\cdot N_A \approx 10^{-11}\,\mt{J.}$ 
+of energy according to our calculations, 
+the contribution of these ground state electrons 
+to the total internal energy of copper is negligible.
+Still, we are looking at a very poor approximation 
+(only ground state electrons), hence we should not expect it to account for 
+the internal energy of copper or relate to its heat capacity.
+\end{alphabetize}
+
+\subsection{Part 2.}
+In a crystal, the atoms are a certain distance apart from each other; 
+that is, each atom must be localized to within the inter-atomic distance.
+\begin{alphabetize}[resume]
+\item What is the minimum uncertainty in the momentum of the atoms in copper
+  that have an inter-atomic distance of $L=0.25\,\mt{nm}$?
+
+\item What is the average kinetic energy of such a copper atom? 
+  When considering all the copper atoms, is this contribution 
+  to the internal energy of copper important at room temperature?
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\skipto{d}
+\item Modelling the copper atom as a three dimensional infinite potential well, 
+  we can use the results of part one 
+  (\ref{eq:wavefunction-2}-\ref{eq:uncertainty-complete-2}) 
+  to find the momentum uncertainty as 
+  \begin{equation}
+    \begin{aligned}
+      \D{p} 
+      &= \sqrt{\D{p_x}^2+\D{p_y}^2+\D{p_z}^2} 
+      \\&= \sqrt{
+      \left(\frac{\pi\hbar}{L}\right)^2 + 
+      \left(\frac{\pi\hbar}{L}\right)^2 + 
+      \left(\frac{\pi\hbar}{L}\right)^2} 
+      \\&=
+      \frac{\pi\hbar\sqrt{3}}{L} 
+      = \boxed{2.3\times10^{-24}\;\mt{kg\,m/s}}
+    \end{aligned}
+  \end{equation}
+
+\item Using the same model, we can use (\ref{eq:kinetic-energy-2}) 
+  to express the average kinetic energy as
+  \begin{equation}
+    E = E_x + E_y + E_z = 3\cdot\frac{\hbar^2\pi^2}{2mL} 
+    = \boxed{6.6\times10^{-30}\,\mt{J}}
+  \end{equation}
+  Still, a very small number compared to total internal energy of copper.
+\end{alphabetize}
+\newpage
+%Done
+
+\problem{Wavefunction and uncertainty principle}
+A particle is described 
+at a certain instance in time by the following wavefunction:
+\begin{equation}
+  \begin{cases}
+    \psi(x) = Ax(L-x), & x\in[0,L]\\
+    \psi(x) = 0,       & x\notin[0,L]
+  \end{cases}
+\end{equation}
+\begin{alphabetize}
+\item Find $A$ from the normalization condition 
+  $\int_{-\infty}^{\infty} \abs{\psi(x)}^2dx = 1 $
+
+\item Sketch the wavefunction $\psi(x)$ 
+  and the corresponding probability density distribution $\rho(x)$.
+
+\item Calculate the expectation values $\langle x \rangle$ and $\langle p \rangle$.
+
+\item Calculate the expectation values $\langle x^2 \rangle$ and $\langle p^2 \rangle$.
+
+\item The uncertainty of any physical observable $O$ is defined as 
+  \begin{equation}
+    \D O = \sqrt{\langle O^2 \rangle - \langle O \rangle^2}
+    \label{eq:uncertainty-3}
+  \end{equation}
+  Calculate $\D x$ and $\D p$ for $\psi(x)$.
+
+\item Does $\psi(x)$ satisfy the Heisenberg uncertainty principle?
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\item To find $A$ we just need to evaluate the integral:
+\begin{equation}
+\begin{aligned}
+  \int_{-\infty}^{\infty} 
+  \abs{\psi(x)}^2dx 
+  &= 
+  \int_{0}^{L} 
+  \abs{Ax(L-x)}^2dx 
+  \\&= 
+  \int_{0}^{L} 
+  A^2x^2(L-x)^2dx 
+  \\&= 
+  \frac{L^2A^2x^3}{3}
+  - \frac{2A^2Lx^4}{4}
+  + \frac{A^2x^5}{5}
+  \;\Bigg|_{0}^{L} 
+  \\&= 
+  \frac{A^2L^5}{3}
+  - \frac{A^2L^5}{2}
+  + \frac{A^2L^5}{5}
+  \\&=
+  A^2L^5/30
+\end{aligned}
+\end{equation}
+This value is supposed to be equal to 1, hence $\boxed{A = \sqrt{30/L^5}}$.
+
+\item 
+The wavefunction is an inverted parabola, containing only real positive values. 
+Hence, the shape of $\psi(x)$ is easy to describe. 
+And $\rho(x)$, being defined as the square of the wavefunction is just going 
+to be a shorter version of $\psi(x)$.
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{hw-3.wavefunctions.jpg}
+\end{figure}
+
+\item 
+We can expect $\langle x \rangle$ to be $L/2$ 
+due to the underlying symmetry of the parabola $\psi(x)$.
+We will integrate to confirm our assumption:
+\begin{equation}
+  \begin{aligned}
+    \langle x \rangle 
+    &=
+    \int_{0}^{L} \psi^*(x)x\psi(x) \, dx
+    \\&=
+    \int_{0}^{L} x \cdot [Ax(L-x)]^2 \, dx
+    \\&=
+    \frac{A^2L^2x^4}{4} -
+    \frac{2A^2Lx^5}{5} +
+    \frac{A^2x^6}{6}
+    \Bigg|^L_0
+    \\&=
+    \frac{30L}{4} - \frac{60L}{5} + \frac{30L}{6} 
+    =
+    \boxed{L/2}
+  \end{aligned}
+  \label{eq:expected-x-3}
+\end{equation}
+
+To find $\langle p \rangle$ we will use the momentum operator 
+$\hat{p} = -i\hbar \frac{\partial }{\partial x}$.
+\begin{equation}
+  \begin{aligned}
+    \langle p \rangle 
+    &= 
+    \int_{0}^{L} \psi^*(x)\hat{p}\psi(x) \, dx
+    \\&= 
+    \int_{0}^{L} 
+    Ax(L-x)\left[-i\hbar\frac{\partial (AxL-Ax^2)}{\partial x}\right] \, dx
+    \\&=
+    -i\hbar A^2\int_{0}^{L} 
+    x(L-x)(L-2x) \, dx
+    \\&=
+    \boxed{0} \quad \text{(due to antisymmetry about $L/2$)}
+  \end{aligned}
+  \label{eq:expected-p-3}
+\end{equation}
+
+\item 
+To find $\langle x^2 \rangle$ we will use 
+$\hat{x}^2 = (x)^2 = x^2$.
+\begin{equation}
+  \begin{aligned}
+    \langle x^2 \rangle 
+    &=
+    \int_{0}^{L} \psi^*(x)x^2\psi(x) \, dx
+    \\&=
+    \int_{0}^{L} 
+    x^2 \cdot [Ax(L-x)]^2 \, dx
+    \\&=
+    \frac{A^2L^2x^5}{5} -
+    \frac{2A^2Lx^6}{6} +
+    \frac{A^2x^7}{7}
+    \Bigg|^L_0
+    \\&=
+    \frac{30L^2}{5} - \frac{60L^2}{6} + \frac{30L^2}{7} 
+    = \boxed{2L^2/7}
+  \end{aligned}
+  \label{eq:expected-x2-3}
+\end{equation}
+
+Similarly, to find $\langle p^2 \rangle$ we will use 
+$\hat{p}^2 = \left( -i\hbar \frac{\partial }{\partial x} \right)^2 =
+-\hbar^2 \frac{\partial^2}{\partial x^2}$.
+\begin{equation}
+  \begin{aligned}
+    \langle p^2 \rangle 
+    &=
+    \int_{0}^{L} \psi^*(x)\hat{p}^2\psi(x) \, dx
+    \\&=
+    \int_{0}^{L} 
+    Ax(L-x)\left[-\hbar^2\frac{\partial^2 (AxL-Ax^2)}{\partial x^2}\right] \, dx
+    \\&=
+    \int_{0}^{L} 
+    Ax(L-x)\bigl[-\hbar^2(-2A)\bigr] \, dx
+    \\&=
+    \int_0^L
+    2A^2\hbar^2 x(L-x) \, dx
+    \\&=
+    A^2L\hbar^2 x^2 - \frac{2}{3} A^2\hbar^2 x^3
+    \;\Bigg|^L_0
+    \\&=
+    \frac{A^2L^3\hbar^2}{3} = 
+    \boxed{ \frac{10\hbar^2}{L^2}}
+  \end{aligned}
+  \label{eq:expected-p2-3}
+\end{equation}
+
+\item 
+  Evaluating the uncertainties is just using (\ref{eq:uncertainty-3}) 
+  along with the values we calculated.\par
+  For $\D{x}$ its (\ref{eq:expected-x-3}) and (\ref{eq:expected-x2-3}).
+  \begin{equation}
+    \D{x} = \sqrt{\langle x^2 \rangle - \langle x \rangle^2} 
+    = \sqrt{(2L^2/7)-(L/2)^2} 
+    = \boxed{\frac{\sqrt{7} L}{14}}
+    \label{eq:uncertainty-x-3}
+  \end{equation}
+
+  For $\D{p}$ its (\ref{eq:expected-p-3}) and (\ref{eq:expected-p2-3}).
+  \begin{equation}
+    \D{p} = \sqrt{\langle p^2 \rangle - \langle p \rangle^2} 
+    = \sqrt{\frac{10\hbar^2}{L^2} - 0} 
+    = \boxed{\frac{\sqrt{10} \hbar}{L}}
+    \label{eq:uncertainty-p-3}
+  \end{equation}
+
+\item
+The Heisenberg uncertainty principle is satisfied, since
+\begin{equation}
+  \D{p}\D{x} = 
+    \frac{\sqrt{10} \hbar}{L} \cdot 
+    \frac{\sqrt{7} L}{14}
+    = 
+    \frac{\sqrt{70}\hbar}{14}
+    \approx 
+    0.598\hbar 
+    \geq \hbar/2 
+\end{equation}
+\end{alphabetize}
+\newpage
+%Done
+
+\problem{Superposition in the infinite well}
+Consider an infinite potential well, 
+where particles are confined to the region between $x=0$ and $x=L$. 
+The normalized energy eigenfunctions are 
+$\psi_n=\sqrt{\frac{2}{L}}\sin(k_nx)$,
+with corresponding energy eigenvalues 
+$E_n\,(n=1,2,3,\dots)$
+Now suppose that at time $t = 0$ we place a particle 
+in the infinite well in the state:
+\begin{equation}
+  \Psi(x,t=0) = 
+  \sqrt{\frac{1}{6}}\psi_1 + \sqrt{\frac{1}{3}}\psi_2 + \sqrt{\frac{1}{2}}\psi_3
+\end{equation}
+
+\begin{alphabetize}
+\item How does $\Psi$ evolve with time? Write down the expression for $\Psi(x,t)$.
+  
+\item Calculate the expectation value of energy, $\langle E \rangle$, 
+  for the particle described by $\Psi(x,t)$. 
+  Does this quantity change with time?
+
+\item What is the probability of measuring the energy equal to $\langle E \rangle$ 
+  as a result of a single measurement at $t=0$? At a later time $t=t_1$.
+
+\item What energy values will be observed as a result of a single measurement at 
+  $t=0$ and with what probabilities? How do these probabilities change with time?
+
+\item The energy of the particle is found to be $E_2$ as a result of 
+  a single measurement at $t = t_1$. 
+  Write down the wave function $\Psi(x,t)$ which describes 
+  the state of the particle for $t > t_1$. 
+  What energy values will be observed 
+  and with what probabilities at a time $t_2 > t_1$?
+
+\item Construct another normalized wave function $\Phi(x,0)$ for which 
+  measurements of energy yield the same expectation value 
+    $\langle E \rangle$ as for $\Psi(x,0)$;
+  but the only measurement outcomes observed are $E_1$ and $E_3$.
+\end{alphabetize}
+
+\solution 
+\begin{alphabetize}
+\item With unchanging potential $V$, we have a time-independent system.
+  The solution to those (through TISO) take the general form 
+  \begin{equation}
+    \psi(x,t) = \psi_0(x)f(t) = \psi_0(x) e^{-iEt/\hbar}
+  \end{equation}
+  Hence, for our system we can expect 
+  \begin{equation}
+    \boxed{
+    \Psi(x,t) = 
+    \sqrt{\frac{1}{6}}\psi_1 \cdot e^{-iE_1t/\hbar} + 
+    \sqrt{\frac{1}{3}}\psi_2 \cdot e^{-iE_2t/\hbar} + 
+    \sqrt{\frac{1}{2}}\psi_3 \cdot e^{-iE_3t/\hbar}}
+  \end{equation}
+
+\item For the given wavefunction of the form $\Psi(x) = \sum_{k=1}^n c_k\psi_k$;
+  we can find $\langle E \rangle$ using the probabilities $c_k$ of the corresponding 
+  eigen states as follows 
+  \begin{equation}
+    \langle E \rangle = 
+    \sum_{k=1}^n c_k^2E_k =
+    \left(\sqrt{\frac{1}{6}}\right)^2 \frac{\hbar^2\pi^2}{2mL^2} +
+    \left(\sqrt{\frac{1}{3}}\right)^2 \frac{4\hbar^2\pi^2}{2mL^2} +
+    \left(\sqrt{\frac{1}{2}}\right)^2 \frac{9\hbar^2\pi^2}{2mL^2} =
+    \boxed{\frac{3\hbar^2\pi^2}{mL^2}}
+    \label{eq:expected-E-4}
+  \end{equation}
+  Note that this quantity \textbf{does not change with time}, 
+  since the energy of every eigenstate is constant. 
+  Over time, the phases of these states will shift, but not their energy.
+
+\item We can only measure eigenstates and their energies,
+  hence, we can only observe
+  \begin{equation}
+    E_1 = \frac{\hbar^2\pi^2}{mL^2} \qquad
+    E_2 = \frac{4\hbar^2\pi^2}{mL^2} \qquad
+    E_3 = \frac{9\hbar^2\pi^2}{mL^2}
+    \label{eq:energies-4}
+  \end{equation}
+  Since $\langle E \rangle$ we found does not correspond to an eigenstate,
+  \textbf{we can never observe it}; not at a time $t=0$, nor at a later time 
+  ($\langle E \rangle$ will never correspond to an eigenstate, since neither change over time).
+
+\item For the given wavefunction of the form
+  \begin{equation}
+    \Psi(x,t) = \sum_{k=1}^n c_k\psi_k e^{-iE_kt/\hbar}
+  \end{equation}
+  We can find the probability of the eigenstate $\psi_k$ as 
+  \begin{equation}
+    P_k(t) 
+    = \abs{c_k e^{-iE_kt/\hbar}}^2 
+    = \abs{c_k}^2 \abs{e^{-iE_kt/\hbar}}^2 
+    = \abs{c_k}^2
+  \end{equation}
+  This proves that the probability of a given eigenstate is constant,
+  hence \textbf{the probability of finding any given energy is constant} too.
+  In our case, the specific probabilities are 
+  \begin{equation}
+    P_1 = \abs{c_1}^2 = 1/6 \qquad
+    P_2 = \abs{c_2}^2 = 1/3 \qquad
+    P_3 = \abs{c_3}^2 = 1/2
+  \end{equation}
+  And they correspond to the energies outlined in (\ref{eq:energies-4}).
+
+\item After the measurement, the wavefunction collapses into $\psi_2$.
+  Hence, in the absence of other measurements, the wave function is 
+  \begin{equation}
+    \Psi(x,t) = \psi_2 e^{-iE_2t/\hbar}
+  \end{equation}
+  The time component $e^{-iE_2t/\hbar}$ stays the same,
+  since the system still has to obey TISO.
+  
+  Once the wavefunction collapses, 
+  any repeated energy measurements will only measure the collapsed state $E_2$.
+
+\item Wavefunction $\Phi(x,0)$ such that any measurements yield $E_1$ or $E_3$ 
+  must only consist of eigenfunctions $\psi_1$ and $\psi_3$:
+  \begin{equation}
+    \Phi(x,0) = c_1\psi_1 + c_2\psi_3
+  \end{equation}
+  These coefficients determine $\langle E \rangle$ through the following relation
+  \begin{equation}
+    \langle E \rangle = 
+    \sum_{k=1}^{n}\abs{c_k}^2 E_k =
+    \abs{c_1}^2E_1 + \abs{c_3}^2E_3
+  \end{equation}
+  Substituting (\ref{eq:expected-E-4}) and (\ref{eq:energies-4}) 
+  into the relation we obtain
+  \begin{equation}
+    \underbrace{\frac{3\hbar^2\pi^2}{mL^2}}_{\langle E \rangle}
+    = 
+    \abs{c_1}^2 
+    \underbrace{\frac{\hbar^2\pi^2}{mL^2}}_{E_1} + 
+    \abs{c_3}^2 
+    \underbrace{\frac{9\hbar^2\pi^2}{mL^2}}_{E_3}
+    \label{eq:energy-unsimplified-4}
+  \end{equation}
+  Simplify that relation and recall the probabilistic nature of $c_k$
+  $(\sum_{k=1}^{n}\abs{c_k}^2 = 1)$: 
+  \begin{equation}
+    \begin{cases}
+      3 = \abs{c_1}^2 + 9\abs{c_3}^2 
+      &\leftarrow \text{Simplified relation (\ref{eq:energy-unsimplified-4})}\\
+      1 = \abs{c_1}^2 + \abs{c_3}^2 
+      &\leftarrow \sum_{k=1}^{n}\abs{c_k}^2 = 1
+    \end{cases}
+  \end{equation}
+  This is a linear system that can be be easily solved:
+  \begin{equation}
+    \begin{cases}
+      \abs{c_1}^2 = 3/4 \\
+      \abs{c_3}^2 = 1/4
+    \end{cases}
+    \quad\Rightarrow\quad
+    \begin{cases}
+      c_1 = \sqrt{3/4} \\
+      c_3 = \sqrt{1/4}
+    \end{cases}
+  \end{equation}
+  Plugging this into our wavefunction, the final form is 
+  \begin{equation}
+    \Phi(x,0) = \sqrt{\frac{3}{4}}\psi_1 + \sqrt{\frac{1}{4}}\psi_3
+  \end{equation}
+\end{alphabetize}
+\end{document}

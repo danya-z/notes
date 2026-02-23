@@ -1,0 +1,775 @@
+\documentclass{problemset}
+
+\title{MA351. Homework 3}
+\author{Danya Zh}
+\date{\today}
+
+\newenvironment{amatrix}[1]{%
+  \left(%
+    \begin{array}{@{}*{#1}{c}|c@{}}%
+}{%
+    \end{array}%
+  \right)%
+}
+
+\begin{document}
+\problem*[Ex. 1.93]{}
+For each matrix $A$ and each vector $X$, compute $AX$
+\begin{alphabetize}
+  \item 
+    $A = 
+    \begin{bmatrix}
+      1 & 0 & -3 & 2 \\
+      2 & -2 & 1 & 1 \\
+      3 & 2 & -2 & -3
+    \end{bmatrix},\;
+    X=
+    \begin{bmatrix}
+      1 \\ 2 \\ 3 \\ 4
+    \end{bmatrix}$
+  \item  
+    $A = 
+    \begin{bmatrix}
+      -5 & 17 \\
+      4 & 2 \\
+      3 & 1 \\
+      5 & -5
+    \end{bmatrix},\;
+    X =
+    \begin{bmatrix}
+      2 \\ 1
+    \end{bmatrix}$
+  \item 
+    $A = 
+    \begin{bmatrix}
+      1 & 2 & 3 \\
+      4 & 5 & 6
+    \end{bmatrix},\;
+    X=
+    \begin{bmatrix}
+      x \\ y \\ z
+    \end{bmatrix}$
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+  \item 
+    $AX = 
+    \begin{bmatrix}
+      1 & 0 & -3 & 2 \\
+      2 & -2 & 1 & 1 \\
+      3 & 2 & -2 & -3
+    \end{bmatrix}\cdot
+    \begin{bmatrix}
+      1 \\ 2 \\ 3 \\ 4
+    \end{bmatrix} =
+    \begin{bmatrix}
+      1+0-9+8 \\
+      2-4+3+4\\
+      3+4-6-12
+    \end{bmatrix}=
+    \begin{bmatrix}
+      0 \\
+      5\\
+      -11
+    \end{bmatrix} $
+
+  \item  
+    $AX =
+    \begin{bmatrix}
+      -5 & 17 \\
+      4 & 2 \\
+      3 & 1 \\
+      5 & -5
+    \end{bmatrix}\cdot
+    \begin{bmatrix}
+      2 \\ 1
+    \end{bmatrix}=
+    \begin{bmatrix}
+      -10+17 \\
+      8+2 \\
+      6+1 \\
+      10-5
+    \end{bmatrix}=
+    \begin{bmatrix}
+      7 \\
+      10 \\
+      7 \\
+      5
+    \end{bmatrix} $
+
+  \item 
+    $AX = 
+    \begin{bmatrix}
+      1 & 2 & 3 \\
+      4 & 5 & 6
+    \end{bmatrix}\cdot
+    \begin{bmatrix}
+      x \\ y \\ z
+    \end{bmatrix}=
+    \begin{bmatrix}
+      x+2y+3z\\
+      4x+5y+6z
+    \end{bmatrix} $
+\end{alphabetize}
+% DONE
+\newpage
+
+\problem*[Ex. 1.96]{}
+Find the nullspace for each of the matrices $A$ in Ex. 1.93. 
+Express each answer as a span.
+
+\solution
+Finding the nullspace of a system comes down to solving $AX = 0$,
+which can be done with Gauss Elimination as follows.
+\begin{alphabetize}
+\item $
+  \begin{bmatrix}
+    1 & 0 & -3 & 2 \\
+    2 & -2 & 1 & 1 \\
+    3 & 2 & -2 & -3
+  \end{bmatrix} \Rightarrow
+  \begin{bmatrix}
+    1 & 0 & -3 & 2 \\
+    0 & 2 & 7 & -9 \\
+    0 & -2 & 7 & -3 
+  \end{bmatrix} \Rightarrow
+  \begin{bmatrix}
+    1 & 0 & -3 & 2 \\
+    0 & 2 & 0 & -3 \\
+    0 & 0 & 7 & -6 
+  \end{bmatrix}\Rightarrow
+  \mt{Null}(A) = \alpha
+  \begin{bmatrix}
+    4/7 \\ 3/2 \\ 6/7 \\ 1
+  \end{bmatrix}$
+  The same answer can be described as a span: $
+  \mt{Null}(A) = \mt{Span}
+  \left\{ \begin{bmatrix}
+    4/7 & 3/2 & 6/7 & 1
+  \end{bmatrix}^t\right\}$
+
+\item$
+  \begin{bmatrix}
+    -5 & 17 \\
+    4 & 2 \\
+    3 & 1 \\
+    5 & -5
+  \end{bmatrix}\Rightarrow
+  \begin{bmatrix}
+    1 & -1 \\
+    0 & 6 \\
+    0 & 4 \\
+    0 & 12
+  \end{bmatrix}\Rightarrow
+  \begin{bmatrix}
+    1 & 0 \\
+    0 & 1 \\
+    0 & 0 \\
+    0 & 0
+  \end{bmatrix}\Rightarrow
+  \mt{Null}(A) =
+  \begin{bmatrix}
+    0 \\ 0
+  \end{bmatrix} =
+  \mt{Span}
+  \left\{\begin{bmatrix}
+    0 \\ 0
+  \end{bmatrix}\right\}$
+
+\item$
+  \begin{bmatrix}
+    1 & 2 & 3 \\
+    4 & 5 & 6
+  \end{bmatrix} \Rightarrow
+  \begin{bmatrix}
+    1 & 2 & 3 \\
+    0 & -3 & -6
+  \end{bmatrix} \Rightarrow
+  \begin{bmatrix}
+    1 & 0 & -1 \\
+    0 & 1 & 2
+  \end{bmatrix} \Rightarrow
+  \mt{Null}(A) = \alpha
+  \begin{bmatrix}
+    1 \\ -2 \\ 1
+  \end{bmatrix} =
+  \mt{Span}
+  \left\{\begin{bmatrix}
+    1 \\ -2 \\ 1
+  \end{bmatrix}\right\}$
+\end{alphabetize}
+\textit{[Note: $\alpha\in\R$]}
+% DONE
+\newpage
+
+\problem*[Ex. 1.105]{}
+Let $A$ be the matrix 
+\[
+  A =
+  \begin{pmatrix}
+    1  & -1 & 1 & 3  & 0  & 3 & 6 \\
+    2  & -2 & 2 & 6  & 0  & 1 & 7 \\
+    -1 & 1  & 1 & -1 & -2 & 0 & 1 \\
+    4  & -4 & 1 & 9  & 3  & 0 & 6
+  \end{pmatrix}
+\]
+\begin{alphabetize}
+\item Find the general solution to the system of equations in the variables
+  $x_1,\dotsc,x_6$ whose augmented matrix is $A$.
+\item Find the nullspace for the following matrix $B$. 
+  Compare your answer with part (a). 
+  \[
+    B = 
+    \begin{pmatrix}
+      1  & -1 & 1 &  3 & 0 & 3 \\
+      2  & -2 & 2 &  6 & 0 & 1 \\
+      -1 &  1 & 1 & -1 &-2 & 0 \\
+      4  & -4 & 1 &  9 & 3 & 0 
+    \end{pmatrix}
+  \]
+  What theorem does this exercise demonstrate?
+\item I claim that the general solution to the system described in part (a)
+  may be expressed as 
+  \[
+    \begin{bmatrix}
+      -1 \\ 1 \\ 2 \\ 1 \\ 1 \\ 1
+    \end{bmatrix} + s
+    \begin{bmatrix}
+      1 \\ 1 \\ 0 \\ 0 \\ 0 \\ 0
+    \end{bmatrix} + t
+    \begin{bmatrix}
+      -2 \\ 0 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + u
+    \begin{bmatrix}
+      -1 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0
+    \end{bmatrix}
+  \]
+  where $s$, $t$, and $u$ are arbitrary parameters. Am I right? 
+  Explain your answer on the basis of the translation theorem.
+\item I claim that the general solution to the system described in part (a) 
+  may be expressed as
+  \[
+    \begin{bmatrix}
+      -1 \\ 1 \\ 2 \\ 1 \\ 1 \\ 1
+    \end{bmatrix} + s^*
+    \begin{bmatrix}
+      -1 \\ 1 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + t^*
+    \begin{bmatrix}
+      -2 \\ 0 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + u^*
+    \begin{bmatrix}
+      -1 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0
+    \end{bmatrix}
+  \]
+  where $s^*$, $t^*$, and $u^*$ are arbitrary parameters. Am I right? 
+  Explain your answer on the basis of the translation theorem.
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\item We can find the solution to a system using Gauss Elimination:
+  \begin{multline*}
+    \begin{amatrix}{6}
+      1  & -1 & 1 & 3  & 0  & 3 & 6 \\
+      2  & -2 & 2 & 6  & 0  & 1 & 7 \\
+      -1 & 1  & 1 & -1 & -2 & 0 & 1 \\
+      4  & -4 & 1 & 9  & 3  & 0 & 6
+    \end{amatrix}
+    \Rightarrow 
+    \begin{amatrix}{6}
+      1 & -1 & 1  & 3  & 0  & 3    & 6  \\
+      0 &  0 & 0  & 0  & 0  & -5   & -5 \\
+      0 &  0 & 2  & 2  & -2 & 3    & 7  \\
+      0 &  0 & -3 & -3 & 3  & -12  & -18
+    \end{amatrix}\Rightarrow\\
+    \Rightarrow 
+    \begin{amatrix}{6}
+      1 & -1 & 1  & 3  & 0  & 0 & 3 \\
+      0 &  0 & 0  & 0  & 0  & 1 & 1 \\
+      0 &  0 & 2  & 2  & -2 & 0 & 4 \\
+      0 &  0 & -3 & -3 & 3  & 0 & -6 
+    \end{amatrix}
+    \Rightarrow 
+    \begin{amatrix}{6}
+      1 & -1 & 0 & 2 & 1  & 0 & 1 \\
+      0 &  0 & 1 & 1 & -1 & 0 & 2 \\
+      0 &  0 & 0 & 0 & 0  & 1 & 1 \\
+      0 &  0 & 0 & 0 & 0  & 0 & 0 
+    \end{amatrix}
+  \end{multline*}
+  From which we can back-substitute to get the following solution
+  \[
+    \begin{bmatrix}
+      x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5 \\ x_6
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+      1 \\ 0 \\ 2 \\ 0 \\ 0 \\ 1
+    \end{bmatrix}
+    +s
+    \begin{bmatrix}
+      1 \\ 1 \\ 0 \\ 0 \\ 0 \\ 0
+    \end{bmatrix}
+    +t
+    \begin{bmatrix}
+      -2 \\ 0 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix}
+    +u
+    \begin{bmatrix}
+      -1 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0
+    \end{bmatrix}\quad\text{where }
+    s,t,u\in\R
+  \]
+
+\item Since matrix $B$ is equivalent to $A$ without the last (augmented) column,
+  we can use the same steps to find the solution:
+  \begin{multline*}
+    \begin{pmatrix}
+      1  & -1 & 1 & 3  & 0  & 3 \\
+      2  & -2 & 2 & 6  & 0  & 1 \\
+      -1 & 1  & 1 & -1 & -2 & 0 \\
+      4  & -4 & 1 & 9  & 3  & 0
+    \end{pmatrix}
+    \Rightarrow 
+    \begin{pmatrix}
+      1 & -1 & 1  & 3  & 0  & 3  \\
+      0 &  0 & 0  & 0  & 0  & -5 \\
+      0 &  0 & 2  & 2  & -2 & 3  \\
+      0 &  0 & -3 & -3 & 3  & -12
+    \end{pmatrix}\Rightarrow\\
+    \Rightarrow 
+    \begin{pmatrix}
+      1 & -1 & 1  & 3  & 0  & 0 \\
+      0 &  0 & 0  & 0  & 0  & 1 \\
+      0 &  0 & 2  & 2  & -2 & 0 \\
+      0 &  0 & -3 & -3 & 3  & 0
+    \end{pmatrix}
+    \Rightarrow 
+    \begin{pmatrix}
+      1 & -1 & 0 & 2 & 1  & 0 \\
+      0 &  0 & 1 & 1 & -1 & 0 \\
+      0 &  0 & 0 & 0 & 0  & 1 \\
+      0 &  0 & 0 & 0 & 0  & 0
+    \end{pmatrix}
+  \end{multline*}
+  From which we can back-substitute to get the following solution:
+  \[
+    \mt{Null}(A)
+    =
+    s
+    \begin{bmatrix}
+      1 \\ 1 \\ 0 \\ 0 \\ 0 \\ 0
+    \end{bmatrix}
+    +t
+    \begin{bmatrix}
+      -2 \\ 0 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix}
+    +u
+    \begin{bmatrix}
+      -1 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0
+    \end{bmatrix}\quad\text{where }
+    s,t,u\in\R
+  \]
+  Naturally, the solution differs from (a) only by a constant. 
+  This is a demonstration of the translation theorem (Thm. 1.10);
+  the solution we found for (a) is of the form $Z+n$ 
+  ($Z$ is a solution and $n\in\mt{Null}(B)$).
+
+\item By the translation theorem, 
+  all the solutions to the system described in part (a)
+  take form of $Z+n$ where $Z$ is a particular solution and $n\in\mt{Null}(B)$.
+  Hence 
+  \[
+    \begin{bmatrix}
+      -1 \\ 1 \\ 2 \\ 1 \\ 1 \\ 1
+    \end{bmatrix} + s
+    \begin{bmatrix}
+      1 \\ 1 \\ 0 \\ 0 \\ 0 \\ 0
+    \end{bmatrix} + t
+    \begin{bmatrix}
+      -2 \\ 0 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + u
+    \begin{bmatrix}
+      -1 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0
+    \end{bmatrix}
+  \]
+  Will express the solution space only if 
+\begin{itemize}
+  \item
+  $\begin{bmatrix} -1 & 1 & 2 & 1 & 1 & 1 \end{bmatrix}^t$
+  is \textbf{a} solution 
+\item 
+  $s \begin{bmatrix} \dots \end{bmatrix}^t
+  +t \begin{bmatrix} \dots \end{bmatrix}^t
+  +u \begin{bmatrix} \dots \end{bmatrix}^t $
+  is \textbf{the} nullspace.
+\end{itemize}
+  The former is true, since multiplying 
+  $\begin{bmatrix} -1 & 1 & 2 & 1 & 1 & 1 \end{bmatrix}^t$
+  with our matrix yields the augmented column:
+  \[
+    \begin{pmatrix}
+      1  & -1 & 1 & 3  & 0  & 3 \\
+      2  & -2 & 2 & 6  & 0  & 1 \\
+      -1 & 1  & 1 & -1 & -2 & 0 \\
+      4  & -4 & 1 & 9  & 3  & 0
+    \end{pmatrix}
+    \cdot\begin{bmatrix}
+      -1 \\ 1 \\ 2 \\ 1 \\ 1 \\ 1
+    \end{bmatrix}
+    =\begin{bmatrix}
+      -1 -1 +2 +3 +3 \\
+      -2 -2 +4 +6 +1 \\
+      1 + 1 +2 -1 -2 \\
+      -4 -4 +2 +9 +3 
+    \end{bmatrix}
+    =\begin{bmatrix}
+      6 \\ 7 \\ 1 \\ 6
+    \end{bmatrix}
+  \]
+  The latter is true, since 
+  $s \begin{bmatrix} \dots \end{bmatrix}^t
+  +t \begin{bmatrix} \dots \end{bmatrix}^t
+  +u \begin{bmatrix} \dots \end{bmatrix}^t $
+  is equivalent to the nullspace we found in (b).
+
+\item Here, we apply the same logic as in (c):
+  \[
+    \begin{bmatrix}
+      -1 \\ 1 \\ 2 \\ 1 \\ 1 \\ 1
+    \end{bmatrix} + s^*
+    \begin{bmatrix}
+      -1 \\ 1 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + t^*
+    \begin{bmatrix}
+      -2 \\ 0 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + u^*
+    \begin{bmatrix}
+      -1 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0
+    \end{bmatrix}
+  \]
+  Will express the solution space only if 
+\begin{itemize}
+  \item
+  $\begin{bmatrix} -1 & 1 & 2 & 1 & 1 & 1 \end{bmatrix}^t$
+  is \textbf{a} solution 
+\item 
+  $s^* \begin{bmatrix} \dots \end{bmatrix}^t
+  +t^* \begin{bmatrix} \dots \end{bmatrix}^t
+  +u^* \begin{bmatrix} \dots \end{bmatrix}^t $
+  is \textbf{the} nullspace.
+\end{itemize}
+  We already know the former to be true (see (c)).
+  To show the latter to be true we need to prove that
+  $s^* \begin{bmatrix} \dots \end{bmatrix}^t
+  +t^* \begin{bmatrix} \dots \end{bmatrix}^t
+  +u^* \begin{bmatrix} \dots \end{bmatrix}^t $
+  expresses the same space that we found in (b):
+  \[
+    \mt{Null}(B)=
+    s\begin{bmatrix}
+      1 \\ 1 \\ 0 \\ 0 \\ 0 \\ 0
+    \end{bmatrix} + t
+    \begin{bmatrix}
+      -2 \\ 0 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + u
+    \begin{bmatrix}
+      -1 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0
+    \end{bmatrix}
+    \quad\xLeftrightarrow{?}\quad
+    s^*\begin{bmatrix}
+      -1 \\ 1 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + t^*
+    \begin{bmatrix}
+      -2 \\ 0 \\ -1 \\ 1 \\ 0 \\ 0
+    \end{bmatrix} + u^*
+    \begin{bmatrix}
+      -1 \\ 0 \\ 1 \\ 0 \\ 1 \\ 0
+    \end{bmatrix}
+  \]
+  Luckily, these \textbf{are} equivalent, which is easy to see with the 
+  following substitutions:
+  \begin{align*}
+    s^*&=s \\ t^*&=s+t \\ u^*&=u
+  \end{align*}
+\end{alphabetize}
+% DONE
+\newpage
+
+\problem*[T/F 2.1]{}
+A $5\times27$ matrix can have six linearly independent columns.
+
+\subsection{Solution (False):}
+Consider the vector space $V$ of columns size 5. 
+Any $5\times27$ matrix represents an ordered set of $27$ elements of $V$.
+Now, consider any $6$ columns of a $5\times27$ matrix; 
+from \textit{Thm 2.1} these elements $V_1,\dotsc,V_6$ of a vector space are linearly independent iff
+the system $V_1x_1+\dotsb+V_6x_6=0$ only has a trivial solution.\par
+Our matrix can have six linearly independent columns only if there is a system 
+\[
+  V_1x_1+\dotsc+V_6x_6 = 0 
+  \quad\Longleftrightarrow\quad
+  \begin{pmatrix}
+    a_{1,1} & \dots & a_{1,6}\\
+    \vdots & \ddots & \vdots \\
+    a_{5,1} & \dots & a_{5,6}
+  \end{pmatrix}
+\]
+Has no non-trivial solutions. 
+However, since the system has more equations then variables, 
+it will always have infinitely many non-trivial solutions;
+hence \textbf{any} six columns will be linearly dependent,
+consequently \textbf{any} $27$ columns in a given $5\times27$ matrix 
+will be linearly dependent.
+% DONE
+\newpage
+
+\problem*[T/F 2.5]{}
+The functions $\cos^2(x)$, $\sin^2(x)$, $\sin(2x)$, and $\cos(2x)$ form a linearly independent set.
+
+\subsection{Solution (False):}
+Our functions are linearly dependent, since $\cos(2x)$ 
+can be represented as a linear sum of other elements in the set:
+\[
+  \cos(2x) = \cos^2x-\sin^2x
+\]
+% DONE
+\newpage
+
+\problem*[Ex. 2.1]{a,c,i}
+Test the given matrices for linear dependence 
+using the test for linear independence. 
+\begin{alphabetize}
+\item$ 
+  \begin{bmatrix} 1 \\ 2 \\ 1 \\ 2 \end{bmatrix},
+  \begin{bmatrix} 2 \\ 3 \\ -1 \\ 0 \end{bmatrix},
+  \begin{bmatrix} 1 \\ 0 \\ 1 \\ 0 \end{bmatrix}$
+
+\skipto{c}
+\item$
+  \begin{bmatrix} 1 & 2 & 1 \end{bmatrix}, 
+  \begin{bmatrix} 3 & -1 & 2 \end{bmatrix}, 
+  \begin{bmatrix} 7 & -7 & 4 \end{bmatrix}$
+
+\skipto{i}
+\item$
+  \begin{bmatrix} 4 & 2 & -1 \end{bmatrix},
+  \begin{bmatrix} 3 & 3 & 2 \end{bmatrix},
+  \begin{bmatrix} 1 & 0 & 1 \end{bmatrix}$
+\end{alphabetize}
+
+\solution
+Via the Test for Independence (Thm. 2.1) matrices $A_1$ through $A_n$ are linearly dependent, 
+iff $A_1x_1 + \dots + A_nx_n = 0$ only has trivial solutions. 
+Hence, for each set of these matrices, 
+we will construct said linear system and see if it has non-trivial solutions.
+\begin{alphabetize}
+\item Convert the set of columns into a matrix:
+  \[
+    \begin{bmatrix} 1 \\ 2 \\ 1 \\ 2 \end{bmatrix},
+    \begin{bmatrix} 2 \\ 3 \\ -1 \\ 0 \end{bmatrix},
+    \begin{bmatrix} 1 \\ 0 \\ 1 \\ 0 \end{bmatrix} 
+    \Rightarrow
+    \begin{bmatrix} 1 & 2  & 1 \\
+      2 & 3  & 0 \\
+      1 & -1 & 1 \\
+      2 & 0  & 0 \end{bmatrix}
+  \]
+  \textit{(Note that this conversion represents the system $A_1x_1+A_2x_2+A_3x_3=0$)}\par
+  Apply Gauss elimination to find the solutions:
+  \begin{align*}
+    \begin{bmatrix} 1 & 2  & 1 \\
+      2 & 3  & 0 \\
+      1 & -1 & 1 \\
+      2 & 0  & 0 \end{bmatrix}
+      \Rightarrow
+    \begin{bmatrix} 
+      1 & 0  & 0 \\
+      0 & 3  & 0 \\
+      0 & 2  & 1 \\
+      0 & -1 & 1 \\
+    \end{bmatrix}
+      \Rightarrow
+    \begin{bmatrix} 
+      1 & 0 & 0 \\
+      0 & 1 & 0 \\
+      0 & 0 & 1 \\
+      0 & 0 & 0 \\
+    \end{bmatrix}
+    \Rightarrow 
+    X = 
+    \begin{bmatrix}
+      0 \\ 0 \\ 0  
+    \end{bmatrix}
+  \end{align*}
+  The system has only trivial solutions, hence it is linearly independent.
+
+\skipto{c}
+\item Convert the set of rows into a matrix:
+  \[
+    \begin{bmatrix} 1 & 2 & 1 \end{bmatrix},
+    \begin{bmatrix} 3 & -1 & 2 \end{bmatrix},
+    \begin{bmatrix} 7 & -7 & 4 \end{bmatrix}
+    \Rightarrow
+    \begin{bmatrix} 
+      1 & 3 & 7 \\
+      2 & -1 & -7 \\
+      1 & 2 & 4 
+    \end{bmatrix}
+  \]
+  \textit{(Note that this conversion represents the system $A_1x_1+A_2x_2+A_3x_3=0$)}\par
+  Apply Gauss Elimination to find the solutions:
+  \[
+    \begin{bmatrix} 
+      1 & 3 & 7 \\
+      2 & -1 & -7 \\
+      1 & 2 & 4 
+    \end{bmatrix}
+    \Rightarrow
+    \begin{bmatrix} 
+      1 & 3 & 7 \\
+      0 & -7 & -21 \\
+      0 & -1 & -3 
+    \end{bmatrix}
+    \Rightarrow
+    \begin{bmatrix} 
+      1 & 0 & -2 \\
+      0 & 1 & 3 \\
+      0 & 0 & 0 
+    \end{bmatrix}
+    \Rightarrow
+    X=
+    \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}
+    +\alpha
+    \begin{bmatrix} 2 \\ -3 \\ 1 \end{bmatrix}
+  \]
+  The solution set is non-trivial, hence the system is linearly dependent.
+  What's interesting is that the reduced echelon form in its last column 
+  points to the linear combination
+  \[
+    -2\begin{bmatrix} 1 & 2 & 1 \end{bmatrix} + 
+    3\begin{bmatrix} 3 & -1 & 2 \end{bmatrix} =
+    \begin{bmatrix} 7 & -7 & 4 \end{bmatrix}
+  \]
+  How peculiar\dots
+
+\skipto{i}
+\item Convert the set of rows into a matrix:
+  \[
+    \begin{bmatrix} 4 & 2 & 1 \end{bmatrix},
+    \begin{bmatrix} 3 & 3 & 2 \end{bmatrix},
+    \begin{bmatrix} 1 & 0 & 1 \end{bmatrix}
+    \Rightarrow
+    \begin{bmatrix} 
+      4 & 3 & 1 \\
+      2 & 3 & 0 \\
+      1 & 2 & 1 
+    \end{bmatrix}
+  \]
+  \textit{(Note that this conversion represents the system $A_1x_1+A_2x_2+A_3x_3=0$)}\par
+  Apply Gauss Elimination to find the solutions:
+  \[
+    \begin{bmatrix} 
+      4 & 3 & 1 \\
+      2 & 3 & 0 \\
+      1 & 2 & 1 
+    \end{bmatrix}
+    \Rightarrow
+    \begin{bmatrix} 
+      1 & 2 & 1 \\
+      0 & -5 & -3 \\
+      0 & -1 & -2 
+    \end{bmatrix}
+    \Rightarrow
+    \begin{bmatrix} 
+      1 & 0 & 0 \\
+      0 & 1 & 0 \\
+      0 & 0 & 1 
+    \end{bmatrix}
+    \Rightarrow
+    X=
+    \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}
+  \]
+  The solution set is trivial, hence the system is linearly independent.
+\end{alphabetize}
+% DONE
+\newpage
+
+\problem*[Ex. 2.11]{}
+Suppose that $\{X_1,X_2\}$ is a linearly independent set of elements in some vector space $V$. 
+Let $Y_1=3X_1-2X_2$ and $Y_2=X_1+X_2$. 
+Prove that $\{Y_1,Y_2\}$ is linearly independent in $V$.
+\newpage
+
+\problem*[Ex. 2.12]{}
+Suppose that $\{X_1,X_2\}$ is a linearly independent set of elements in some vector space $V$. 
+Let $Y_1=aX_1+bX_2$ and $Y_2=cX_1+dX_2$. 
+Prove that $\{Y_1,Y_2\}$ is linearly independent in $V$ iff 
+the $[a,b]^t$ and $[c,d]^t$ vectors are linearly independent elements of $\R^2$.
+\newpage
+
+\problem[1]{}
+Given a $2\times2$ matrix $A=\begin{bmatrix} a & b \\ c & d \end{bmatrix}$,
+we can associate to $A$ a function $T_A\colon\R^2\to\R^2$ in a following way.
+Given an element $(x_1,x_2)\in\R^2$, we set 
+$T_A\bigl((x_1,x_2)\bigr) = (ax_1+bx_2,cx_1+dx_2)$. 
+Prove the following statements:
+\begin{alphabetize}
+\item If $\lambda\in\R$ and $r\in\R^2$, then $T_A(\lambda\cdot r) = \lambda\cdot T_A(r)$.
+\item If $r$ and $s$ are elements of $\R^2$, then $T_A(r+s)=T_A(r)+T_A(s)$.
+\end{alphabetize}
+
+\solution
+\begin{alphabetize}
+\item Let's denote $r=(r_x,r_y)$. Then for any $r\in\R^2$ and $\lambda\in\R$
+  \begin{align*}
+    T_A(\lambda\cdot r)
+    &= T_A\bigl((\lambda r_x,\lambda r_y)\bigr) \\
+    &= (a\lambda r_x + b\lambda r_y, c\lambda r_x + d\lambda r_y) \\
+    &= \lambda(ar_x + br_y, cr_x + dr_y) \\
+    &= \lambda\cdot T_A(r) 
+  \end{align*}
+\item Let's denote $r=(r_x,r_y)$ and $s=(s_x,s_y)$. Then for any $r,s\in\R^2$
+  \begin{align*}
+    T_A(r+s)
+    &= T_A\bigl((r_x+s_x,r_y+s_y)\bigr) \\
+    &= \bigl(a(r_x+s_x)+b(r_y+s_y),c(r_x+s_x)+d(r_y+s_y)\bigr) \\
+    &= (ar_x+br_y,cr_x+dr_y) + (as_x+bs_y,cs_x+ds_y) \\
+    &= T_A(r) + T_A(s)
+  \end{align*}
+\end{alphabetize}
+% DONE
+\newpage
+
+\problem[2]{}
+Prove or disprove. 
+The set of functions $f\colon\R\to\R$ such that $f(7)=0$ form a vector space,
+where addition and multiplication are defined in the usual way.
+
+\subsection{Solution (True):}
+To prove that the set $S$ of functions forms a vector space,
+we need to show that $S$ is 
+\begin{itemize}
+  \item Closed under addition 
+  \item Closed under scalar multiplication
+\end{itemize}
+Proving the former comes down to showing that for any $f,g\in S$, their sum $f+g=h$ is also in $S$.
+Due to how function addition is defined,
+\[
+  h(7) = f(7) + g(7) = 0 + 0 = 0
+\]
+Since $S$ contains all functions such that $h(7) = 0$, 
+it must also contain $h$, \ul{hence our set is closed under addition}.
+
+Proving closeness under multiplication comes down to showing that for any $\lambda\in\R$ and $f\in S$, 
+their product $\lambda\cdot f = h$ is in $S$.
+Due to how scalar multiplication is defined,
+\[
+  h(7) = \lambda\cdot f(7) = \lambda\cdot 0 = 0
+\]
+Since $S$ contains all functions such that $h(7) = 0$, 
+it must also contain $h$, \ul{hence our set is closed under multiplication}.
+% DONE
+\end{document}

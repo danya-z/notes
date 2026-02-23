@@ -1,0 +1,188 @@
+\documentclass{note}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}
+
+\title{HSCI312, Modern physics}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section*{Classical mechanics review}
+\subsection*{Energy and motion}
+In this class kinetic energy is abbreviated as $T$ and defined as follows:
+\[
+  T = \frac{mv^2}{2}
+\]
+\begin{problem}{Sample problem}
+Compute the speed of an electron initially at rest that is accelerated through
+a \qty{10}{V} potential difference.
+\end{problem}
+\begin{solution}
+This is just some arithmetic-type physics:
+\begin{align*}
+  v &= \sqrt{2T/m}\\
+  &= \sqrt{2 \cdot \frac{\qty{10}{eV}}{\qty{9.109e-31}{kg}} \cdot 
+    \frac{\qty{1.602e-19}{J}}{\qty{1}{eV}}}\\
+  &= v
+\end{align*}
+\end{solution}
+
+Since we are often work with near relativistic speeds,
+we use $\beta$ to indicate $v/c$ 
+(an electron with $\beta=0.01$ will have speed 1\% of the speed of light).
+\subsection*{Radiation}
+Now onto radiation. Waves carry energy, corresponding to their frequency:
+\[
+  E = h \cdot \nu = \frac{hc}{\lambda}
+\]
+For example, energy of a wave of \qty{290}{nm} is \qty{4.278}{eV}.
+Increasing the wavelength we get even lower energies.
+Considering that to ionize the energy needs to be in the range of \qty{10}{eV} (and above), 
+the ionizing wavelengths should be in the range of \qty{124}{nm} (and below).
+
+\section*{Modern mechanics review}
+\subsection*{Why relativity?}
+Newton's laws of motion will appear the same 
+for two observes in two different systems
+$(x,y,z)$ and $(x',y',z')$ with a simple adjustment
+\begin{align*}
+  x' &= x - vt\\
+  y' &= y\\
+  z' &= z
+\end{align*}
+However, these so called "Galilean transformations" 
+don't apply to the speeds near the speed of light.
+Whenever a particle moves faster then $10\%$ 
+of the speed of light, we should move to relativistic model.
+That brings us to more accurate "Lorentz transformations":
+\begin{align*}
+  x' &= \frac{x-vt}{\sqrt{1-\beta^2}} = \gamma(x-vt)\\
+  y' &= y\\
+  z' &= z\\
+  t' &= \frac{t-vx/c^2}{\sqrt{1-\beta^2}} = \gamma(t-vx/c^2)
+\end{align*}
+Lorentz transformations transform time, implying that our system 
+is defined not only by unique \textbf{origin position}, 
+but also a unique \textbf{origin time}. 
+
+What these transformations accommodate is 
+\begin{itemize}
+  \item Laws of physics are invariant of the motion of the observers.
+  \item The speed of light/interaction is the same in every reference frame.
+\end{itemize}
+
+\subsection*{Time dilation and Length contraction}
+A simple example of these principles in practice is time dilation. 
+If a stationary observer $S$ flashes the light at a mirror and sees the flash
+after $\Delta t_S = 2d/c$,
+then a moving observer (speed $v$ parallel to the mirror) $M$ 
+sees the same flash after $\Delta t_M = 2\sqrt{d^2 + (v_M \cdot t_M)^2} / c$, which is larger. 
+For a moving observer, time moves slower ($\Delta t_M = \gamma \Delta t_S$).
+
+Another example of these principles would be length contraction.
+If a stationary observer $S$ flashes the light at a mirror and sees the flash
+after $\Delta t_S = 2d/c$,
+then a moving observer (speed $v$ to  the mirror) $M$ sees the same flash 
+after $\Delta t_M = \frac{l}{c+v} + \frac{l}{c-v} = \frac{2l}{\Delta t(1-\beta^2)}$.
+The measured length then is $l_M = l_S/\gamma$
+
+\subsection*{The mass stuff}
+In classical mechanics we know that $F = dp/dt$,
+with momentum $p$ being a combination of mass and velocity ($mv$). 
+Momentum is a property that is conserved in any closed system.
+
+The core ideas of momentum stay the same in modern mechanics.
+If we want to still use $F = dp/dt$, we have to make mass relative:
+\[
+  m_M = \gamma m_S = \frac{m_S}{\sqrt{1-\beta^2}}
+\]
+\subsection*{Newton's second law}
+The relativistic version of the Newton's second law is 
+\[
+  F = \frac{ma}{(1-\beta^2)} = \frac{m_0a}{(1-\beta^2)^{3/2}} 
+\]
+or
+\[
+  a = \frac{F}{m_0}(1-\beta^2)^{3/2}
+\]
+As we get closer to the speed of light, 
+it gets harder and harder to accelerate non massless objects.
+\subsection*{Energy} 
+For relativity to be consistent, kinetic energy has to be
+\[
+  T = (\gamma-1)m_0c^2
+\]
+making the total energy
+\begin{align*}
+  T + m_0c^2 
+    &= (\gamma-1)m_0c^2 + m_0c^2 \\
+    &= \gamma m_0c^2 \\
+    &= mc^2
+\end{align*}
+The experimental proof for this mass energy equation
+is the process of electron-positron production and annihilation. 
+What is interesting, is that since the energy in a system is conserved,
+the mass of a system has to be conserved by necessity. 
+However, we have to be careful about defining our systems.
+\subsection*{Momentum}
+Momentum is defined the same way in modern mechanics,
+however, we need to understand that mass is no longer constant.
+Here's some formulas that can be helpful
+\[
+\begin{aligned}
+  p &= mv \\
+  p^2 &= \frac{1}{c^2}[2Tm_0c^2+T]
+\end{aligned}
+\]
+\subsection*{Elastic/Inelastic interactions}
+In radiation science, elastic collisions conserve 
+both energy and mass; no thing is converted into another thing.
+Inelastic collisions either convert energy into mass or mass into energy.
+
+\subsection*{Compton scattering}
+When an incident photon collides with a target electron at rest,
+we observe Compton Scattering (electron recoils, and photon scatters at some angles)
+
+To compute the appropriate momenta and energies, we need to introduce some new formulas:
+\[
+  E = \frac{hc}{\lambda}
+\]
+and 
+\[
+  E = mc^2 = pc \Rightarrow p = E/c
+\]
+This is only true for photons!!! For non massless particles we use 
+\[
+  p = \gamma m_0v = \gamma \beta \frac{m_0c^2}{c} = \frac{m_0c\beta}{\sqrt{1-\beta^2}}
+\]
+Regardless, after the scatter we observe shift in the photon wavelength:
+\[
+  \lambda' = \lambda + \frac{h}{m_ec}(1-\cos{\theta_s})
+\]
+reducing the energy of the photon:
+\[
+  E' = \frac{E}{1+E(1-\cos\theta_s)/m_ec^2}
+\]
+However, since Compton Scattering is (in general) elastic,
+the energy of the electron increases by
+\[
+  E-E' = \frac{E(1-\cos\theta_s)/m_ec^2}{1+E(1-\cos\theta_s)/m_ec^2}
+\]
+\subsection*{Wave-particle duality}
+Matter (light) can behave as both particles (photons) and waves (interactions).
+We don't care whether something is a wave or a particle per se, we only care about
+how a given thing "behaves" (like a particle/like a wave).
+High wavelengths are associated with waves, and lower wavelengths are associated with particles.
+Slow particles are associated with waves, and faster particles are associated with particles.
+
+Partially because of this duality we have the uncertainty principle:
+\[
+  \Delta{x}\Delta{p} \leq \frac{h}{2\pi}
+\]
+\subsection*{Quantization of angular momentum}
+The angular momentum $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ is quantized in the modern world
+\[
+  L_n = nh\text{, where }n=0,1,2,\dots
+\]
+
+\end{document}

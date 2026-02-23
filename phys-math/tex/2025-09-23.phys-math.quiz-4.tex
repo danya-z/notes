@@ -1,0 +1,49 @@
+\documentclass{problemset}
+\usepackage{physics}
+
+\title{PHYS306. Quiz 4}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem{Solve the integral!}
+\begin{align*}
+  \int_0^{\pi/2}dx\int_{-\infty}^\infty dy\, e^{-y^2}\cos^2(x)
+  &= 
+  \int_0^{\pi/2}\cos^2(x)dx\cdot
+  \int_{-\infty}^\infty e^{-y^2}dy
+  \\&= 
+  \int_0^{\pi/2}\frac{\cos(2x)+1}{2}dx\cdot
+  \sqrt{
+    \int_{-\infty}^\infty e^{-y^2}dy\cdot
+    \int_{-\infty}^\infty e^{-u^2}du
+  }
+  \\&= 
+  \left(\sin{4x}/4+x/2\Big|_0^{\pi/2}\right)\cdot
+  \sqrt{
+    \int_{-\infty}^\infty\int_{-\infty}^\infty 
+    e^{-y^2-u^2}dy\,du
+  }
+  \\&= 
+  (\pi/4)
+  \sqrt{
+    \int_{0}^{2\pi}\int_{0}^\infty 
+    e^{-r^2}(rd\theta)dr
+  }
+  \\&= 
+  (\pi/4)
+  \sqrt{\pi
+    \int_{0}^\infty 
+    e^{-r^2}d[r^2]
+  }
+  \\&= 
+  (\pi/4)
+  \sqrt{-\pi e^{-r^2}\Big|_{0}^{\infty} }
+  \\&= 
+  (\pi/4)
+  \sqrt{\pi}
+  \\&=
+  \boxed{(\pi\sqrt\pi)/4}
+\end{align*}
+\end{document}
+

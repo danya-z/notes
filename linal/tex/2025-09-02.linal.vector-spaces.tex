@@ -1,0 +1,1774 @@
+\documentclass{note}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+\title{MA351, Vector spaces}
+\author{Danya Zh}
+\date{\today}
+
+\newenvironment{amatrix}[1]{%
+  \left(%
+    \begin{array}{@{}*{#1}{c}|c@{}}%
+}{%
+    \end{array}%
+  \right)%
+}
+
+\newcommand{\problemdivider}{
+  \par\smallskip
+  \makebox[\linewidth][l]{\hdashrule[0.5ex]{0.5\linewidth}{0.5pt}{5pt 4pt}}
+  \par\bigskip
+}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\orth}{orth}
+
+\begin{document}
+\section{Set theory}
+\subsection{Sets}
+A set is a collection of objects. 
+E.g, $\bigl\{\{1,2,3\}, \{\text{this}, \text{that}\}\bigr\}$.
+That example set contains two sets, one with numbers 1 through 3, 
+and the other with words "this" and "that."
+A more practical example would be 
+$\{x \,\vert\, 1\leq x\leq 100, x\text{ is an integer}\}$
+meaning "x such that x is between 1 and 100 and x is an integer."
+Some common symbols denoting specific sets are
+\begin{description}
+  \item[$\emptyset$] The empty set.
+  \item[$\mathbb{N}$] The set of all natural numbers.
+  \item[$\mathbb{Z}$] The set of all whole numbers.
+  \item[$\mathbb{Q}$] The set of all rational numbers.
+  \item[$\mathbb{R}$] The set of all real numbers.
+  \begin{description}
+    \item[$\mathbb{R}^2$] $\{(x_1,x_2)\,\vert\,x_1,x_2\in\mathbb{R}\}$
+    \item[$\mathbb{R}^3$] $\{(x_1,x_2,x_3)\,\vert\,x_1,x_2,x_3\in\mathbb{R}\}$
+    \item[$\mathbb{R}^n$] $\{(x_1,x_2,\dots,x_n)\,\vert\,x_i\in\mathbb{R}, 1\leq i\leq n\}$
+  \end{description}
+\item[$M(n,m)$] The set of all $n \times m$ matrices.
+\end{description}
+Ans some important terms are
+\begin{itemize}
+\item The sets A and B are considered identical and equal ($A = B$) if 
+  every element of A is an element of B and vice versa. 
+
+\item We say that A is a subset of B ($A \subset B$) if every element of A is an element of B. 
+
+\item The union of sets A and B is the set 
+  $A \cup B := \{x\,|\,x\in A \text{ or } x\in B\}$.
+
+\item The intersection of sets A and B is the set 
+  $A \cap B := \{x\,|\,x\in A \text{ and } x\in B\}$.
+\end{itemize}
+
+\subsection{Functions!}
+A function $f$ from A to B, denoted $f: A\to B$, 
+is a \textbf{rule} that associates to every element $a\in A$
+a unique element $f(a)\in B$. 
+
+Two functions can be "composed." Given 
+$f: A\to B$ and $g: B\to C$, the composition of $f$ and $g$, 
+denoted $g\circ f:A\to C$, is such a function that 
+$g\circ f(a) = c \,|\,
+\forall a\in A, f(a) = b, g(b) = c$.
+
+\section{Vector space}
+\subsection{Definitions}
+A vector space $V$ (over $\mathbb{R}$) is defined as a set
+with two operations for objects in that set
+\begin{description}
+  \item[Addition:] $V\cross V\to V$, 
+    $(v,w)\rightarrow v+w$
+  \item[Multiplication:] $\mathbb{R}\cross V\to V$, 
+    $(\lambda,v)\rightarrow \lambda\cdot w$
+\end{description}
+It is important for our functions (addition and multiplication) to have the following properties that should be true 
+for any $v, w, u \in V$ and for any $r, s \in \mathbb{R}$):
+\begin{enumerate}
+  \item Commutative. $v+w = w+v$
+  \item Associative. $(v+w)+u = w+(v+u)$
+  \item Zero element. 
+    There exists a vector $0\in V$ s.t. $0+v=v$
+  \item Inverses. For every $v\in V$, there is $u\in V$ s.t. $u+v=0$
+  \item Distributive. 
+    $(r+s)\cdot v = r\cdot v + s\cdot v$
+  \item Multiplication identity. $1\cdot v = v$
+  \item Distributive, v2. $r\cdot (v+w)=r\cdot v+r\cdot w$
+  \item Associative, v2. $(rs)\cdot v = r\cdot (s\cdot v)$
+\end{enumerate}
+Some examples of such spaces (defined by the set $V$, and two operations) include
+\begin{itemize}
+  \item Rational numbers $\mathbb{R}$, addition, multiplication.
+  \item Two-dimensional vectors $\mathbb{R}^2$, addition, multiplication.
+  \item $M(n,m)$, matrix addition, scalar multiplication.
+  \item $C(\mathbb{R}, \mathbb{R})$, composition, and scalar multiplication.
+\end{itemize}
+
+\subsection{Linear stuff}
+\textbf{The solution set to a system of linear equations is a vector space.}
+We know that this is true, since this space is a nice subspace of the 
+$R^n$ vector space. But what is a subspace?
+\begin{description}
+  \item[Subspace] A subset $W$ of a vector space $V$ is a subspace if it is
+  \begin{enumerate}
+    \item Closed under addition: $w_1,w_2 \in W \Rightarrow w_1+w_2 \in W$.
+    \item Closed under multiplication: $\lambda\in\mathbb{R},w_2\in W \Rightarrow \lambda w_2 \in W$.
+  \end{enumerate}
+\end{description}
+That closeness is what gives us the "dimensionality" to the solution space.
+For example, if two vectors are a solution to a given equation, 
+then their sum and their scalars will also be in the solution space. 
+That produces infinitely many solutions, that cover
+a whole line or even a plane of solutions. 
+
+In general, given solution(-s), 
+every linear combination of said solutions will also be a solution:
+\begin{itemize}
+  \item $v\in V \Rightarrow 
+    \{\lambda\cdot v \,|\,\lambda\in\mathbb{R}\}$
+  \item $v_1,v_2\in V \Rightarrow 
+    \{\lambda_1\cdot v_1 + \lambda_2\cdot v_2
+    \,|\,\lambda_i\in\mathbb{R}\}$
+  \item $v_1,v_2, v_n\in V \Rightarrow 
+    \{\lambda_1\cdot v_1 + \lambda_2\cdot v_2 + \dots + \lambda_n\cdot v_n
+    \,|\,\lambda_i\in\mathbb{R}\}$
+\end{itemize}
+This set
+$\{\lambda_1\cdot v_1 + \lambda_2\cdot v_2 + \dots + \lambda_n\cdot v_n
+\,|\,\lambda_i\in\mathbb{R}\}$
+is called the span of 
+$v_1, v_2, \dots, v_n$.
+For example, the span of 
+$\{(1,1), (1,-1)\subset\mathbb{R}^2\}$ is
+\[
+  \{\lambda(1,1)+\mu(1,-1)\,|\,\lambda,\mu\in\mathbb{R}\}
+\]
+which can be simplified to 
+\[
+  \{(\lambda+\mu,\lambda-\mu)\,|\,\lambda,\mu\in\mathbb{R}\}
+\]
+which clearly spans across all of $\mathbb{R}^2$ 
+(that much can be proven with some basic arithmetic).
+
+\subsection{Span theorems}
+\textbf{Theorem.} For any $v_i \in V$ the span of $\{v_1, \dotsc, v_n\}$ is a subspace. 
+
+\textbf{Theorem.} Given
+$w_i \in \Span\{v_1, \dotsc, v_n\}$ and
+$w \in \mathrm{Span}\{w_1, \dots, w_k\}\Rightarrow$ 
+$w \in \mathrm{Span}\{v_1, \dots, v_n\}$.
+
+To prove theorem 1 and show that span is a subspace we need to show that 
+\begin{enumerate}
+  \item Span $\{v_1, \dots, v_n\}$ is closed under addition.
+  \item Span $\{v_1,\dots, v_n\}$ is closed under scalar multiplication.
+\end{enumerate}
+So, let's prove it! 
+Let $v,w\in\mathrm{Span}\{v_1, \dots, v_n\}$. 
+Then by definition of the span
+\begin{align*}
+  v &= \lambda_1v_1+\dots+\lambda_nv_n\\
+  w &= \mu_1w_1+\dots+\mu_nw_n
+\end{align*}
+Then to prove that that the span is closed under addition we show that
+\begin{align*}
+  v+w 
+  &=\lambda_1v_1+\dots+\lambda_nv_n +
+    \mu_1w_1+\dots+\mu_nw_n \\
+  &=(\lambda_1+\mu_1)v_1+\dots+(\lambda_n+\mu_n)v_n\\
+  &\in \mathrm{Span}\{v_1, \dots, v_n\}
+\end{align*}
+To prove that it is closed under multiplication we show that 
+\begin{align*}
+  \lambda_0 w 
+  &=\lambda_0(\lambda_1v_1+\dots+\lambda_nv_n)\\
+  &=(\lambda_0\lambda_1)v_1+\dots+(\lambda_0\lambda_n)v_n\\
+  &\in \mathrm{Span}\{v_1, \dots, v_n\}
+\end{align*}
+
+To prove theorem 2, we can just directly show that $w\in\mathrm{Span}$:
+\begin{align*}
+  &\begin{cases}
+    w_i = a_{i1}v_1+\dots+a_{in}v_n \\
+    w =   \lambda_1w_1+\dots+\lambda_kw_k
+  \end{cases} \Rightarrow\\
+  &\qquad\qquad
+  \begin{aligned}
+    \Rightarrow w &= \lambda_1\left(\sum_{j=1}^n (a_{1j}v_j)\right) + \dots
+      + \lambda_n\left(\sum_{j=1}^n (a_{nj}v_j)\right) \\
+    &= \left(\sum_{j=1}^k(\lambda_ja_{j1})\right)v_1 + \dots
+      + \left(\sum_{j=1}^k(\lambda_ja_{jn})\right)v_n \\
+    &\in\mathrm{Span}\{v_1,\dots,v_n\}.
+  \end{aligned}
+\end{align*}
+\subsection{Linear dependence}
+Linear dependence identifies whether a vector/system can be reduced:
+\begin{itemize}
+  \item A vector $w$ is \textbf{linearly dependent} on a set $S$ if $w\in \mt{Span}(S)$.
+  \item A set of vectors $S$ is \textbf{linearly dependent} if $\exists v_i\in S$
+    s.t $v_i$ is linearly dependent on $S/v_i$.
+  \item A set if vectors $S$ is \textbf{linearly independent} if it's not linearly dependent.
+\end{itemize}
+This idea of linear independence is intimately connected to reduction of systems,
+and consequently to system's solutions:
+
+\textbf{Theorem}\par
+Let $S=\{v_1,\dots,v_n\}\subset V$. 
+Then $S$ is linearly independent iff 
+$x_1v_1+\dots+x_nv_n=0$ has no non-trivial solution.
+
+\textbf{Proof $\Rightarrow$}\par
+Assume $S$ is linearly independent. 
+Suppose $x_1v_1+\dots+x_nv_n=0$ has a non-trivial solution 
+$(a_1,\dots,a_n), \text{with all } a_i\in\R$. 
+Without loss of generality we may assume $a_1\neq0$.
+Then $v_1 = -\frac{a_2}{a_1}v_2-\dots-\frac{a_n}{a_1}v_n$,
+hence $v_1\in\mt{Span}\{v_2,\dots,v_n\}$, 
+hence $S$ is linearly dependent $\Rightarrow$ contradiction.
+
+\textbf{Proof $\Leftarrow$}\par
+Just run the argument backwards\dots 
+
+\problemdivider
+\textbf{Examples}\par 
+\textbf{1.}
+Given vectors $[1, 1, 2],[1, 2, 1],[0, 1, 1]\in\R^3$ are they linearly independent?
+To see if they are linearly dependent, we'll construct a system:
+\[
+\begin{amatrix}{3}
+  1 & 1 & 0 & 0 \\
+  1 & 2 & 1 & 0 \\
+  2 & 1 & 1 & 0
+\end{amatrix}\Rightarrow
+\begin{amatrix}{3}
+  1 & 1 & 0 & 0 \\
+  0 & 1 & 1 & 0 \\
+  0 & 0 & 2 & 0
+\end{amatrix}\Rightarrow 
+\text{has a unique solution}\Rightarrow
+\text{is linearly independent}
+\]
+\textbf{2.}
+Given a system $[1,3,1],[1,0,1],[0,1,0]\in\R^3$ 
+determine if the system is linearly independent.
+Let's construct a system:
+\[
+\begin{amatrix}{3}
+  1 & 1 & 0 & 0 \\
+  3 & 0 & 1 & 0 \\
+  1 & 0 & 0 & 0
+\end{amatrix}\Rightarrow 
+\begin{amatrix}{3}
+  1 & 1 & 0 & 0 \\
+  0 & -3 & 1 & 0 \\
+  0 & 0 & 0 & 0
+\end{amatrix}\Rightarrow 
+  \text{has }\infty\text{ solutions}\Rightarrow 
+  \text{is linearly dependent}
+\]
+Although, in this specific example we could have skipped the computations. 
+Even without extra work it is easy to see that $v_1 = v_2 + 3v_3$,
+making the system linearly dependent.
+
+\textbf{3.}
+Given a system $C^\infty(\R)=\{f:\R\to\R\,|\,f\text{ is infinitely differentiable}\}$,
+find linearly independent subsets of $C^\infty(\R)$.
+This is not solvable with our mathematical toolbox. 
+But it's a cool problem!
+
+\textbf{4.}
+Is the following system linearly independent?
+\[
+  S = \{A,B,C,D\} = \left\{
+    \begin{pmatrix} 1 & 2 \\ 1 & 3 \end{pmatrix},
+    \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix},
+    \begin{pmatrix} -1 & -2 \\ -3 & -5 \end{pmatrix},
+    \begin{pmatrix} -1 & -2 \\ 0 & -2 \end{pmatrix}
+  \right\}
+\]
+It's linearly independent iff $xA+yB+zC+wD=0$, hence
+\[
+  \begin{pmatrix}
+    [x+y-z-w] & [2x+2y-2z-2w] \\ [x+2y-3z] & [3x+4y-5z-2w]
+  \end{pmatrix}
+  = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}
+\]
+Which can also be written as
+\[
+  \begin{pmatrix}
+    1 & 1 & -1 & -1 \\
+    2 & 2 & -2 & -2 \\
+    1 & 2 & -3 & 0 \\
+    3 & 4 & -5 & -2
+  \end{pmatrix}
+\]
+From this already we see that the system is not linearly dependent. 
+But we can take this further and solve the system, to obtain the following solution set:
+\[
+  \begin{bmatrix} x \\ y \\ z \\ w \end{bmatrix}
+  = s 
+  \begin{bmatrix} -1 \\ 2 \\ 1 \\ 0 \end{bmatrix}
+  + t
+  \begin{bmatrix} 2 \\ -1 \\ 0 \\ 1 \end{bmatrix}
+\]
+From this solution set, we can see that if $z$ and $w$ is $0$,
+there are no non-trivial solutions (the system is linearly independent when $z,w=0$).
+Hence, $\{A,B\}$ is linearly independent.
+Moreover, by setting $(s=1,t=0)$ we can express $C$ from $A$ and $B$. 
+Similarly, by setting $(s=0,t=1)$ we can express $D$ from $A$ and $B$.
+\problemdivider
+
+\textbf{Proposition.}
+Let $S=\{v_1,\dotsc,v_k\}\subseteq V$ be linearly independent, $v\in V$.
+\[
+  v\notin\mt{Span}(S)\Leftrightarrow S\cup\{v\} \text{ is linearly independent}
+\]
+\textbf{Corollary.}
+Let $S=\{v_1,\dotsc, v_n\}\subseteq V$. 
+Then $S$ contains a linearly independent subset. 
+There is a maximal such subset (adding any more vectors from $V$ breaks linear independence). 
+
+\textbf{Theorem.} 
+Let $\{A_1, \dotsc, A_k\}\subseteq M(m,n)$. 
+The pivot matrices  are a linearly independent set. 
+The remaining matrices are a linear combination of the pivot matrices.
+
+\section{Geometry of the solution set}
+For a linear system 
+\[
+\begin{aligned}
+  &a_{11}x_1 + \dots + a_{1n} = b_1 \\
+  &\quad\vdots \\
+  &a_{m1}x_1 + \dots + a_{mn} = b_m \\
+\end{aligned}
+\]
+\textbf{Q:} For some fixed $a_{ij}$ and $b_i$ 
+what is the geometry of the solution set?
+
+\textbf{Q:} Consider the set $b=(b_1,\dots,b_m)\in\R^m$. 
+For which $b$-s this system this system has a solution?
+\problemdivider 
+Let $A$ be an $m\times n$ matrix 
+\[
+  \begin{pmatrix}
+    C_1 & C_2 & \dots & C_n
+  \end{pmatrix}, \quad C_i\in\R^m
+\]
+$\mt{Col}(A)$ is the column space of $A$:
+\[
+  \mt{Col}(A) = \mt{Span}\{C_1,\dots,C_n\}\subset\R^m
+\]
+\textbf{Observation:} \ul{$Ax=b$ has a solution iff $b\in\mt{Col}(A)$}.
+The proof of this fact comes down to showing that $A_1x_1+A_2x_2+\dots+A_nx_n = b$ 
+is both a linear sum and a solution.\par
+For fixed $x$, the solution space of $b$ is the span of the column vectors. 
+We will talk about the solution space of $x$ after a brief walk into the 
+\subsection{Linear Transformation}
+Note the notation we just used here. $Ax$ is a multiplication of a matrix and a vector:
+\[
+  Ax = 
+  T_Ax = 
+  \begin{pmatrix}
+    a_{1,1} & \dots & a_{1,n} \\
+    \vdots & \ddots & \vdots \\
+    a_{m,1} & \dots & a_{m,n}
+  \end{pmatrix} \cdot
+  \begin{pmatrix}
+    x_{1}\\
+    \vdots \\
+    x_{n}
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    x_1a_{1,1} + \dots + x_na_{1,n} \\ 
+    \ddots  \\ 
+    x_1a_{m,1} + \dots + x_na_{m,n}
+  \end{pmatrix}
+\]
+Basically, this "multiplication function," called a \textbf{linear transformation}
+$T_A\colon \R^n\to\R^m$ and it has some really nice properties.
+For a $m\times n$ matrix $A$:
+\begin{enumerate}
+  \item $T_A(x+y) = T_A(x)+T_A(y)$ for all $x,y\in\R^n$
+  \item $T_A(\lambda x) = \lambda T_A(x)$ for all $\lambda\in\R,x\in\R^n$
+\end{enumerate}
+\subsection{Null Space}
+The null space of $A\in M(m,n)$, denoted $\mt{Null}(A)$ is the set of solutions to $Ax=0$.
+\[
+  Ax=0,\quad \{x\,|\,T_A(x)=0\}
+\]
+To prove that our null space is actually a space, we need closure under addition and scalar multiplication.
+That closure is guaranteed by the properties of the linear transformations.
+\subsection{Actual solution space for x!}
+\textbf{Theorem:}
+Let $Ax=b$ be a linear system. Suppose $Z$ is a particular solution of $Ax=b$.
+Then every solution of $Ax=b$ is of the form $Z+n$ for $n\in\mt{Null}(A)$.\par
+\textbf{Proof:}
+Suppose $n\in\mt{Null}(A)$, $Z$ is a solution. 
+We need to show that $n+Z$ is a solution to $Ax+b$. 
+\[
+  Ax = A(n+Z) = T_A(n+Z) = T_A(n)+T_A(Z) = 0 + b
+\]
+Suppose $Z'$ is a solution to $Ax=b$. 
+We need to show that there some $n'$ such that $Z'=Z+n'\Rightarrow n'=Z'-Z$.
+Now, we just need to show that $n'$ is in the null space:
+\[
+  T_A(n') = T_A(Z'-Z) = T_A(Z')-T_A(Z) = 0
+\]
+\textbf{Example:}
+Compute $\mt{Null}(A)$
+\[
+  \begin{pmatrix}
+    1 & 2 & 4 & 1 \\
+    1 & 1 & 3 & 2 \\
+    2 & 3 & 7 & 3
+  \end{pmatrix}
+  \Rightarrow 
+  \begin{amatrix}{4}
+    1 & 2 & 4 & 1 & 0 \\
+    1 & 1 & 3 & 2 & 0 \\
+    2 & 3 & 7 & 3 & 0
+  \end{amatrix}
+  \Rightarrow 
+  \begin{amatrix}{4}
+    1 & 2 & 4 & 1 & 0 \\
+    0 & -1 & -1 & 1 & 0 \\
+    0 & -1 & -1 & 1 & 0
+  \end{amatrix}
+  \Rightarrow 
+  \begin{amatrix}{4}
+    1 & 2 & 4 & 1 & 0 \\
+    0 & 1 & 1 & -1 & 0 \\
+    0 & 0 & 0 & 0 & 0
+  \end{amatrix}
+\]
+The solution here \textbf{is} the null space:$\dotsc$
+
+\subsection{Basis}
+\textbf{Definition}
+A subset $S=\{v_1,\dotsc,v_k\}\subset V$ is called a basis $S$ 
+is linearly independent and $\mt{Span}(S)=V$.
+
+Remark: since pivot matrices of $M(m,n)$ are linearly independent, 
+and they span all of $M(m,n)$, pivot matrices form a basis of $M(m,n)$.
+
+\textbf{Example:} Finding the column space of the following matrix
+\[
+  A =
+  \begin{pmatrix}
+    1 & 2 & -1 & 3 \\
+    2 & 2 & -4 & 4 \\
+    1 & 3 & 0 & 4
+  \end{pmatrix}
+  \Rightarrow
+  \mt{Col}(A) = \mt{Span}\left\{
+    \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix},
+    \begin{bmatrix} 2 \\ 2 \\ 3 \end{bmatrix},
+    \begin{bmatrix} -1 \\ -4 \\ 0 \end{bmatrix},
+    \begin{bmatrix} 3 \\ 4 \\ 4 \end{bmatrix}
+  \right\}
+\]
+Let's look at the solution to this column set to identify the basis:
+\[
+  x
+  \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}
+  +y
+  \begin{bmatrix} 2 \\ 2 \\ 3 \end{bmatrix}
+  +z
+  \begin{bmatrix} -1 \\ -4 \\ 0 \end{bmatrix}
+  +w
+  \begin{bmatrix} 3 \\ 4 \\ 4 \end{bmatrix}
+  =
+  \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}
+  \Rightarrow
+  \begin{pmatrix}
+    1 & 2 & -1 & 3 \\
+    2 & 2 & -4 & 4 \\
+    1 & 3 & 0 & 4
+  \end{pmatrix}
+\]
+Reducing the matrix we get
+\[
+  \begin{pmatrix}
+    1 & 0 & -2 & 1 \\
+    0 & 1 & 1 & 1 \\
+    0 & 0 & 0 & 0
+  \end{pmatrix}
+\]
+The first two columns
+$\{\begin{bmatrix} 1 & 2 & 1 \end{bmatrix}^t,$ 
+$\begin{bmatrix} 2 & 2 & 3 \end{bmatrix}^t\}$
+are the pivot columns, making them the basis for the column space.
+Any other column in this span can be expressed as a linear sum of these two.
+In addition to that, since \ul{$Ax=b$ has a solution iff $b\in\mt{Col}(A)$},
+any (and all) $b$ that are a solution to $Ax=b$ can be expressed as a linear combination of
+$\begin{bmatrix} 1 & 2 & 1 \end{bmatrix}^t$ and  
+$\begin{bmatrix} 2 & 2 & 3 \end{bmatrix}^t$. 
+
+\textbf{(Recall) Theorem.} 
+Let $\{A_1, \dotsc, A_k\}\subseteq M(m,n)$. 
+The pivot matrices  are a linearly independent set. 
+The remaining matrices are a linear combination of the pivot matrices.
+
+\textbf{Theorem.}
+Let $A=[A_1,\dotsc,A_n]$ and $B=[B_1,\dotsc,B_n]$ be row equivalent. Then
+\begin{align*}
+  &B_j = c_1B_1+\dotsc+c_{j-1}B_{j-1}+c_{j+1}B_{j+1}+\dotsc+c_nB_n \Leftrightarrow\\
+  &A_j = c_1A_1+\dotsc+c_{j-1}A_{j-1}+c_{j+1}A_{j+1}+\dotsc+c_nA_n
+\end{align*}
+
+\subsection{Dimension}
+\textbf{Definition.} 
+The dimension of a vector space $V$ is the minimal number of vectors 
+required to span $V$. E.g, $\mt{dim}(\R)=1$ and $\mt{dim}(\R^2)=2$.
+
+\textbf{Theorem.}
+Suppose $S=\{v_1,\dotsc,v_n\}$ span a vector space $V$. 
+Then any set of vectors which spans $V$ and has more elements is linearly dependent.
+
+\textbf{Proof} 
+To prove that $T=\{w_1,\dotsc,w_m\}, m>n$ is linearly dependent we can show that 
+\[
+  x_1w_1+\dots+x_mw_m = 0 \text{ has non-trivial solutions}
+\]
+Since $S$ spans $V$, every $w_i\in T$ can be rewritten as
+\[
+  w_i = a_{i1}v_1+ \dots + a_{in}v_n
+\]
+Making the system 
+\[
+  x_1(a_{11}v_1+\dots+a_{1n}v_n) 
+  + \dots +
+  x_m(a_{m1}v_1+\dots+a_{mn}v_n) 
+  = 0
+\]
+This can be represented in the matrix form as 
+\[
+  \begin{pmatrix}
+    x_1a_{11} & \dots & x_ma_{m1}\\
+    \vdots & \ddots & \vdots\\
+    x_1a_{1n} & \dots & x_ma_{mn}
+  \end{pmatrix}
+\]
+This system always has non-trivial solutions, 
+since it has more equations than variables.
+
+\begin{samepage}
+\textbf{Theorem} If $\mt{dim}(V)=n$, then
+\begin{enumerate}
+  \item Any basis of $V$ has $n$ elements.
+  \item Any set of $n$ linearly independent vectors is a basis.
+  \item Any set of $n$ vectors which spans $V$ is linearly independent.
+\end{enumerate}
+\end{samepage}
+
+\section{Rank and Nullity}
+\textbf{Definition:} \ul{Rank} of a system $A$ is 
+$\mt{dim}\bigl(\mt{Row}(A)\bigr)$, 
+where $\mt{Row}(A)$ is the span of rows of $A$.
+Informally, rank is the number of independent equations that define $A$,
+denoted $\mt{Rank}(A)$ or sometimes $\mt{rank}(A)$.
+
+This is our introduction to row space $\mt{Row}(A)$.
+A nice thing about row spaces is that row equivalence of $A$ and $B$
+guarantees $\mt{Row}(A)=\mt{Row}(B)$ and vice versa.
+Hence, we can use the reduced row echelon form of $A$
+to quickly compute the basis of $\mt{Row}(A)$.
+\[
+  A =
+  \begin{pmatrix}
+    1 & 2 & -1 & 3 \\
+    2 & 2 & -4 & 4 \\
+    1 & 3 & 0 & 4
+  \end{pmatrix}
+  \sim
+  \begin{pmatrix}
+    1 & 0 & -2 & 1 \\
+    0 & 1 & 1 & 1 \\
+    0 & 0 & 0 & 0
+  \end{pmatrix}
+  \Rightarrow
+  \mt{Row}(A) = \left\{
+  \begin{bmatrix} 1 \\ 0 \\ -2 \\ 1 \end{bmatrix}^t,
+  \begin{bmatrix} 0 \\ 1 \\ 1 \\ 1 \end{bmatrix}^t
+  \right\}
+\]
+An example of this technique used for good is in calculating the 
+span of the following set
+\[
+  S = 
+  \left\{
+    \begin{bmatrix} 1 \\ -2 \\ 0 \\ 2 \\ 3 \end{bmatrix},
+    \begin{bmatrix} 1 \\ -6 \\ 1 \\ 4 \\ 7 \end{bmatrix},
+    \begin{bmatrix} 2 \\ 0 \\ -1 \\ 2 \\ 2 \end{bmatrix},
+    \begin{bmatrix} 1 \\ 2 \\ 1 \\ 2 \\ 1 \end{bmatrix},
+    \begin{bmatrix} 5 \\ -6 \\ 1 \\ 10 \\ 13 \end{bmatrix}
+  \right\}
+\]
+We can find the span by finding the basis of the corresponding row space 
+\[
+  \begin{pmatrix} 
+    1 & -2 & 0 & 2 & 3 \\
+    1 & -6 & 1 & 4 & 7 \\
+    2 & 0 & -1 & 2 & 2 \\
+    1 & 2 & 1 & 2 & 1 \\
+    5 & -6 & 1 & 10 & 13 
+  \end{pmatrix}
+  \sim
+  \begin{pmatrix}
+    1 & -2 & 0 & 2 & 3 \\
+    0 & 1 & 0 & -1 & -3 \\
+    0 & 0 & 1 & 1 & 1 \\
+    0 & 0 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 0 & 0
+  \end{pmatrix}
+  \Rightarrow
+  \mt{Span}(S)=
+  \left\{
+  \begin{bmatrix} 1 \\ -2 \\ 0 \\ 2 \\ 3 \end{bmatrix},
+  \begin{bmatrix} 0 \\ 1 \\ 0 \\ -1 \\ -3 \end{bmatrix},
+  \begin{bmatrix} 0 \\ 0 \\ 1 \\ 1 \\ 1 \end{bmatrix}
+  \right\}
+\]
+\textbf{Theorem. } $\mt{Rank}(A)=\mt{Rank}(A^t)$. 
+Alternatively, $\mt{dim}\bigl(\mt{Col}(A)\bigr) = \mt{dim}\bigl(\mt{Row}(A)\bigr)$.\par
+\textbf{Corollary} Suppose $A\in M(m,n)$. Then $\mt{Rank}(A)\leq\min(m,n)$.
+
+\textbf{Definition:} \ul{Nullity} of $A\in M(m,n)$ is 
+$\mt{null}(A)=\mt{dim}\bigl(\mt{Null}(A)\bigr)$.
+
+The theorem we are working towards is as follows:\par
+\textbf{Theorem. (Rank-Nullity)} Let $A\in M(m,n)$. Then $\boxed{\mt{Rank}(A)+\mt{null}(A)=n}$.\par
+We can see that to be true, since 
+$\mt{Rank}(A)$ is the number of dimensions \textit{producing solutions} and
+$\mt{null}(A)$ is the number of dimensions \textit{going to zero}.
+
+\subsection{Rank and Solutions}
+\textbf{Corollary} of the Rank-Nullity theorem is that $\forall A\in M(m,n)$ 
+the system $Ax=b$ has at most 1 solution iff $\mt{Rank}(A)=n$.
+But when does it have a unique solution?
+
+\textbf{Definition:} 
+$A$ is \ul{non-singular} if $Ax=b$ has a unique solution for every $b\in\R^m$.
+
+Note, from the corollary, $A$ can be non-singular only if $\mt{Rank}(A)=n$.
+However, not all $A$ such that $\mt{Rank}(A)=n$ are non-singular, since 
+some such $A$ have no solutions! How do we avoid this?
+
+For the system $Ax=b$ to have solutions, we need the column space to 
+have the same dimension as $b$, hence $\mt{dim}(\mt{Col}(A)) = m$.
+And, for the nullity to be 0, we need $\mt{dim}(\mt{Row}(A)) = \mt{dim}(\mt{Col}(A))$.
+
+\textbf{Theorem. }
+$A\in M(m,n)$ is non-singular 
+iff $m = n = \mt{rank}(A)$ 
+iff $A$ can be reduced to the identity matrix.
+
+\section{Linear Transformations}
+Some time ago we defined a \textbf{linear transformation} 
+$T_A\colon\R^n\to\R^m$ such that 
+\begin{equation*}
+\begin{cases}
+  T_A(x+y) = T_A(x)+T_A(y) \\
+  T_A(\lambda x) = \lambda T_A(x)
+\end{cases}
+\qquad \forall n,m\in\N,\;\forall x,y\in\R^n,\;\forall \lambda\in\R
+\end{equation*}
+Any function that has these properties is a linear transformation.
+Why do we need linear transformations? To transform space linearly!
+For example, if we want to "rotate" and object in a $\R^2$ plane, 
+we need a way of transforming every coordinate of that object such that
+its "new" coordinate is "rotated" (multiplied by the appropriate trig). 
+We can do that as follows:
+\[
+  \underbrace{
+  \begin{bmatrix}
+    \cos(\theta) & -\sin(\theta) \\
+    \sin(\theta) & \cos(\theta)
+  \end{bmatrix}}_{T_A}
+  \begin{bmatrix} x \\ y \end{bmatrix}
+  = 
+  \begin{bmatrix} 
+  x\cos\theta-y\sin\theta \\
+  x\sin\theta+y\cos\theta  
+  \end{bmatrix}
+  =
+  \begin{bmatrix} x' \\ y' \end{bmatrix}
+\]
+Something fun on the linear transformations:
+\begin{itemize}
+  \item Any matrix $A \in M(m,n)$ is associated with 
+    a linear transformation $T_A\colon \R^n\to\R^m$.
+  \item If $U \subseteq V$ is a subspace, then $T(U)$ is a subspace.
+  \item If $A,B \in V$ then the line segment $(A,B)$ maps to the line segment $\bigr(T(A),T(B)\bigl)$
+\end{itemize}
+
+\textbf{Theorem.} 
+If $T\colon \R^n\to\R^m$ is a linear map then $\exists! A\in M(m,n)$ such that $T_A = T$.
+
+\textbf{Proof ($!$).}
+Suppose $A,B\in M(m,n)$ such that $T_A=T=T_B$. 
+Let's construct $C$ such that 
+\begin{equation*}
+\begin{aligned}
+  C &= A-B 
+  = [C_1 \dotsc C_n] = [(A_1-B_1) \dotsc (A_n-B_n)] 
+  \Rightarrow\\&\Rightarrow 
+  T_C(x) 
+  = C \cdot \begin{bmatrix} x_1 \\ \vdots \\ x_n \end{bmatrix} 
+  = x_1(A_1-B_1) + \dots + x_n(A_n-B_n)
+  = xT_A - xT_B
+  = 0
+\end{aligned}
+\end{equation*}
+The only matrix $C$ of which $T_C(x) = 0$ for all $x$ is the null matrix;
+hence $A - B = 0$, hence $A = B$. \qed
+
+\textbf{Example problem.}
+Find the matrix $A$ such that $T_A \colon \R^2\to\R^3$ transforms
+\[
+  \begin{bmatrix} x \\ y \end{bmatrix} 
+  \to 
+  \begin{bmatrix} 2x+3y \\ x-y \\ x \end{bmatrix} 
+\]
+We can find it by looking at the transformation of the basis:
+\[
+  A = 
+  \left[
+    T \begin{bmatrix} 1 \\ 0 \end{bmatrix},
+    T \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+  \right]
+  =
+  \begin{bmatrix}
+    2 & 3 \\ 1 & -1 \\ 1 & 0
+  \end{bmatrix}
+\]
+
+\subsection{Matrix Multiplication \& Linear Composition}
+Given $A \in M(m,n)$ and $B \in M(n,p)$ we define the matrix 
+$C = B \cdot A \in M(m,p)$ such that 
+\begin{equation*}
+  \boxed{
+  \begin{gathered}
+    A \cdot B = 
+    \begin{bmatrix}
+      a_{1,1} & \dots & a_{1,n} \\
+      \vdots & \ddots & \vdots \\
+      a_{m,1} & \dots & a_{m,n}
+    \end{bmatrix} \cdot
+    \begin{bmatrix}
+      b_{1,1} & \dots & b_{1,p} \\
+      \vdots & \ddots & \vdots \\
+      b_{n,1} & \dots & b_{n,p}
+    \end{bmatrix} =
+    T_A
+    \begin{bmatrix} b_{1,1} \\ \vdots \\ b_{n,1} \end{bmatrix}
+    +\dots+
+    T_A
+    \begin{bmatrix} b_{1,p} \\ \vdots \\ b_{n,p} \end{bmatrix}
+    \\
+    \begin{bmatrix}
+      (a_{\mathbf{1},1}b_{1,\mathbf{1}}+\dots+a_{\mathbf{1},n}b_{n,\mathbf{1}}) &
+      (a_{\mathbf{1},1}b_{1,\mathbf{2}}+\dots+a_{\mathbf{1},n}b_{n,\mathbf{2}}) &
+      \dots 
+      & (a_{\mathbf{1},1}b_{1,\mathbf{p}}+\dots+a_{\mathbf{1},n}b_{n,\mathbf{p}})
+      \\
+      (a_{\mathbf{2},1}b_{1,\mathbf{1}}+\dots+a_{\mathbf{2},n}b_{n,\mathbf{1}}) &
+      (a_{\mathbf{2},1}b_{1,\mathbf{2}}+\dots+a_{\mathbf{2},n}b_{n,\mathbf{2}}) &
+      \dots 
+      & (a_{\mathbf{2},1}b_{1,\mathbf{p}}+\dots+a_{\mathbf{2},n}b_{n,\mathbf{p}})
+      \\
+      \vdots & \vdots & \ddots & \vdots
+      \\
+      (a_{\mathbf{m},1}b_{1,\mathbf{1}}+\dots+a_{\mathbf{m},n}b_{n,\mathbf{1}}) &
+      (a_{\mathbf{m},1}b_{1,\mathbf{2}}+\dots+a_{\mathbf{m},n}b_{n,\mathbf{2}}) &
+      \dots 
+      & (a_{\mathbf{m},1}b_{1,\mathbf{p}}+\dots+a_{\mathbf{m},n}b_{n,\mathbf{p}})
+    \end{bmatrix}
+  \end{gathered}
+}
+\end{equation*}
+In the most general and concise form, 
+the element of the product matrix $C$ is $c_{i,j} = \sum_{k=1}^{n} a_{i,k}b_{k,j}$.
+
+The core property of matrix multiplication is representation of
+composition $\R^p \xrightarrow{T_B} \R^n \xrightarrow{T_A} \R^m$:
+\[ \boxed{T_A \circ T_B = T_{A \cdot B}} \]
+
+\textbf{Theorem.} A funny property of the matrix multiplication is that 
+$(A \cdot B)^t = B^t \cdot A^t$
+
+\textbf{Theorem.} 
+The product of $A = \begin{bmatrix} A_1 \\ \vdots \\ A_m \end{bmatrix} \in M(m,n)$ and $B \in M(n,q)$ is
+$
+  A \cdot B =
+  \begin{bmatrix}
+    A_1 \cdot B \\
+    \vdots \\
+    A_m \cdot B \\
+  \end{bmatrix}
+$
+
+\subsection{Inverse}
+For any non-singular matrix $A$ we can show that
+$T_A\colon \R^n \to \R^n$ is bijective, which guarantees the existence of 
+$T_A^{-1}\colon \R^n \to \R^n$ such that $T_A \circ T_A^{-1} = 1$.
+
+\textbf{Theorem.} Let $T\colon V\to W$ is a bijective linear map.
+Then $T^{-1}\colon W \to V$ is also a linear map.
+
+\textbf{Proof.} If $w \in W, \lambda \in \R$ we need to show that 
+\begin{enumerate}
+\item $T^{-1}(\lambda w) = \lambda T^{-1}(w)$. 
+I.e, $\lambda w = T(\lambda T^{-1}(w))$. 
+Since $T$ is a linear map 
+$T(\lambda T^{-1}(w) = \lambda T(T^{-1}(w)) = \lambda w$.
+
+\item $w_1, w_2 \in W \Rightarrow T^{-1}(w_1 + w_2) = T^{-1}(w_1) + T^{-1}(w_2)$.
+Since $T$ is a linear map
+$T(T^{-1}(w_1) + T^{-1}(w_2)) 
+= T(T^{-1}(w_1)) + T(T^{-1}(w_2)) 
+= w_1 + w_2$, which is equivalent to the original statement.
+\end{enumerate}
+
+\textbf{Definition.} If $A$ is a non-singular $n \times n$ matrix then 
+$a^{-1} \in M(n,n)$ is the unique matrix such that $T_{A^{-1}} = T_A^{-1}$.
+
+\textbf{Finding the inverse for an arbitrary matrix} is a difficult task; 
+the least efficient algorithm is to reduce the augmented matrix to obtain
+\begin{equation*}
+  \begin{amatrix}{3}
+    a_{1,1} & \dots & a_{1,n} & y_1 \\
+    \vdots & \ddots & \vdots & \vdots \\
+    a_{n,1} & \dots & a_{n,n} & y_n \\
+  \end{amatrix}
+  \quad\Rightarrow\quad
+  \begin{amatrix}{3}
+    1 & \dots & 0 & b_{1,1}y_1 + \dots + b_{1,n}y_n \\
+    \vdots & \ddots & \vdots & \vdots \\
+    0 & \dots & 1 & b_{n,1}y_1 + \dots + b_{n,n}y_n
+  \end{amatrix}
+\end{equation*}
+After which $A^{-1}$ is found as $B(b_{i,j})$.
+
+\textbf{Lemma.} $T_A$ is injective iff $\Null(A) = 0$. 
+
+\textbf{Proof ($\Rightarrow$).} $T_A$ is injective, $T_A(0) = 0$ if $T_A(v) = 0 \Rightarrow v = 0$. 
+$\Null(A) = \{v\,|\, T_A(v) = 0\} = \{\}$.
+
+\textbf{Proof ($\Leftarrow$).} Suppose $\Null(A) = 0$, and 
+$v_1,v_2\in\R^n$ such that
+\begin{equation*}
+  T_A(v_1) - T_A(v_2) = 0
+  \quad\Rightarrow\quad
+  T_A(v_1 - v_2) = 0
+  \quad\Rightarrow\quad
+  v_1 - v_2 = 0
+\end{equation*}
+
+\section{Coordinate Systems}
+\textbf{Definition.} 
+Let $B = \{X_1, \dotsc, X_n\}$ be an ordered basis of the vector space $V \subset \R^n$. 
+For any vector $X \in V$, then the \textit{$B$-coordinate vector of $X$} is is the vector 
+\begin{equation*}
+  X' = [x_1', \dotsc, x_n'] \in \R^n 
+  \;\text{such that}\;
+  X = x_1'X_1 + \dots + x_n'X_n
+\end{equation*}
+\textit{Note: This definition works because for any given subspace $V$ and its basis $B$
+there is a unique $B$-coordinate vector for all $X \in V$; 
+this flows from the definition of a basis.}
+
+With this tool at our disposal, 
+we can reduce any vector space $V$ such that $\dim(V) = n$ to $\R^n$.
+We can further solidify this relationship using matrices:
+\begin{description} 
+\item[Point Matrix] Given $X' \in \R^n$ (the $B$-coordinates of $X$),
+  we can recover $X \in V$ by using the point matrix $P_B = [X_1, X_2, \dotsc X_n]$,
+  due to its following property:
+  \begin{equation*}
+    X = P_BX'
+  \end{equation*}
+\item[Coordinate Matrix] Given $X \in V$,
+  we can find its $X' \in \R^n$ (the $B$-coordinates of $X$)
+  by using the coordinate matrix $C_B = P_B^{-1}$,
+  due to its following property:
+  \begin{equation*}
+    X' = C_BX
+  \end{equation*}
+\end{description}
+
+\begin{figure}
+  \centering
+  \begin{tikzpicture}[
+      >={Stealth[length=3mm]},
+      node distance= 2cm and 2.5cm,
+      every node/.style={font=\large},
+      space/.style={circle, draw, minimum size=1.2cm, thick, inner sep=2pt},
+      coord/.style={circle, draw, minimum size=1.2cm, thick, fill=gray!10, inner sep=2pt}
+    ]
+    % Nodes
+    \node[space] (V) {$V$};
+    \node[space, right=of V] (W) {$W$};
+    \node[coord, below=of V] (Rn) {$\mathbb{R}^n$};
+    \node[coord, below=of W] (Rm) {$\mathbb{R}^m$};
+    % Main transformation arrows
+    \draw[->, thick] (V) -- node[above] {$T$} (W);
+    \draw[->, thick, blue] (Rn) -- node[below] {$M = \que$} (Rm);
+    % Vertical arrows - left side
+    \draw[->, thick] (V.south west) -- node[left] {$C_B$} (Rn.north west);
+    \draw[<-, thick] (V.south east) -- node[right] {$P_B$} (Rn.north east);
+    \draw[->, thick] (W.south west) -- node[left] {$C_{\bar{B}}$} (Rm.north west);
+    \draw[<-, thick] (W.south east) -- node[right] {$P_{\bar{B}}$} (Rm.north east);
+  \end{tikzpicture}
+\end{figure}
+
+Now, \textbf{the most general question} is whether we can find 
+a transformation $M \colon \R^n \to \R^m$ from
+the $B$-coordinate of the vector space $V$ 
+to the $\bar{B}$-coordinate of the vector space $W$.
+Turns out such a transformation exists and can be found as
+\begin{equation*}
+  \boxed{M = C_{\bar{B}} T P_B}
+\end{equation*}
+The matrix $M$ is referred to as 
+\textit{the matrix of $T$ with respect to the basis $B$ and $B'$}.
+It is easy to see how we derived $M = C_{\bar{B}} T P_B$ trough the visual up above.
+
+\section{Determinants}
+\subsection{Properties}
+The inverse of a given $2 \times 2$ matrix is 
+\[
+  \begin{aligned}
+    A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}
+    \;\Rightarrow\;
+    A^{-1} = 
+    \begin{bmatrix} \frac{d}{ad-bc} & \frac{-b}{ad-bc} 
+    \\ \frac{-c}{ad-bc} & \frac{a}{ad-bc} \end{bmatrix} =
+    \frac{1}{ad-bc} \begin{bmatrix} d & -b \\ -c & a\end{bmatrix}
+  \end{aligned}
+\]
+Notice that the term $ad-bc$ plays a critical role:
+\begin{enumerate}
+  \item The matrix $A$ is invertible if and only if $ad-bc \neq 0$.
+  \item The value $|ad-bc|$ equals the factor by which $A$ scales areas in $\R^2$.
+\end{enumerate}
+
+Let's define a function, called \textit{determinant} $\det \colon M(n,n) \to \R$
+that captures the same properties for matrices of any size. 
+Such function exists and is uniquely defined by the following properties:
+\begin{enumerate}
+  \item $\det(I) = 1$.
+  \item $\det\left(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\right) = ad-bc$.
+    \textcolor{gray}{Alternatively, $A$ is invertible iff $\det(A) \neq 0$.}
+  \item Row operations affect $\det$ as follows:
+    \begin{enumerate}
+      \item Scaling a row of $A$ by $\lambda$ scales the determinant by $\lambda$.
+      \item Swapping rows of a matrix multiplies the determinant by $-1$.
+      \item Adding a multiple of one row to another leaves $\det$ unchanged.
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Algebraic Form}
+An important consequence of the above properties is multilinearity - 
+$\det$ is linear in each row:
+\begin{equation*}
+  \det \begin{bmatrix} 
+    a_{1,1} + b_1 & \dots & a_{1,m} + b_m \\ 
+    \vdots & \ddots & \vdots \\ 
+    a_{n,1} & \dots & a_{n,m} 
+  \end{bmatrix} 
+  = \det \begin{bmatrix} 
+    a_{1,1} & \dots & a_{1,m} \\ 
+    \vdots & \ddots & \vdots \\ 
+    a_{n,1} & \dots & a_{n,m} 
+  \end{bmatrix} 
+  + \det \begin{bmatrix} 
+    b_1 & \dots & b_m \\ 
+    \vdots & \ddots & \vdots \\ 
+    a_{n,1} & \dots & a_{n,m} 
+  \end{bmatrix}
+\end{equation*}
+
+Using this property we can express a determinant of any size 
+in terms of smaller determinants. 
+E.g, for a $3 \times 3$ matrix we can split the first row to simplify 
+the determinant as follows:
+\begin{equation*}
+  \begin{aligned}
+    \det \begin{bmatrix}
+        a & b & c \\
+        d & e & f \\
+        g & h & i
+      \end{bmatrix}
+    &= \det \begin{bmatrix}
+        a & 0 & 0 \\
+        d & e & f \\
+        g & h & i
+      \end{bmatrix}
+    + \det \begin{bmatrix}
+        0 & b & 0 \\
+        d & e & f \\
+        g & h & i
+      \end{bmatrix}
+    + \det \begin{bmatrix}
+        0 & 0 & c \\
+        d & e & f \\
+        g & h & i
+      \end{bmatrix}
+    \\&= a\cdot\det \begin{bmatrix}
+        1 & 0 & 0 \\
+        0 & e & f \\
+        0 & h & i
+      \end{bmatrix}
+    - b\cdot\det \begin{bmatrix}
+        1 & 0 & 0 \\
+        0 & d & f \\
+        0 & g & i
+      \end{bmatrix}
+    + c\cdot\det \begin{bmatrix}
+        1 & 0 & 0 \\
+        0 & d & e \\
+        0 & g & h 
+      \end{bmatrix}
+    \\&= a \cdot \det \begin{bmatrix} e & f \\ h & i \end{bmatrix}
+    - b \cdot \det \begin{bmatrix} d & f \\ g & i \end{bmatrix}
+    + c \cdot \det \begin{bmatrix} d & e \\ g & h \end{bmatrix}
+  \end{aligned}
+\end{equation*}
+
+\textbf{Theorem.} In general, for an $n \times n$ matrix $A = [a_{i,j}]$,
+\begin{equation*}
+  \det(A) = \sum_{k=1}^n (-1)^{k+1} a_{1,k}\det(M_{1,k})
+\end{equation*}
+where $M_{1,k}$ is the $(n-1) \times (n-1)$ matrix 
+obtained by deleting row $1$ and column $k$.
+This process is called \textit{cofactor expansion}, and it works along any row or column.
+
+\subsection{More Properties}
+\textbf{Theorem.} $\det(AB) = \det(A)\det(B)$.\par
+\textbf{\textit{Proof.}} Suppose $\det(B) \neq 0$. Consider a transformation 
+$T \colon M(n,n) \to \R$ such that $T(A) \mapsto \det(AB)/\det(B)$.
+If we prove that the function satisfies the properties, then
+by uniqueness $T = \det(A) \;\Rightarrow\; \det(AB)/\det(B) = \det(A)$.
+
+\textbf{Theorem.} $A$ is invertible $\Leftrightarrow$ $\det(A) \neq 0$.
+\textit{\textbf{Proof:}}
+\begin{description}
+  \item[$\Leftarrow\,$:] It is easy to see that if $A$ is not invertible $\Rightarrow$ $\det(A) = 0$.
+Having proven the contrapositive, we have proven the desired statement.\par
+  \item[$\Rightarrow\,$:] If $A$ is invertible, then $A^{-1}$ exists, then $AA^{-1} = I$. 
+Taking the determinant of both sides 
+\[
+  \det(A)\det(A^{-1}) = 1
+  \;\Rightarrow\;
+  \begin{cases}
+    \det(A^{-1}) \neq 0 \\
+    \det(A) \neq 0 \\
+    \det(A^{-1}) = \frac{1}{\det(A^{-1})}
+  \end{cases}
+\]
+  
+\end{description}
+
+\textbf{Theorem} $\det(A) = \det(A^t)$
+
+\subsection{Special Cases}
+Diagonal matrices: $i\neq j \;\Rightarrow\; a_{i,j} = 0$.
+\[
+  \begin{vmatrix}
+    a_{1,1} & 0 & \dots & 0 \\
+    0 & a_{2,2} & \dots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \dots & a_{n,n} \\
+  \end{vmatrix}
+  = a_{1,1}
+  \begin{vmatrix}
+    a_{2,2} & 0 & \dots & 0 \\
+    0 & a_{3,3} & \dots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \dots & a_{n,n} \\
+  \end{vmatrix}
+  = a_{1,1}a_{2,2}
+  \begin{vmatrix}
+    a_{3,3} & 0 & \dots & 0 \\
+    0 & a_{4,4} & \dots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \dots & a_{n,n} \\
+  \end{vmatrix}
+  = \prod_{i=1}^n a_{i,i}
+\]
+Upper triangular matrices: $i > j \;\Rightarrow\; a{i,j} = 0$.
+\[
+  \begin{vmatrix}
+    a_{1,1} & a_{1,2} & \dots & a_{1,n} \\
+    0 & a_{2,2} & \dots & a_{2,n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \dots & a_{n,n} \\
+  \end{vmatrix}
+  = a_{1,1}
+  \begin{vmatrix}
+    a_{2,2} & a_{2,3} & \dots & a_{2,n} \\
+    0 & a_{3,3} & \dots & a_{3,n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \dots & a_{n,n} \\
+  \end{vmatrix}
+  = a_{1,1}a_{2,2}
+  \begin{vmatrix}
+    a_{3,3} & a_{3,4} & \dots & a_{3,n} \\
+    0 & a_{4,4} & \dots & a_{4,n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \dots & a_{n,n} \\
+  \end{vmatrix}
+  = \prod_{i=1}^n a_{i,i}
+\]
+Lower triangular matrices: $i < j \;\Rightarrow\; a{i,j} = 0$.
+\[
+  \begin{vmatrix}
+    a_{1,1} & 0 & \dots & 0 \\
+    a_{2,1} & a_{2,2} & \dots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{n,1} & a_{n,2} & \dots & a_{n,n} \\
+  \end{vmatrix}
+  =
+  \begin{vmatrix}
+    a_{1,1} & a_{2,1} & \dots & a_{n,1} \\
+    0 & a_{2,2} & \dots & a_{n,2} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \dots & a_{n,n} \\
+  \end{vmatrix}^t
+  = \prod_{i=1}^n a_{i,i}
+\]
+
+\section{Cramer's Rule}
+\subsection{Solving systems}
+Cramer's Rule allows us to quickly solve systems of equations.
+Assume that $A$ is an invertible matrix and you want to solve the following system:
+\[
+  AX = Y 
+  \;\Rightarrow\;
+  x_1A_1 + \dots + x_nA_n = Y
+\]
+Since $A$ is invertible, hence $AX = Y$ has a unique solution, 
+the following holds true:
+\[
+  \begin{aligned}
+    \det\bigl[Y, A_2, A_3, \dotsc, A_n\bigr] 
+    &= 
+    \det\bigl[(x_1A_1 + \dots + x_nA_n), A_2, A_3, \dotsc, A_n\bigr] 
+    \\&= 
+    x_1\det[A_1, A_2, \dotsc, A_n] + 
+    x_2\det[A_2, A_2, \dotsc, A_n] + 
+    \dots 
+    \\&=
+    x_1\det[A]
+  \end{aligned}
+\]
+It is easy to see that any $x_i$ can be found using this method:
+\[
+  \boxed{
+    x_i = \det[A_1, \dotsc A_{i-1}, Y, A_{i+1}, \dotsc A_n] \cdot \bigl(\det[A]\bigr)^{-1}
+  }
+\]
+\subsection{Finding inverses}
+To find an inverse of a matrix, we need to solve the system $AB = I$,
+or more simply
+\[
+  AB_j = I_j 
+  \qquad \forall j \in \{1,2,\dotsc,n\}
+\]
+From Cramer's rule, $\forall i \in \{1,2,\dotsc,n\}$,
+\[
+  b_{ij} = \frac{\det[A_1,\dotsc A_{i-1}, I_j, A_{i+1}, \dotsc A_n]}{\det[A]}
+\]
+But since $I_j$ is non-zero only in the $j$-th position, 
+this formula can be further simplified to 
+\[
+  \boxed{
+    b_{ij} = \frac{(-1)^{i+j}\det[A_{ji}]}{\det[A]}
+  }
+\]
+Where $A_{ji}$ is the matrix obtained from $A$ by deleting 
+the $j$-th row and $i$-th column. 
+
+\section{Complex Algebra}
+In the process of constructing our number sets, we introduce 
+$\N \to \Z \to \Q \to \R \to \C$, where $\C$ is the set of imaginary numbers:
+\[
+  C = \{ a+bi \,|\, a,b \in \R \} 
+\]
+We denote elements of $\C$ as $z$, and we denote the $a$ and $b$ 
+components of $z$ as follows:
+\[
+  z = a + bi
+  \;\rightarrow\;
+  \begin{cases}
+    a = \Re(z),\\
+    b = \Im(z)
+  \end{cases}
+\]
+Imaginary numbers have a lot of nice additive and scalar properties:
+\[
+  \begin{gathered}
+    \alpha z = \alpha\Re(z) + i\alpha\Im(z) \\
+    z + 0 = 0 + z = z \\ 
+    z_1 + z_2 = z_2 + z_1
+  \end{gathered}
+\]
+And multiplication is also nicely defined:
+\[
+  \begin{gathered}
+    z \cdot 1 = z \\
+    z_1 \cdot z_2 = z_2 \cdot z_1 \\
+    z \neq 0 \;\Rightarrow\; \exists z^{-1} \,|\, z \cdot z^{-1} = 1 \\
+    z_1 \cdot (z_2 + z_3) = z_1 \cdot z_2 + z_1 \cdot z_3
+  \end{gathered}
+\]
+All these properties indicate that $\C$ is a vector space over $\R$,
+with dimension of $\dim_{\R}\C = 2$, basis $\{1, i\}$.
+There is a map:
+\[
+  \begin{gathered}
+    \C \to \R^2 \\
+    z \mapsto \bigl[\Re(z), \Im(z)\bigr]
+  \end{gathered}
+\]
+What does the complex multiplication look like in the $\R^2\,$?
+It is not linear if we map $z$ to $\bigl[\Re(z), \Im(z)\bigr]$.
+However, we can do better if we consider the polar representation of 
+imaginary numbers:
+\[
+  z = re^{i\theta} = r\cos(\theta) + ir\sin(\theta)
+  \;\rightarrow\;
+  \begin{cases}
+    r = |z| \\
+    \theta = \mt{Arg}(z) 
+  \end{cases}
+\]
+For which it is notable that 
+\[
+  z^a = \left(re^{i\theta}\right)^a = r^ae^{ia\theta} \;\Rightarrow\; 
+  \begin{cases}
+    |z^a| = |z|^a \\
+    \mt{Arg}(z^a) = a\mt{Arg}(z)
+  \end{cases}
+\]
+
+\textbf{Theorem.}\par
+$p(x)$ of degree $n$ has exactly $n$-solutions 
+\[
+  \begin{gathered}
+  p(x) = (x-z_1)^{m_1} \dots (x-z_k)^{m_k} \\
+  z_i \in \C,\, m_i \in \N,\, {\textstyle\sum} m_i = n
+  \end{gathered}
+\]
+\subsection{Complex Linear Algebra}
+Now, consider the following vector space:
+\[
+  \C^n  = \{z_1, \dotsc, z_n \,|\, z_i \in \C\}
+\]
+This \textbf{is} a vector space, and we can even verify it. We won't.
+
+\section{Eigenvectors and Eigenvalues}
+\textbf{Definition.}
+For a given matrix $A \in M(n,n)$ we 
+say that $X \in \R^n$ is an eigenvector with an eigenvalue $\lambda \in \R$ if
+the following equation holds:
+\[
+  AX = \lambda X
+\]
+We also call the space of all the eigenvectors 
+that satisfy this equation for a given eigenvalue an eigenspace.
+
+Note that we can rewrite the defining equation 
+$AX = \lambda X$ as $(A - \lambda{I})X = 0$.
+This form naturally leads us the to the following theorem.
+
+\textbf{Theorem.}
+For $A \in M(n,n)$ a given $\lambda \in \R$ is an eigenvalue iff 
+$p(\lambda) \equiv \det(A - \lambda{I}) = 0$.
+We call $p(\lambda)$ a characteristic polynomial for $A$.
+
+\textbf{Example.} Compute the eigenvectors of the following matrix:
+\[
+  A = \begin{bmatrix}
+    3 & 1 & 0 \\
+    0 & 1 & 0 \\
+    4 & 2 & 1
+  \end{bmatrix}
+\]
+First, we find the characteristic polynomial:
+\[
+  p(\lambda) 
+  = \det(A - \lambda I)
+  = \begin{vmatrix}
+    3-\lambda & 1 & 0 \\
+    0 & 1-\lambda & 0 \\
+    4 & 2 & 1-\lambda
+  \end{vmatrix}
+  = (1-\lambda)^2(3-\lambda)
+\]
+Then $\lambda = 1$ and $\lambda = 3$ are eigenvalues, since $p(1)=p(3)=0$.
+We can then find the eigenvectors corresponding to these eigenvalues
+from $(A - \lambda{I})X = 0$.
+For example, for $\lambda = 1$
+\[
+  (A - I)X_1 = 
+  \begin{bmatrix}
+    2 & 1 & 0 \\
+    0 & 0 & 0 \\
+    4 & 2 & 0
+  \end{bmatrix} X_1 = 0
+  \;\Rightarrow\;
+  X_1 
+  = s_1\begin{bmatrix} -1 \\ 2 \\ 0 \end{bmatrix} 
+  + s_2\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}
+  ,\; s_1,s_2 \in \R
+\]
+Similarly for $\lambda = 3$
+\[
+  (A - I)X_3 = 
+  \begin{bmatrix}
+    0 & 1 & 0 \\
+    0 & -2 & 0 \\
+    4 & 2 & -2
+  \end{bmatrix} X_3 = 0
+  \;\Rightarrow\;
+  X_3
+  = s_1\begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix} 
+  ,\; s_1 \in \R
+\]
+Therefore the eigenbasis (the basis of the complete eigenspace) is 
+\[
+  B = \left\{
+    \begin{bmatrix} -1 \\ 2 \\ 0 \end{bmatrix},
+    \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix},
+    \begin{bmatrix} 1 \\ 0 \\ 2 \end{bmatrix}
+  \right\}
+\]
+
+\textbf{Definition.}
+$A \in M(n,n;\R)$ is diagonalizable over $\R$ if 
+there is a basis for $\R^n$ consisting of eigenvectors for $A$.\par
+\textbf{Remark.}
+Consider $A \in M(n,n)$ with a characteristic polynomial 
+\[
+  p(\lambda) = (a_1-\lambda)^{p_1} \dotsm (a_k-\lambda)^{p_k}, \; a_k\in\R, p_k\in\N
+\]
+The matrix $A$ is diagonalizable iff $\dim\bigl(\Null(A-a_i)\bigr) = p_i$ 
+for all $i$.
+
+\subsection{Complex Eigenvectors and Eigenvalues}
+\textbf{New Notation Alert.} 
+By default $M(n,n)$ denotes the set of $n$ by $n$ matrices with rational entries.
+We can further specify this as follows $M(n,n;\R)$.
+However, we can also consider a broader set of $n$ by $n$ matrices 
+with complex entries denoted $M(n,n;\C)$.
+
+We can expand our definition onto $\C$ as follows:
+
+\textbf{Definition.}
+For a given matrix $A \in M(n,n;\C)$ we 
+say that $X \in \C^n$ is an eigenvector with an eigenvalue $\lambda \in \C$ if
+the following equation holds:
+\[
+  AX = \lambda X
+\]
+
+\textbf{Theorem.}
+For $A \in M(n,n,\C)$ a given $\lambda \in \C$ is an eigenvalue iff 
+$p(\lambda) \equiv \det(A - \lambda{I}) = 0$.
+
+\textbf{Definition.}
+$A \in M(n,n;\C)$ is diagonalizable over $\C$ if 
+there is a basis for $\C^n$ consisting of eigenvectors for $A$.\par
+\textbf{Remark.}
+Consider $A \in M(n,n;\C)$ with a characteristic polynomial 
+\[
+  p(\lambda) = (a_1-\lambda)^{p_1} \dotsm (a_k-\lambda)^{p_k}, \; a_k\in\R, p_k\in\N
+\]
+The matrix $A$ is diagonalizable iff $\dim\bigl(\Null(A-a_i)\bigr) = p_i$ 
+for all $i$.
+
+\subsection{Finding Eigenvalues Quickly}
+Finding the eigenvalues for diagonal matrices is easy:
+\[
+  \begin{bmatrix}
+    \lambda_1 & 0 & \cdots & 0 \\
+    0 & \lambda_2 & \cdots & 0 \\ 
+    \vdots & \vdots & \ddots & \vdots \\ 
+    0 & 0 & \cdots & \lambda_n
+  \end{bmatrix}
+  \;\;\Rightarrow\;\;
+  p(\lambda) 
+  = [\lambda_1 - \lambda] \dotsm [\lambda_n - \lambda]
+  = 0
+  \;\;\Rightarrow\;\;
+  \lambda \in \{\lambda_1,\dotsc,\lambda_n\}
+\]
+
+Now, suppose there is an invertible matrix $Q\in M(n,n)$ 
+such that $Q^{-1}AQ$ is diagonal matrix $D$.
+Then the eigenvalues of $A$ can be reduced to the eigenvalues of $D$,
+and therefore $A^m = QD^mQ^{-1}$.
+
+\textbf{Theorem.}
+A matrix $A\in(n,n)$ is diagonalizable iff 
+there exists an invertible matrix $Q\in M(n,n)$
+such that $Q^{-1}AQ$ is diagonal matrix $D$.
+
+This \textit{should} be the definition of a diagonalizable matrix.
+
+\subsection{Summary}
+Given a matrix $A\in M(n,n)$ we want to find $A^n$ or $A^mb$.
+We have found that if there is an eigenbasis for $A$, 
+then we can compute $A^n$ or $A^mb$.
+
+We have also found that $A$ is diagonalizable iff there is an invertible matrix $Q$
+and a diagonal matrix $D$ such that $Q^{-1}AQ = D$.
+\[
+  Q = [\underbrace{e_1,\dotsc,e_n}_{\text{eigenbasis}}], \quad
+  D = \underbrace{\begin{bmatrix}
+      \lambda_1 & \dots & 0 \\
+      \vdots & \ddots & \vdots \\
+      0 & \dots & \lambda_n
+    \end{bmatrix}
+  }_{\text{eigenvalues}}
+\]
+
+\textbf{Example.}
+Finding the eigenvectors, $Q$, and $D$ for the following matrix:
+\[
+  A = \begin{bmatrix}
+    1 & -3 \\
+    1 & 1 \\
+  \end{bmatrix}
+\]
+First, let's find the characteristic polynomial:
+\[
+  p(\lambda) = 
+  \det(
+    \begin{bmatrix}
+      1-\lambda & -3 \\
+      1 & 1-\lambda
+    \end{bmatrix}
+  )
+  = \lambda^2 - 2\lambda + 4
+\]
+Then the eigenvalues are the solutions to said polynomial:
+\[
+  p(\lambda) 
+  = \lambda^2 - 2\lambda + 4
+  = 0
+  \quad\Rightarrow\quad
+  \lambda = 1\pm i\sqrt3
+\]
+Having found the eigenvalues, 
+we can find the eigenvectors from the nullspace of $(A - \lambda I)$.
+\[
+  \begin{aligned}
+    &\lambda_1 = 1+i\sqrt{3}:
+    &&\Null\left(
+      \begin{bmatrix}
+        -i\sqrt3 & -3 \\
+        1 & -i\sqrt3
+      \end{bmatrix}
+    \right)
+    &&\;\Rightarrow\; 
+    \left\{
+      t\begin{bmatrix} i\sqrt3 \\ 1 \end{bmatrix} \Big{\vert}\; t\in\C
+    \right\};
+    &&e_1 = \begin{bmatrix} i\sqrt3 \\ 1 \end{bmatrix}
+    \\
+    &\lambda_2 = 1-i\sqrt{3}:
+    &&\Null\left(
+      \begin{bmatrix}
+        i\sqrt3 & -3 \\
+        1 & i\sqrt3
+      \end{bmatrix}
+    \right)
+    &&\;\Rightarrow\; 
+    \left\{
+      t\begin{bmatrix} -i\sqrt3 \\ 1 \end{bmatrix} \Big{\vert}\; t\in\C
+    \right\};
+    &&e_2 = \begin{bmatrix} -i\sqrt3 \\ 1 \end{bmatrix}
+  \end{aligned}
+\]
+Now, we just have to substitute $e$ and $\lambda$ into $Q$ and $D$.
+\[
+  Q = 
+  [e_1, e_2] 
+  = \begin{bmatrix}
+    i\sqrt{3} & -i\sqrt{3} \\ 
+    1 & 1 \\ 
+  \end{bmatrix}, \quad
+  D^m = \begin{bmatrix}
+    \lambda_1^m & 0 \\
+    0  & \lambda_2^m \\
+  \end{bmatrix}
+  = \begin{bmatrix}
+    (1+i\sqrt{3})^m & 0 \\
+    0  & (1-i\sqrt{3})^m \\
+  \end{bmatrix}
+\]
+
+\textbf{Theorem.} Let $A$ be in $M(n,n;\C)$.
+Suppose $p(\lambda) = (\lambda-a_1)^{n_1} \dots (\lambda-a_k)^{n_k}$.
+Then the following holds:
+\begin{enumerate}
+  \item $\dim_\C\bigl[\Null(A-a_iI)\bigr] \leq m_i$.
+  \item If $\dim_\C\bigl[\Null(A-a_iI)\bigr] = m_i$ then $A$ is diagonalizable.
+\end{enumerate}
+
+\section{Orthogonality}
+We already have the intuition for orthogonality in $\R^2$ and $\R^3$. 
+How can we generalize the concept of orthogonality to higher dimensions?
+Let's start with the concepts of distance:
+by definition the distance between vectors $x$ and $y$ is
+\[
+  \abs{x-y} = \sqrt{(x_1-y_1)^2 + \dots + (x_n-y_n)^2}
+\]
+We can find the angle between the two vectors, 
+by manipulating the expression for distance:
+\[
+  \begin{aligned}
+    \abs{x-y}^2 
+    &= (x_1-y_1)^2 + \dots + (x_n-y_n)^2
+    \\&= [x_1^2+\dots+x_n^2] + [y_1^2+\dots+y_n^2] - 2(x_1y_1+\dots+x_ny_n)
+    \\&= x^2 + y^2 - 2 (x \cdot y)
+    \\&= x^2 + y^2 - 2\abs{x}\abs{y}\cos\theta
+  \end{aligned}
+\]
+We can define the angle between any two vectors through the generalized definition of the dot product:
+\[
+  \theta \equiv \acos(\frac{x \cdot y}{\abs{x}\abs{y}})
+\]
+From this it follows that\par
+\textbf{Definition:} Two vectors $x,y\in\R^n$ are orthogonal if $x \cdot y = 0$. \par
+Some relevant theorems are:\par
+\textbf{Theorem (Cauchy-Swartz Inequality).} $x\cdot y \leq \abs{x}\abs{y}$.\par
+\textbf{Theorem (Triangle Inequality).} $\abs{x+y} \leq \abs{x} + \abs{y}$.
+
+\subsection{Projections}
+The projection of $v$ onto $w$, denoted $\proj_{w}v$,
+determines the "amount" of $v$ in the direction of $w$.
+Similarly, $\orth_{w}v$ determines the "amount" of $v$ in the direction 
+orthogonal to $w$; it is equivalent to $\proj_{w'}v$ where $w'\perp w$.
+Projections allow us to decompose vectors as follows:
+\[
+  v = \proj_{w}v + \orth_{w}v 
+\]
+We can compute projections via dot products:
+\[
+  \begin{aligned}
+    \proj_{w}v &= \left(\frac{w \cdot v}{w \cdot w}\right) w \\
+    \orth_{w}v &= v - \left(\frac{w \cdot v}{w \cdot w}\right) w
+  \end{aligned}
+\]
+
+\subsection{Orthogonal Basis}
+\textbf{Definition.} A set of vectors $S$ is an orthogonal basis if 
+$s_i \in S$ is not zero and if 
+$s_i,s_j\in S \;\Rightarrow\; s_i\cdot s_j = 0$ for all $i \neq j$.
+
+\textbf{Definition.} An orthonormal basis is an orthogonal basis where every element has length 1.
+
+\textbf{Theorem.} Any two elements in an orthogonal basis are linearly independent. \par
+\textbf{Proof.} To prove by contradiction, suppose that elements of the orthogonal basis are linearly independent. Then there exists a non-zero $b = [b_1,\dots, b_n]$ such that
+\[
+  c_1b_1 + c_2b_2 + \dots + c_nb_n = 0
+\]
+By definition of the orthogonal basis $c_1 \cdot c_i = 0$ for all $i$ but $1$.
+Therefore, multiplying both sides by $c_1$ eliminates all but the first term 
+\[
+  c_1^2b_1 = 0
+\]
+And since $c_1$ is by definition non-zero, $b_1$ has to be zero.
+Similarly, for all other indicies
+\[
+  b_1 = b_2 = \dots = b_n = 0
+\]
+Which contradicts our assumption that the basis is linearly dependent,
+and proves that it is linearly independent.
+
+\textbf{Theorem.}
+If $B = \{b_1, \dots, b_n\}$ is an orthogonal basis of $\R^n$,
+then the $B$-coordinates $(v_1^B, \dots ,v_n^B)$ of $v\in\R^n$ 
+are given by 
+\[
+  \boxed{
+    v_i^B = \frac{b_i \cdot v}{b_i \cdot b_i}
+  }
+\]
+This can be proven by finding the $B$-coordinates the long way and are given as an exercise for the reader.
+
+Note that any orthogonal basis can be turned into an orthonormal basis, since 
+rescaling vectors does not change their orthogonality:
+\[
+  v_1 \cdot v_2 = 0 
+  \quad\Rightarrow\quad
+  \frac{v_1}{\abs{v_1}} \cdot \frac{v_2}{\abs{v_2}} = 0
+\]
+Hence, given an orthogonal basis $V = \{v_1, \dots, v_n\}$ 
+the corresponding orthonormal basis is just 
+$V = \{\frac{v_1}{\abs{v_1}}, \dots, \frac{v_n}{\abs{v_n}}\}$
+
+Now, why do we need orthonormal bases? Because of the following property:\par
+\textbf{Theorem.}
+If $B = \{b_1, \dots, b_n\}$ is an orthonormal basis, then
+\[
+  \boxed{
+    v \cdot w = v_1^B w_2^B + \dots + v_n^B w_n^B
+  }
+\]
+
+\subsection{Orthogonal Complement and Projecting on Spaces}
+\textbf{Definition.} The orthogonal compliment to $W \subseteq \R^n$, denoted by $W^{\perp}$ is
+\[
+  W^\perp \equiv \{v \in \R^n \;\vert\; v\cdot w = 0 \quad \forall w\in W\}
+\]
+It is easy to show that if $\dim(W) = a$, then $\dim(W^\perp) = n-a$.
+
+\textbf{Definition.} We shall define projection of a vector $v$ on the subspace $W$ 
+with a given orthogonal basis $\{p_1, \dots p_n\}$ as
+\[
+  \proj_Wv \equiv 
+  \frac{p_1 \cdot v}{p_1 \cdot p_1}p_1 + \dots 
+  + \frac{p_n \cdot v}{p_n \cdot p_n}p_n
+\]
+
+\subsection{Finding Orthogonal Basis (Gram-Schmidt Process)}
+Let's construct an orthogonal basis $\{p_1, \dots, p_n\}$ of a space $W$ 
+from some non-orthogonal basis $\{b_1, \dots, b_n\}$ of said space.
+Then 
+\[
+  \begin{aligned}
+    p_1 &= b_1 \\
+    p_2 &= b_2 - \proj_{p_1}b_2 \\
+    p_3 &= b_3 - \proj_{[\Span(p_1,p_2)]}b_3 \\
+    &\dots
+  \end{aligned}
+\]
+This procedure constructs $p_i$ by looking at the component of $b_i$, 
+orthogonal to the already constructed $p_1, \dots p_{i-1}$.
+We can say that in a fancy way as follows:
+
+\textbf{Theorem.} For a space $W$ with a basis $\{b_1, \dots, b_n\}$, 
+the orthogonal basis $\{p_1, \dots, p_n\}$ for said space is given by
+\[
+  p_{k} = \orth_{V_{k}}b_{k}, \quad V_k = \Span(p_1, \dots, p_{k-1})
+\]
+
+\section{Applications}
+\subsection{Linear Regression}
+For points $x_i \in \R^n$ (e.g, features of patient $i$) 
+and $y_i \in \R$ (e.g, outcomes of patient $i$).
+Suppose we want to describe the relationship between the two,
+so the following questions arise.
+
+Is there a straight line in $\R^{n+1}$ that passes through these points?
+Probably not. 
+Then what would be the \textit{best} straight line in $\R^{n+1}$
+that describes the points?
+Probably the one that minimizes error:
+\[
+  \frac{1}{N}\sum_{i=1}^N \bigl(f(x_i) - y_i\bigr)^2
+\]
+
+Now, if we consider 
+\[
+  X = \begin{bmatrix}
+    (x_1)_1 & (x_1)_2 & \dots & (x_1)_n & 1 \\
+    (x_2)_1 & (x_2)_2 & \dots & (x_2)_n & 1 \\
+    \vdots & \vdots & \ddots & \vdots & \vdots \\
+    (x_N)_1 & (x_N)_2 & \dots & (x_N)_n & 1 \\
+  \end{bmatrix}
+  ,\quad 
+  Y = \begin{bmatrix}
+    y_1 \\
+    \vdots \\
+    y_n \\
+  \end{bmatrix}
+\]
+We want to find the line, defined by the coefficients 
+$\beta = [c_1, c_2, \dots, c_{n+1}]$,
+such that $X\beta$ as close to $Y$ as possible.
+Now, we can guarantee that "closure" with projections 
+$\proj_{\Col(X)}y = X\beta$, which leads us to the statement
+\[
+  \beta = (X^tX)^{-1}X^ty
+\]
+
+\subsection{Principal Component Analysis}
+How do we analyse many-dimensional datasets?
+We often try to reduce the number of dimensions, 
+by finding the most relevant features:
+\[
+  \{x_1,\dots,x_n \;|\; x_i \in \R^{100}\}
+  \;\xmapsto{\que}\;
+  \{y_1,\dots,y_n \;|\; y_i \in \R^{20}\}
+\]
+
+Consider the following example. 
+We have a dataset $\{x_1,\dots,x_n \;|\; x_i \in \R^{2}\}$, 
+where $x_i^{(1)}$ is the number of hours student $i$ studied and 
+$x_i^{(2)}$ is the grade student $i$ got.
+Can we reduce this to $\{y_1,\dots,y_n \;|\; y_i \in \R^{1}\}$?
+One way would be to just say $y_i^{(1)} = x_i^{(1)}$, completely "forgetting" 
+$x_i^{(2)}$, but this is not a very helpful method. 
+We can instead choose some line in the $\R^2$, and project $x_i$ onto said line:
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      >={Stealth[length=3mm]},
+    ]
+  % Axis
+  \draw[->, thick] (-3,0) -- (3,0)
+    node[above] {$x$};
+  \draw[->, thick] (0,-2) -- (0,2)
+    node[right] {$y$};
+  % Projection line
+  \draw[thick, blue] (-3,-1) -- (3,1);
+  \draw[->, thick, blue] (0,0) -- ({3/sqrt(10)},{1/sqrt(10)}) 
+    node[above] {$v$};
+
+  % Points
+  \filldraw[black]
+    (-1.2,-0.2) circle [radius=1pt] 
+    (-0.6,-0.7) circle [radius=1pt]
+    (-0.3,+0.7) circle [radius=1pt] 
+    (+0.5,+1.0) circle [radius=1pt]
+    (+1.1,+0.8) circle [radius=1pt]
+    (+1.6,+0.4) circle [radius=1pt];
+  \end{tikzpicture}
+\end{figure}
+
+Can we find such a unit vector 
+that will produce the best one-dimensional approximation
+(i.e, it will capture the most variation)?
+What is $v\in\R^2$ such that the following expression (variation) is maximum?
+\[
+  \frac{1}{n}\sum(x_i \cdot v)^2 = \frac{v^tx^txv}{n}, 
+  \quad\text{where } 
+  x = \begin{bmatrix} x_1 \\ \vdots \\ x_n \end{bmatrix}
+  = \begin{bmatrix} 
+    x_1^{(1)} & \dots & x_1^{(d)} \\ 
+    \vdots & \ddots & \vdots \\ 
+    x_n^{(1)} & \dots & x_n^{(d)}
+  \end{bmatrix}
+\]
+Answer: $v$ is the eigenvector corresponding to the largest eigenvalue of $(xx^t)$.
+Since eigenvalues correspond to variation, 
+we can even select higher-order subspaces to project our data onto.
+For $k$ dimensions, we need to select $k$ eigenvalues such that 
+their sum is maximum.
+
+
+\end{document}

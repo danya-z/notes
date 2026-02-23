@@ -1,0 +1,640 @@
+\documentclass{problemset}
+
+\title{MA351. Homework}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+
+\DeclarePairedDelimiter\abs{\lvert}{\rvert}
+\makeatletter
+\let\oldabs\abs
+\def\abs{\@ifstar{\oldabs}{\oldabs*}}
+
+\begin{document}
+
+\problem*[Ex. 4.4]{}
+Use expansion along the third row to express each of the following determinants 
+as a sum of the determinants of $4 \times 4$ matrices. 
+Without expanding further, explain why $3\alpha = \beta$.
+What theorem from the text does this exercise demonstrate?
+\begin{equation}
+  \alpha =
+  \begin{vmatrix}
+    24 & -13 &   7 &  9  &  5 \\
+    11 &  16 & -37 & 99  & 64 \\
+    1  &   4 &   2 &  2  & -3 \\
+    31 & -42 &  78 & 55  & -3 \\
+    62 &  47 &  29 & -13 & -8 \\
+  \end{vmatrix}\qquad
+  \beta =
+  \begin{vmatrix}
+    24 & -13 &   7 &  9  &  5 \\
+    11 &  16 & -37 & 99  & 64 \\
+    3  &   12 &   6 &  6  & -9 \\
+    31 & -42 &  78 & 55  & -3 \\
+    62 &  47 &  29 & -13 & -8 \\
+  \end{vmatrix}
+\end{equation}
+
+\textbf{Solution.} We will expand $\alpha = [a_{ij}]$ using 
+$\det[\alpha] = \sum_{j=1}^{5}(-1)^{3+j}a_{3j}\det[\alpha_{3j}]$, 
+where $\alpha_{3j}$ denotes the matrix produced from $\alpha$ 
+by removing the third row and the $j$-th column. 
+\begin{multline}
+  \det[\alpha] =
+  \begin{vmatrix}
+    24 & -13 &   7 &  9  &  5 \\
+    11 &  16 & -37 & 99  & 64 \\
+    1  &   4 &   2 &  2  & -3 \\
+    31 & -42 &  78 & 55  & -3 \\
+    62 &  47 &  29 & -13 & -8 \\
+  \end{vmatrix}
+  =
+  1\cdot\begin{vmatrix}
+    -13 &   7 &  9  &  5 \\
+     16 & -37 & 99  & 64 \\
+    -42 &  78 & 55  & -3 \\
+     47 &  29 & -13 & -8 \\
+  \end{vmatrix}
+  -4\cdot\begin{vmatrix}
+    24 &   7 &  9  &  5 \\
+    11 & -37 & 99  & 64 \\
+    31 &  78 & 55  & -3 \\
+    62 &  29 & -13 & -8 \\
+  \end{vmatrix}
+  \\
+  +2\cdot\begin{vmatrix}
+    24 & -13 &  9  &  5 \\
+    11 &  16 & 99  & 64 \\
+    31 & -42 & 55  & -3 \\
+    62 &  47 & -13 & -8 \\
+  \end{vmatrix}
+  -2\cdot \begin{vmatrix}
+    24 & -13 &   7 &  5 \\
+    11 &  16 & -37 & 64 \\
+    31 & -42 &  78 & -3 \\
+    62 &  47 &  29 & -8 \\
+  \end{vmatrix}
+  -3\cdot \begin{vmatrix}
+    24 & -13 &   7 &  9  \\
+    11 &  16 & -37 & 99  \\
+    31 & -42 &  78 & 55  \\
+    62 &  47 &  29 & -13 \\
+  \end{vmatrix}
+\end{multline}
+Applying the same technique to $\beta$ we obtain
+\begin{multline}
+  \det[\beta] =
+  \begin{vmatrix}
+    24 & -13 &   7 &  9  &  5 \\
+    11 &  16 & -37 & 99  & 64 \\
+    3  &  12 &   6 &  6  & -9 \\
+    31 & -42 &  78 & 55  & -3 \\
+    62 &  47 &  29 & -13 & -8 \\
+  \end{vmatrix}
+  =
+  3\cdot\begin{vmatrix}
+    -13 &   7 &  9  &  5 \\
+     16 & -37 & 99  & 64 \\
+    -42 &  78 & 55  & -3 \\
+     47 &  29 & -13 & -8 \\
+  \end{vmatrix}
+  -12\cdot\begin{vmatrix}
+    24 &   7 &  9  &  5 \\
+    11 & -37 & 99  & 64 \\
+    31 &  78 & 55  & -3 \\
+    62 &  29 & -13 & -8 \\
+  \end{vmatrix}
+  \\
+  +6\cdot\begin{vmatrix}
+    24 & -13 &  9  &  5 \\
+    11 &  16 & 99  & 64 \\
+    31 & -42 & 55  & -3 \\
+    62 &  47 & -13 & -8 \\
+  \end{vmatrix}
+  -6\cdot \begin{vmatrix}
+    24 & -13 &   7 &  5 \\
+    11 &  16 & -37 & 64 \\
+    31 & -42 &  78 & -3 \\
+    62 &  47 &  29 & -8 \\
+  \end{vmatrix}
+  -9\cdot \begin{vmatrix}
+    24 & -13 &   7 &  9  \\
+    11 &  16 & -37 & 99  \\
+    31 & -42 &  78 & 55  \\
+    62 &  47 &  29 & -13 \\
+  \end{vmatrix}
+\end{multline}
+Comparing the two it is easy to see that the determinant terms are reoccurring:
+\begin{equation}
+  \begin{cases}
+    \det[\alpha] = 
+     1 \cdot d_1
+    -4 \cdot d_2
+    +2 \cdot d_3
+    -2 \cdot d_4
+    -3 \cdot d_5
+    \\
+    \det[\beta] = 
+     3 \cdot d_1
+    -12 \cdot d_2
+    +6 \cdot d_3
+    -6 \cdot d_4
+    -9 \cdot d_5
+  \end{cases}
+  \;\Rightarrow\;
+  3\det\alpha = \det\beta
+\end{equation}
+This demonstrates that determinant is linear in each row 
+(multiplying one row of $M$ by $\lambda$ scales $M$'s determinant by $\lambda$ 
+for all rational $\lambda$ but $\lambda = 0$).
+
+\newpage
+\problem*[Ex. 4.8]{}
+Use the row interchange property to prove that an $n \times n$ matrix with two equal 
+rows has a zero determinant.
+
+\textbf{Solution.}
+For this problem, $A_i$ denotes the $i$-th row of the matrix $A$.
+Consider a matrix $A \in M(n,n)$ for which $A_p = A_q$. 
+\begin{equation}
+  \begin{aligned}
+    \det A 
+    &= \det[A_1 \dots A_p \dots A_q \dots A_n]^t
+    \\&= \det[A_1 \dots A_q \dots A_p \dots A_n]^t 
+    \qquad\leftarrow\substack{A_p=A_q}
+    \\&= -\det[A_1 \dots A_p \dots A_q \dots A_n]^t
+    \quad\leftarrow\substack{\text{row interchange property}}
+    \\&= -\det A
+  \end{aligned}
+\end{equation}
+Due to the defining property of said matrix and the \textit{determinant row interchange 
+property}, it is necessary that $\det A = -\det A$;
+therefore, either $\det A$ is undefined or $\det A = 0$. 
+The former is not possible, since $\det$ is defined for all $A \in M(n,n)$,
+enforcing the latter.
+\qed
+
+\problem*[T/F 4.10]{}
+Suppose that $\det(A+I) = 3$, and $\det(A-I) = 5$. Then
+\begin{equation}
+  \det(A^2 - I) = 20
+\end{equation}
+
+\textbf{Solution (False).}
+\begin{equation}
+  \begin{aligned}
+    \det(A^2 - I) 
+    &= \det(A^2 - I^2) 
+      &&\leftarrow\substack{I = I^2}
+    \\&= \det(A^2 - A + A - I^2)
+    \\&= \det(A^2 - IA + AI - I^2)
+    \\&= \det\bigl((A - I)(A + I)\bigr) 
+      &&\leftarrow\substack{
+        \text{matrix multiplication}\\
+        \text{distributive property}
+      }
+    \\&= \det(A - I)\det(A + I) 
+      &&\leftarrow\substack{
+        \det(AB) = \det(A)\det(B)
+      }
+    \\&= 3\cdot5 
+    = 15 \neq 20
+  \end{aligned}
+\end{equation}
+\qed
+
+\newpage
+\problem*[Ex. 4.29]{}
+Compute the volume of the parallelepiped with the stated vector as sides 
+\begin{alphabetize}
+\item $[1,1,1]^t, [2,-1,1]^t, [1,0,1]^t$.\par
+\textbf{Solution.}
+From theorem 4.12, the volume of a parallelepiped with sides $A_1$, $A_2$, and $A_3$
+can be found as $\abs{\det A}$, where $A = [A_1, A_2, A_3]$.
+Hence
+\begin{equation}
+  \det A = 
+  \begin{vmatrix}
+    1 &  2 & 1 \\
+    1 & -1 & 0 \\
+    1 &  1 & 1 \\
+  \end{vmatrix}
+  = -3
+  \quad\Rightarrow\quad
+  \boxed{
+    V = \abs{\det A} = 3
+  }
+\end{equation}
+
+\item $[2,-1,0]^t, [1,2,0]^t, [0,0,1]^t$.\par
+\textbf{Solution.} 
+Similarly to (a)
+\begin{equation}
+  \det A = 
+  \begin{vmatrix}
+     2 & 1 & 0 \\
+    -1 & 2 & 0 \\
+     0 & 0 & 1 \\
+  \end{vmatrix}
+  = 3
+  \quad\Rightarrow\quad
+  \boxed{
+    V = \abs{\det A} = 3
+  }
+\end{equation}
+\end{alphabetize}
+
+\newpage
+\problem*[T/F 4.13]{}
+If the following matrix is invertible, then the (1,4) entry of $A^{-1}$ is zero 
+[\textit{Hint: } Compute the sum of the first two rows of $A$.]
+\begin{equation}
+  A =
+  \begin{bmatrix}
+    1 & 2 &  1 & 13 \\
+    2 & 3 & -5 & -1 \\
+    0 & 5 & -4 & 12 \\
+    1 & 1 &  1 &  1 \\
+  \end{bmatrix}
+\end{equation}
+
+\textbf{Solution. (True)}
+Using Cramer's rule, we can find the (1,4) entry of $A^{-1}$, $b_{1,4}$, as 
+\begin{equation}
+  b_{1,4} = \frac{(-1)^{1+4}\det[A_{4,1}]}{\det[A]}
+\end{equation}
+Where $A_{4,1}$ is the matrix obtained from A by deleting the 4th column and the 1st row.
+Let's look the determinants:
+\begin{equation}
+    \det[A_{4,1}] = 
+    \underbrace{
+      \begin{vmatrix}
+        2 &  1 & 13 \\
+        3 & -5 & -1 \\
+        5 & -4 & 12 \\
+      \end{vmatrix}
+      = \begin{vmatrix}
+        2 &  1 & 13 \\
+        3 & -5 & -1 \\
+        0 &  0 &  0 \\
+      \end{vmatrix}
+    }_{\substack{
+      \text{adding multiple of one row to another leaves}\\
+      \text{$\det$ unchanged}
+    }}
+    = 0
+\end{equation}
+Having shown that $\det[A_{4,1}] = 0$ we have proven that $b_{1,4}$ is zero.
+We don't need to explicitly show that $\det[A] \neq 0$, 
+since we assume that $A$ is invertible which is only possible if $\det[A] \neq 0$.
+\qed
+
+\newpage
+\problem*[Ex. 4.34]{}
+Use Cramer's rule to solve the following system: 
+\begin{equation}
+  \begin{alignedat}{8}
+    x  &\,+\,& 2y &\,+\,&  z &\,+\,& w &= 1 \\
+    x  &   &    &\,+\,& 3z &\,-\,& w &= 0 \\
+    2x &\,+\,&  y &\,+\,&  z &\,+\,& w &= 0 \\
+    x  &\,-\,&  y &\,+\,&  z &   &   &= 1
+  \end{alignedat}
+  \quad\Longleftrightarrow\quad
+  \underbrace{
+    \begin{bmatrix}
+      1 &  2 & 1 &  1 \\
+      1 &  0 & 3 & -1 \\
+      2 &  1 & 1 &  1 \\
+      1 & -1 & 1 &  0 \\
+    \end{bmatrix}
+  }_{A}
+  \underbrace{
+    \begin{bmatrix}
+      x \\ y \\ z \\ w
+    \end{bmatrix}
+  }_{X}
+  =
+  \underbrace{
+    \begin{bmatrix}
+      1 \\ 0 \\ 0 \\ 1
+    \end{bmatrix}
+  }_{Y}
+\end{equation}
+
+\textbf{Solution.}
+From Cramer's rule, the solutions are
+$
+  x = \frac{\det(A_x)}{\det(A)}
+  = \frac{\det[Y, A_2, A_3, A_4]}{\det(A)}
+$, 
+where $A_i$ is the $i$-th column. 
+The same form of solution applies to $y$, $z$, and $w$.
+The determinants are:
+\begin{align}
+  &\begin{aligned}
+    \det(A) &= 
+    \begin{vmatrix}
+      1 &  2 & 1 &  1 \\
+      1 &  0 & 3 & -1 \\
+      2 &  1 & 1 &  1 \\
+      1 & -1 & 1 &  0 \\
+    \end{vmatrix}
+    = 
+    -1\cdot
+    \begin{vmatrix}
+       2 & 1 & 1 \\
+       1 & 1 & 1 \\
+      -1 & 1 & 0 \\
+    \end{vmatrix}
+    -3\cdot
+    \begin{vmatrix}
+      1 &  2 & 1 \\
+      2 &  1 & 1 \\
+      1 & -1 & 0 \\
+    \end{vmatrix}
+    -1\cdot
+    \begin{vmatrix}
+      1 &  2 & 1 \\
+      2 &  1 & 1 \\
+      1 & -1 & 1 \\
+    \end{vmatrix}
+    \\& = 
+    -1\cdot (-2 -1 +2)
+    -3\cdot ( 1 +2 -3)
+    -1\cdot ( 2 -2 -3)
+    = 4
+  \end{aligned}
+  \\
+  &\begin{aligned}
+    \det(A_x) &= 
+    \begin{vmatrix}
+      1 &  2 & 1 &  1 \\
+      0 &  0 & 3 & -1 \\
+      0 &  1 & 1 &  1 \\
+      1 & -1 & 1 &  0 \\
+    \end{vmatrix}
+    = 
+    \begin{vmatrix}
+       0 & 3 & -1 \\
+       1 & 1 &  1 \\
+      -1 & 1 &  0 \\
+    \end{vmatrix}
+    - \begin{vmatrix}
+       2 & 1 &  1 \\
+       0 & 3 & -1 \\
+       1 & 1 &  1 \\
+    \end{vmatrix}
+    \\& 
+    = (-3 -2) - (8 -1 -3)
+    = -9
+  \end{aligned}
+  \\
+  &\begin{aligned}
+    \det(A_y) &= 
+    \begin{vmatrix}
+      1 & 1 & 1 &  1 \\
+      1 & 0 & 3 & -1 \\
+      2 & 0 & 1 &  1 \\
+      1 & 1 & 1 &  0 \\
+    \end{vmatrix}
+    =
+    - \begin{vmatrix}
+      1 & 3 & -1 \\
+      2 & 1 &  1 \\
+      1 & 1 &  0 \\
+    \end{vmatrix}
+    + \begin{vmatrix}
+      1 & 1 &  1 \\
+      1 & 3 & -1 \\
+      2 & 1 &  1 \\
+    \end{vmatrix}
+    \\&
+    = -(-1 +3 -1) + (4 -3 -5) 
+    = -5
+  \end{aligned}
+  \\
+  &\begin{aligned}
+    \det(A_z) &= 
+    \begin{vmatrix}
+      1 &  2 & 1 &  1 \\
+      1 &  0 & 0 & -1 \\
+      2 &  1 & 0 &  1 \\
+      1 & -1 & 1 &  0 \\
+    \end{vmatrix}
+    =
+    \begin{vmatrix}
+      1 &  0 & -1 \\
+      2 &  1 &  1 \\
+      1 & -1 &  0 \\
+    \end{vmatrix}
+    - \begin{vmatrix}
+      1 &  2 &  1 \\
+      1 &  0 & -1 \\
+      2 &  1 &  1 \\
+    \end{vmatrix}
+    \\&
+    = (1 +3) - (1 -6 +1)
+    = 8
+  \end{aligned}
+  \\
+  &\begin{aligned}
+    \det(A_w) &= 
+    \begin{vmatrix}
+      1 &  2 & 1 & 1 \\
+      1 &  0 & 3 & 0 \\
+      2 &  1 & 1 & 0 \\
+      1 & -1 & 1 & 1 \\
+    \end{vmatrix}
+    =
+    - \begin{vmatrix}
+      1 &  0 & 3 \\
+      2 &  1 & 1 \\
+      1 & -1 & 1 \\
+    \end{vmatrix}
+    + \begin{vmatrix}
+      1 &  2 & 1 \\
+      1 &  0 & 3 \\
+      2 &  1 & 1 \\
+    \end{vmatrix}
+    \\&
+    = -(2 -6 -3) + (-3 +10 +1)
+    = 15
+  \end{aligned}
+\end{align}
+The solution is then 
+$x = \frac{-9}{4}$, 
+$y = \frac{-5}{4}$,
+$z = 2$, and
+$w = \frac{15}{4}$.
+
+\newpage
+\problem*[Ex. 4.35]{}
+Use Cramer's rule to express the value of $y$ in system (a),
+and the value of $z$ in system (b) as a ratio of two determinants.
+Do not evaluate the determinants.\par
+\begin{alphabetize}
+\item
+\begin{equation}
+  \begin{alignedat}{8}
+    2x &\,+\,&  y &\,+\,& 3z &\,+\,&  w &=  4 \\
+    x  &\,+\,& 4y &\,+\,& 2z &\,-\,& 3w &= -1 \\
+    -x &\,+\,&  y &\,+\,&  z &\,+\,&  w &=  0 \\
+    4x &\,-\,&  y &\,+\,&  z &\,+\,& 2w &=  0
+  \end{alignedat}
+  \quad\Longleftrightarrow\quad
+  \begin{bmatrix}
+     2 &  1 & 3 &  1 \\
+     1 &  4 & 2 & -3 \\
+    -1 &  1 & 1 &  1 \\
+     4 & -1 & 1 &  2 \\
+  \end{bmatrix}
+  \begin{bmatrix}
+    x \\ y \\ z \\ w
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    4 \\ -1 \\ 0 \\ 0
+  \end{bmatrix}
+\end{equation}
+\textbf{Solution.}
+\begin{equation}
+  y = 
+  \begin{vmatrix}
+     2 &  \mathbf{4} & 3 &  1 \\
+     1 & \mathbf{-1} & 2 & -3 \\
+    -1 &  \mathbf{0} & 1 &  1 \\
+     4 &  \mathbf{0} & 1 &  2 \\
+  \end{vmatrix}
+  \left(
+    \begin{vmatrix}
+      2 &  1 & 3 &  1 \\
+      1 &  4 & 2 & -3 \\
+      -1 &  1 & 1 &  1 \\
+      4 & -1 & 1 &  2 \\
+    \end{vmatrix}
+  \right)^{-1}
+\end{equation}
+
+\item
+\begin{equation}
+  \begin{alignedat}{8}
+    x  &\,+\,& 3y &\,+\,&  z &= 1 \\
+    3x &\,+\,& 4y &\,+\,& 5z &= 7 \\
+    2x &\,+\,& 5y &\,+\,& 7z &= 2
+  \end{alignedat}
+  \quad\Longleftrightarrow\quad
+  \begin{bmatrix}
+    1 & 3 & 1 \\
+    3 & 4 & 5 \\
+    2 & 5 & 7 \\
+  \end{bmatrix}
+  \begin{bmatrix} x \\ y \\ z \end{bmatrix}
+  =
+  \begin{bmatrix} 1 \\ 7 \\ 2 \end{bmatrix}
+\end{equation}
+\textbf{Solution.}
+\begin{equation}
+  z = 
+  \begin{vmatrix}
+    1 & 3 & \mathbf{1} \\
+    3 & 4 & \mathbf{7} \\
+    2 & 5 & \mathbf{2} \\
+  \end{vmatrix}
+  \left(
+    \begin{vmatrix}
+      1 & 3 & 1 \\
+      3 & 4 & 5 \\
+      2 & 5 & 7 \\
+    \end{vmatrix}
+  \right)^{-1}
+\end{equation}
+\end{alphabetize}
+
+\newpage
+\problem*[Ex. 4.41]{}
+Find the inverse of the following matrix for all values of $x$ 
+for which the inverse exists. 
+[\textit{Hint}: $ \det{A} = -x^{14}+2x^9-x^4 $]
+\begin{equation}
+  A = 
+  \begin{bmatrix}
+    x^2 & x^3 & x^7 \\
+    x   & x^2 & x   \\
+    x^5 & x   & x^2 \\
+  \end{bmatrix}
+\end{equation}
+
+\textbf{Solution.}
+We will find the inverse $A^{-1} = B = [b_{ij}]$ using the Cramer's Rule: 
+\begin{equation}
+  b_{ij} = \frac{(-1)^{i+j}\det[A_{ji}]}{\det[A]}
+\end{equation}
+Where $A_{ji}$ is the matrix obtained from $A$ 
+by deleting the $j$-th row and $i$-th column.
+\begin{align}
+  b_{1,1} 
+  &= \frac{(-1)^{2}\det[A_{1,1}]}{\det[A]} 
+  = \begin{vmatrix} x^2 & x \\ x & x^2 \end{vmatrix} (-x^{14} + 2x^9 - x^4)^{-1}
+  = \frac{x^4 - x^2}{-x^{14} + 2x^9 - x^4}
+  \\
+  b_{1,2} 
+  &= \frac{(-1)^{3}\det[A_{2,1}]}{\det[A]} 
+  = \begin{vmatrix} x^3 & x^7 \\ x & x^2 \end{vmatrix} (x^{14} - 2x^9 + x^4)^{-1}
+  = \frac{x^8 - x^5}{-x^{14} + 2x^9 - x^4}
+  \\
+  b_{1,3} 
+  &= \frac{(-1)^{4}\det[A_{3,1}]}{\det[A]} 
+  = \begin{vmatrix} x^3 & x^7 \\ x^2 & x \end{vmatrix} (-x^{14} + 2x^9 - x^4)^{-1}
+  = \frac{x^4 - x^8}{-x^{14} + 2x^9 - x^4}
+  \\
+  b_{2,1} 
+  &= \frac{(-1)^{3}\det[A_{1,2}]}{\det[A]} 
+  = \begin{vmatrix} x & x \\ x^5 & x^2 \end{vmatrix} (x^{14} - 2x^9 + x^4)^{-1}
+  = \frac{x^6 - x^3}{-x^{14} + 2x^9 - x^4}
+  \\
+  b_{2,2} 
+  &= \frac{(-1)^{2}\det[A_{2,2}]}{\det[A]} 
+  = \begin{vmatrix} x^2 & x^7 \\ x^5 & x^2 \end{vmatrix} (-x^{14} + 2x^9 - x^4)^{-1}
+  = \frac{x^4-x^{12}}{-x^{14} + 2x^9 - x^4}
+  \\
+  b_{2,3} 
+  &= \frac{(-1)^{2}\det[A_{3,2}]}{\det[A]} 
+  = \begin{vmatrix} x^2 & x^7 \\ x & x \end{vmatrix} (x^{14} - 2x^9 + x^4)^{-1}
+  = \frac{x^8-x^3}{-x^{14} + 2x^9 - x^4}
+  \\
+  b_{3,1} 
+  &= \frac{(-1)^{2}\det[A_{1,3}]}{\det[A]} 
+  = \begin{vmatrix} x & x^2 \\ x^5 & x \end{vmatrix} (-x^{14} + 2x^9 - x^4)^{-1}
+  = \frac{x^2-x^7}{-x^{14} + 2x^9 - x^4}
+  \\
+  b_{3,2} 
+  &= \frac{(-1)^{2}\det[A_{2,3}]}{\det[A]} 
+  = \begin{vmatrix} x^2 & x^3 \\ x^5 & x \end{vmatrix} (x^{14} - 2x^9 + x^4)^{-1}
+  = \frac{x^8-x^3}{-x^{14} + 2x^9 - x^4}
+  \\
+  b_{3,3} 
+  &= \frac{(-1)^{2}\det[A_{3,3}]}{\det[A]} 
+  = \begin{vmatrix} x^2 & x^3 \\ x & x^2 \end{vmatrix} (-x^{14} + 2x^9 - x^4)^{-1}
+  = \frac{0}{-x^{14} + 2x^9 - x^4}
+\end{align}
+\begin{equation}
+  \boxed{
+    A^{-1} = 
+    \frac{1}{-x^{12} + 2x^7 - x^2}
+    \begin{bmatrix}
+      (x^2-1) & (x^6-x^3)   & (x^2-x^6) \\
+      (x^4-x) & (x^2-x^{10}) & (x^6-x) \\
+      (x-x^5) & (x^6-x)     & 0 \\
+    \end{bmatrix}
+  }
+\end{equation}
+\end{document}
+

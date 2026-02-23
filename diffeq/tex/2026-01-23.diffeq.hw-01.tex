@@ -1,0 +1,129 @@
+\documentclass{note}
+
+\title{MA266, Homework 1}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\orth}{orth}
+
+\begin{document}
+\section{Section 1.2, Problem 35} % {{{
+\textbf{Velocity in terms of height.} 
+A stone is dropped from rest at an initial height $h$ above the surface of the earth.
+Show that the speed with which it strikes the ground is $v = \sqrt{2gh}$.
+
+\textbf{Solution.}
+The acceleration due to gravity in free fall is $g$. Therefore
+\begin{equation}
+  \begin{aligned}
+    \frac{dv}{dt} &= g
+    \\
+    \int dv &= \int g\,dt
+    \\
+    v(t) &= gt + C_v, \; \text{where $C_v \in \R$}
+  \end{aligned}
+\end{equation}
+%
+The rock was dropped from rest, which means that $v(t=0) = 0$. 
+It follows that $C_v = 0$:
+\begin{equation}
+  v(t) = gt
+  \label{eq:velocity}
+\end{equation}
+%
+In this case of one-dimensional movement,
+velocity $v$ governs the rate of change of the rock's height, denoted $y$:
+\begin{equation}
+  \begin{aligned}
+    \frac{dy}{dt} &= v = gt
+    \\
+    \int{dy} &= \int (gt) {dt}
+    \\
+    y(t) &= gt^2/2 + C_y, \; \text{where $C_y \in \R$}
+  \end{aligned}
+\end{equation}
+%
+The rock was dropped from the height $h$, therefore $y(t=0) = h$. 
+It follows that $C_y = h$:
+\begin{equation}
+  y(t) = gt^2/2 + h
+  \label{eq:height}
+\end{equation}
+%
+Now, consider the final moment, 
+denoted $t = t_f$ and defined by $y(t_f) = 0$. 
+If we substitute $t_f$ into equations (\ref{eq:velocity}) and (\ref{eq:height})
+and eliminate it, we obtain the following:
+\begin{equation}
+  \begin{cases}
+    v(t_f) = gt_f \\
+    y(t_f) = gt_f^2/2 + h = 0
+  \end{cases}
+  \;\Rightarrow\;
+  v_f^2/2g + h = 0
+  \;\Rightarrow\;
+  \boxed{
+    v_f = \sqrt{2gh}
+  }
+\end{equation}
+\qed
+% }}}
+\newpage
+\section{Section 1.2, Problem 37} % {{{
+At noon a car starts from rest at point $A$ and proceeds at constant 
+acceleration along a straight road toward point $B$.
+If the car reaches point $B$ at 12:50 p.m. with velocity of $60$ mi/h,
+what is the distance from $A$ to $B$?
+
+\textbf{Solution.}
+Let us denote the car's acceleration $a$, its velocity $v(t)$, and the distance 
+travelled along the path from $A$ to $B$ as $x(t)$.
+Then, by definition of acceleration
+\begin{equation}
+  \begin{aligned}
+    \frac{dv}{dt} &= a
+    \\
+    \int dv &= \int a\,dt
+    \\
+    v(t) &= at + C_v
+  \end{aligned}
+\end{equation}
+And given $v(t=0) = 0$, we see that $C_v = 0$, and therefore
+\begin{equation}
+  v(t) = at
+  \label{eq:velocity-2}
+\end{equation}
+%
+Now, by definition of velocity
+\begin{equation}
+  \begin{aligned}
+    \frac{dx}{dt} &= v = at
+    \\
+    \int{dx} &= \int at \, dt
+    \\
+    x(t) &= at^2/2 + C_x
+  \end{aligned}
+\end{equation}
+And given $x(t=0) = 0$, we see that $C_x = 0$, and therefore
+\begin{equation}
+  x(t) = at^2/2
+  \label{eq:path-travelled}
+\end{equation}
+Now, by eliminating $a$ from (\ref{eq:velocity-2}) and (\ref{eq:path-travelled}) 
+we obtain 
+\begin{equation}
+  x = tv/2
+\end{equation}
+And by substituting the values from the end of the trip, we obtain
+\begin{equation}
+  x_f = \frac{50 \text{\,min} \cdot 60 \text{\,mi/h}}{2} = \boxed{25 \text{\,mi}}
+\end{equation}
+% }}}
+\end{document}

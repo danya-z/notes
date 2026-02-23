@@ -1,0 +1,46 @@
+\documentclass{note}
+\usepackage{physics}
+\usepackage[f]{esvect}
+
+\DeclarePairedDelimiter{\mabs}{\lvert}{\rvert}
+\newcommand{\babs}[1]{\bigl\lvert #1 \bigr\rvert}
+
+\title{PHYS306. Tensors}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+Consider the following inner product 
+$\vv{A}\cdot\vv{B} = A_xB_x + A_yB_y + A_zB_z$
+Replacing letters with numbers, we can also denote this product as
+$\vv{A}\cdot\vv{B} = \sum_{i=1}^3 A_iB_i$.
+
+Let's try to generalize this to the external product:
+\begin{equation}
+  \vv{A}\times\vv{B} 
+  = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\
+    A_1 & A_2 & A_3 \\
+    B_1 & B_2 & B_3 \\
+  \end{vmatrix}
+  = \hat{x}(A_2B_3 - A_3B_2) + \dots
+\end{equation}
+The form is going to be
+\begin{equation}
+  (\vv{A}\times\vv{B})_i = \sum_{j=1}^3\sum_{(k=1,k\neq{j})}^3 \varepsilon_{ijk}A_jB_k
+\end{equation}
+Where $\varepsilon_{123} = \varepsilon_{231} = \varepsilon_{312} = 1$,
+and $\varepsilon_{132} = \varepsilon_{213} = \varepsilon_{321} = -1$.
+
+We can now use this to prove some identities. For example 
+\begin{equation}
+  \begin{aligned}
+    \vv{A}\cdot(\vv{B}\times\vv{C}) 
+    &= \vv{B}\cdot(\vv{A}\times\vv{C}) - \vv{C}\cdot(\vv{A}\times\vv{B})
+    \\
+    \varepsilon_{ijk}\varepsilon_{iem} 
+    &= 
+    \delta_{je} \delta_{km} - \delta_{jm} \delta_{ke}
+  \end{aligned}
+\end{equation}
+\end{document}
+

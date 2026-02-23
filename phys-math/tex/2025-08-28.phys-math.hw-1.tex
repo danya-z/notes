@@ -1,0 +1,324 @@
+% Auto-generated: 2025-08-28 | subject=phys-math | tag=hw
+
+\documentclass[12pt]{note}
+\usepackage{physics}
+
+\title{PHYS306. Homework 1}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\begin{problem}{1. Fraction rule}
+  Starting from first principles derive the "fraction rule," and find $D\tan(x)$.
+\end{problem}
+\begin{solution}
+Normally, we derivate fraction as a product of $f$ and $g^-1$,
+however deriving it from the first principle is not that difficult by comparison:
+\begin{align*}
+  D(f/g) 
+  &= \lim_{h\rightarrow0} 
+    \frac{f(x+h)/g(x+h) - f(x)/g(x)}{h}\\
+  &= \lim_{h\rightarrow0} 
+    \frac{f(x+h)g(x) - f(x)g(x+h)}{h\cdot g(x+h)g(x)}\\
+  &= \lim_{h\rightarrow0} 
+    \frac{f(x+h)\bigl(g(x) - g(x+h)\bigr) + 
+    g(x+h)\bigl(f(x+h)-f(x)\bigr)}{h\cdot g(x+h)g(x)}\\
+  &= \lim_{h\rightarrow0} \left[ 
+    \frac{1}{g(x)g(x+h)}\left(
+      g(x+h)\frac{f(x+h)-f(x)}{h} -
+      f(x+h)\frac{g(x+h)-g(x)}{h}
+    \right)\right]\\
+  &= \frac{1}{g^2}\left(
+      g\lim_{h\rightarrow0}\frac{f(x+h)-f(x)}{h} -
+      f\lim_{h\rightarrow0}\frac{g(x+h)-g(x)}{h}\right)\\
+  &= \frac{gDf-fDg}{g^2}
+\end{align*}
+Derivating tan is just using that relationship
+\[
+\begin{aligned}
+  D\tan{x}
+  &= D\frac{\sin{x}}{\cos{x}} = \frac{\cos{x}D\sin{x} - \sin{x}D\cos{x}}{\cos^2{x}}
+  \\&= \frac{\cos^2{x} + \sin^2{x}}{\cos^2{x}} = \frac{1}{\cos^2{x}}
+\end{aligned}
+\]
+\end{solution}
+
+\begin{problem}{2. Cubic root}
+  Consider $f(x) = \sqrt[3]{x}$.
+\begin{itemize}
+  \item[(a)] Is $f$ defined and continuous $\forall x\in\mathbb{R}$? Sketch the function
+  \item[(b)] Find $f'$. Is it continuous? Sketch the function.
+  \item[(c)] Over which regions is $f$ an analytic function?
+\end{itemize}
+\end{problem}
+\begin{solution}
+\textbf{(a)}\par
+$f$ is a function defined $\forall x\in\mathbb{R}$ 
+as the inverse of $g(x) = x^3$.
+It is continuous over $\mathbb{R}$, 
+but to prove that we need to show
+$$
+\lim_{x\to x_0} f(x) - f(x_0) = 0,\quad
+\forall x_0\in\mathbb{R} 
+$$
+Unfortunately, this proof is too verbose for a physics class, 
+and I doubt it is necessary in this context anyway.
+We can sketch the function by either "inverting" the graph of 
+$g = x^3$, by looking at some set values, or by looking at the derivative.
+See sketch on the next page.
+
+\textbf{(b)}\par
+Using the power rule, we can find $f'$ as 
+${d(x^{1/3})}/{dx} = 1/(3x^{2/3})$.
+This function is undefined and not continuous at $x = 0$.
+At other points, however, it is defined and continuous.
+The function behaves similarly to $1/x$, however, 
+since the $1/\sqrt[3]{x}$ term is squared, the function is even.
+That leads us to the following graphs:
+\begin{center}
+\includegraphics[width=0.8\textwidth]{hw-1.graphs}
+\end{center}
+
+\textbf{(c)}\par
+Being an infinitely differentiable function, 
+$f(x)$ is analytic $\forall x\in\mathbb{R}$.
+\end{solution}
+
+\begin{problem}{3. Basic derivatives}
+  Find the derivatives of the following functions:
+  \begin{enumerate}[label=(\alph*)]
+  \item $\sin(x^3+2)$
+  \item $\sin(\cos(2x))$
+  \item $\tan^3(x)$
+  \item $\ln(\cosh(x))$
+  \item $\tan^{-1}(x)$
+  \item $\tanh^{-1}(x)$
+  \item $\cosh^2(x)-\sinh^2(x)$
+  \item $\sin(x)/(1+\cos(x))$
+  \end{enumerate}
+\end{problem}
+\begin{solution}
+Most functions can be derived with
+the chain rule, trig. derivatives, and the power rule:
+\par
+\begin{table*}[h!]
+  \begin{center}
+    \begin{tabular}[c]{||l|l|l||}
+      \hline
+      {\textbf{index}} & 
+      {\textbf{function $ f $}} &
+      {\textbf{derivative $ Df $}}\\
+      \hline
+      \textbf{a} & $ \sin(x^3+2) $&
+        $ 3x^2\cos(x^3+2) $\\
+      \hline
+      \textbf{b} & $ \sin\bigl(\cos(2x)\bigr) $&
+          $ -2\sin(2x)\cos\bigl(\cos(2x)\bigr) $\\
+      \hline
+      \textbf{c} & $ \tan^3x $& 
+          $ 3\tan^2(x)\sec^2(x) $\\
+      \hline
+      \textbf{d} & $ \ln\bigl(\cosh(x)\bigr) $&
+          $ \sinh(x) / \cosh(x) $ \\
+      \hline
+      \textbf{e} & $\tan^{-1}(x)$ & see next page \\
+      \hline
+      \textbf{f} & $\tanh^{-1}(x)$ & see next page \\
+      \hline
+      \textbf{g} & $ \cosh^2(x) - \sinh^2(x) $&
+        $ 4\sinh(x)\cosh(x) $\\
+      \hline
+      \textbf{h} & $ \sin(x)/\left(1 + \cos(x)\right) $&
+      $ \frac{\cos(x)\left(1 + \cos(x)\right) + \sin^2(x)}
+      {\left(1 + \cos(x)\right)^2} = \frac{1}{1 + \cos(x)}$\\
+      \hline
+    \end{tabular}
+  \end{center}
+\end{table*}
+Inverse functions, like (e) and (f), require ingenuity: 
+redefining variables and finding the derivative indirectly.
+\begin{align*}
+  a &= \tan^{-1}x \\
+  \tan{a} &= x \\
+  \frac{d}{dx}\tan{a} &= \frac{dx}{dx} \\
+  \frac{da}{dx}\cdot\sec^2{a} &= 1 \\
+  \frac{d}{dx}\tan^{-1}x &= \cos^2(\tan^{-1}x) \\
+  \frac{d}{dx}\tan^{-1}x &= \frac{1}{1+\tan^2(\tan^{-1}x)} \\
+  \Aboxed{\frac{d}{dx}\tan^{-1}x &= \frac{1}{1+x^2}}
+\end{align*}
+And the same applies for artanh 
+(even though it is probably easier to derive the exponential form of artanh):
+\begin{align*}
+  a &= \tanh^{-1}x \\
+  \tanh{a} &= x \\
+  \frac{d}{dx}\tanh{a} &= \frac{dx}{dx} \\
+  \frac{da}{dx}\cdot\sech^2{a} &= 1 \\
+  \frac{d}{dx}\tanh^{-1}x &= \cosh^2(\tanh^{-1}x) \\
+  \frac{d}{dx}\tanh^{-1}x &= \frac{1}{1 - \tanh^2(\tanh^{-1}x)} \\
+  \Aboxed{\frac{d}{dx}\tan^{-1}x &= \frac{1}{1 - x^2}}
+\end{align*}
+\end{solution}
+
+\begin{problem}{4. Taylor Series for trig.}
+  Derive the Taylor Series for $\sin(x)$ and $\cos{x}$ about $x=0$.
+  Do the series converge and what is the region of convergence?
+\end{problem}
+\begin{solution}
+To find the series, we need to understand the derivatives at $x = 0$ first:
+\[
+  \sin^{(n)}(0) = \{0,1,0,-1,0,1,\dots\}
+  ,\quad
+  \cos^{(n)}(0) = \{1,0,-1,0,1,0,\dots\}
+\]
+This pattern forces us to "skip" half the values of $n$ in the series.
+We also need to switch the sign of each consecutive term, which can be 
+achieved with $(-1)^n$:
+\[
+  \sin(x)=\sum_{n=0}^\infty
+  \frac{(-1)^{n}}{(2n+1)!}x^{2n+1}
+  ,\quad
+  \cos(x)=\sum_{n=0}^\infty
+  \frac{(-1)^{n}}{(2n)!}x^{2n}
+\]
+Both of these series converge over $\mathbb{R}$,
+which can be shown with a simple ratio test:
+\[
+  \lim_{n\to\infty}
+  \frac{a_{n}}{a_{n-1}} =
+  \frac{
+  \frac{(-1)^{n}}{(2n+1)!}x^{2n+1}}
+  {\frac{(-1)^{n-1}}{(2n-1)!}x^{2n-1}}=
+  \frac{-x^2}{2n(2n+1)} = 0
+  ,\quad(\forall x\in\mathbb{R})
+\]
+This specific proof was for $\sin(x)$, but the same logic applies to $\cos(x)$.
+\end{solution}
+
+\begin{problem}{5. Inflation rate}
+\textbf{(a)}\par
+Since Roosevelt took the US off the gold standard in 1933 
+the value of a 1oz. \$20 Gold coin has risen to \$2500. 
+Calculate the average inflation rate over the period 1933 
+until now 2024 assuming the rate is a uniform function of time.\par
+\textbf{(b)}\par
+Assume a 30 year treasury bond pays annually 4\% interest. Estimate the
+true value of the investment at maturity assuming any income is reinvested at
+the same rate. Use the Taylor series to order $x_3$ and compare to the exact value.
+Compare its value to the effect of inflation rate in (a) 
+to assess if it is a profitable investment.
+\end{problem}
+\begin{solution}
+\textbf{(a)}\par
+To find the average inflation rate, 
+we first construct the equation that models the 
+price changes assuming constant inflation rate:
+\[
+  p_\text{new} = p_\text{old}\cdot r^{t}
+\]
+Here, $p_\text{new}$ and $p_\text{old}$ are the new and old prices respectively, 
+$r$ is the yearly rate of inflation 
+($r = 1.21$ corresponds to a $21\%$ inflation rate),
+and $t$ is the time in years. 
+Looking at our example we have
+\[
+  2500 = 20 \cdot r^{2024-1933}
+  \quad\Longrightarrow\quad
+  r = 
+  \sqrt[(2024-1933)]{2500/20} =
+  1.054
+\]
+Meaning that the average inflation rate is $5.4\%$.
+
+\textbf{(b)}\par
+We can apply similar logic to solve this problem as well. 
+Assuming $4\%$ interest, the return on investment can be 
+calculated as
+\[
+\begin{aligned}
+  p_\text{new} &= p_\text{old}\cdot r^{t} \\
+  p_\text{new} &= p_\text{old}\cdot 1.04^{30} \\
+  \frac{p_\text{new}}{p_\text{old}} &= 3.24
+\end{aligned}
+\]
+This result means that investment of $x$ dollars will 
+have a $224\%$ profit after 30 years.
+Comparing this to the inflation rate we found in (a),
+obviously see that $4\%$ interest rate does not "beat"
+the $5.4\%$ inflation rate. 
+The prices will rise quicker then our investment,
+therefore it is not profitable.
+\end{solution}
+
+\begin{problem}{6. Limit point}
+For the multi-variable function.
+\[
+  f(x,y) = \frac{x^2}{x^2+y^2}
+\]
+\textbf{(a)} Check the continuity of $f$ 
+by looking at the limit point at $(0,0)$.
+Check first by taking the limit along the x-axis, then along the y-axis.\par
+\textbf{(b)} Find the limit as one approaches the origin at any angle 
+with relation to the x-axis.
+\end{problem}
+\begin{solution}
+\textbf{(a)}\par
+To check the continuity we will take the limit 
+along first x-axis, then y, and vice versa. 
+If we get two different limits, the function cannot be continuous at the origin.
+\[
+  \lim_{y\to0}\left(\lim_{x\to0}
+  \frac{x^2}{x^2+y^2}\right) = 
+  \lim_{y\to0}
+  \frac{0}{y^2} = 0
+\]
+However, limit going first to y-axis, and then to x-axis is
+\[
+  \lim_{x\to0}\left(\lim_{y\to0}
+  \frac{x^2}{x^2+y^2}\right) = 
+  \lim_{x\to0}
+  \frac{x^2}{x^2} = 1
+\]
+Limits are different, and the function is discontinuous.
+
+\textbf{(b)}\par
+Approaching the origin at some angle $\theta$, 
+we are following the function $y = \tan(\theta)\cdot x$,
+leading us to the following limit:
+\[
+  \lim_{(x,y)\to(0,0)}
+  \frac{x^2}{x^2+y^2} = 
+  \lim_{(x,y)\to(0,0)}
+  \frac{x^2}{x^2+x^2\tan^2(\theta)} = 
+  \cos^2(\theta)
+\]
+\end{solution}
+
+\begin{problem}{7. Logarithm addition theorem}
+Using the integral definition of $\ln$ and the chain rule prove
+the logarithm addition theorem $\ln(ab)=\ln(a)+\ln(b)$.
+\end{problem}
+\begin{solution}
+Consider the multi-variable functions 
+$f(a,b) = \ln(ab)$ and 
+$g(a,b) = \ln(a) + \ln(b)$.
+Showing that these functions are equivalent, proves the theorem.
+Since the gradient defines a function up to a constant, 
+we just need to show that these two functions share a point,
+and share the gradient.
+Luckily, both these facts are easy to show:
+\[
+  f(1,1) = 0 = g(1,1) 
+  \rightarrow \text{Functions share a point}
+\]
+\[
+  \grad \ln(ab) =
+  \begin{pmatrix}
+    1/a \\ 1/b
+  \end{pmatrix}
+  = \grad \bigl(\ln(a)+\ln(b)\bigr)
+  \rightarrow \text{Functions share a gradient}
+\]
+Having shown that the functions share a point and a gradient, 
+we have shown that $\ln(a,b) = \ln(a)+\ln(b)$.
+\end{solution}
+\end{document}

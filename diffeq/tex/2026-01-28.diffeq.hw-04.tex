@@ -1,0 +1,70 @@
+\documentclass{note}
+\usepackage{tikz}
+
+\title{MA266, Homework 4}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator{\orth}{orth}
+
+\begin{document}
+\section{Section 1.5, Problem 27} % {{{
+Solve the following differential equation by regarding $y$ as the independent variable
+rather than $x$.
+\begin{equation}
+  (x+ye^y)\frac{dy}{dx} = 1 
+\end{equation}
+
+\textbf{Solution.}
+Let us rearrange the equation to make solving with respect to $x$ easier:
+\begin{equation}
+  \begin{aligned}
+    (x+ye^y)\frac{dy}{dx} &= 1 
+    \\ 
+    x+ye^y &= \frac{dx}{dy} 
+    \\
+    \frac{dx}{dy} - x &= ye^y 
+  \end{aligned}
+\end{equation}
+This is a linear equation, solved by finding the appropriate integrating function.
+In this case, we can simply guess the integrating function to be $e^{-y}$:
+\begin{equation}
+  \begin{aligned}
+    (x+ye^y)\frac{dy}{dx} &= 1 
+    \\ 
+    \frac{dx}{dy} - x &= ye^y 
+    \\ 
+    \frac{dx}{dy}e^{-y} - xe^{-y} &= y 
+    \\ 
+    \frac{d}{dy} \bigl(e^{-y}x\bigr) &= y 
+  \end{aligned}
+\end{equation}
+From this point, 
+integrating both sides with respect to $y$ is enough to solve the equation:
+\begin{equation}
+  \begin{aligned}
+    (x+ye^y)\frac{dy}{dx} &= 1 
+    \\ 
+    \frac{d}{dy} \bigl(e^{-y}x\bigr) &= y 
+    \\ 
+    \int \frac{d}{dy} \bigl(e^{-y}x\bigr) dy  &= \int y \, dy
+    \\ 
+    e^{-y}x &= y^2/2 + c
+  \end{aligned}
+\end{equation}
+This is the general solution.
+We can further rearrange it to obtain a more conventional function-like form:
+\begin{equation}
+  \boxed{
+    x(y) = \left(\frac{y^2 + c}{2}\right) e^{y}
+  }
+\end{equation}
+% }}}
+\end{document}

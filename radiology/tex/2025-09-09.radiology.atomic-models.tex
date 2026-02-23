@@ -1,0 +1,102 @@
+% Auto-generated: 2025-09-09 | subject=radiology | tag=atomic-models
+
+\documentclass{note}
+\usepackage[version=4]{mhchem}
+\usepackage{physics}
+\usepackage{siunitx}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+
+\title{HSCI312. Atomic and Nuclear Models}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Energy levels and emission spectra}
+Not much needs to be said about the old atomic models 
+like the "Thompson's plum pudding model."
+We will mostly work with an adapted "Rutherford's model", 
+looking at every electron as being at a certain discrete \textbf{energy level},
+shapes the \textbf{emission spectra}:
+\[
+  \frac{1}{\lambda} = R_H\left[\frac{1}{n_0^2} - \frac{1}{n^2}\right]
+\]
+Where 
+$\lambda$ is the emitted photon wavelength, 
+$R_H=\qty{1.097e7}{m^{-1}}$ is the Rydberg constant,
+and $n_0$ and $n$ are final and initial energy levels.
+
+From that, we can calculate the energy of the emitted photons 
+(or the energy an absorbed photon should have):
+\[
+  E = hcR_H\left[\frac{1}{n_0^2} - \frac{1}{n^2}\right]
+  = \qty{13.6}{eV}\left[\frac{1}{n_0^2} - \frac{1}{n^2}\right]
+\]
+\section{Coulomb atomic forces \& allowed radii}
+The Coulomb forces between a given electron and the protons can be calculated as:
+\[
+  F_C = \frac{Ze^2}{4\pi\varepsilon_0r^2}
+\]
+If we assume this force is what holds electrons in their orbits,
+the following must be true
+\[
+  F_C = m_ev^2/r = Lv/r^2
+\]
+Meaning that
+\[
+  \frac{Ze^2}{4\pi\varepsilon_0r^2} = \frac{Lv}{r^2}
+\]
+Since angular momentum is quantized $L=nh/2\pi$, everything else has to be quantized too:
+\[
+  v = \frac{Ze^2}{4\pi\varepsilon_0L} = \frac{Ze^2}{2nh\varepsilon_0}
+\]
+In a similar way we can find the allowed radii for electrons:
+\[
+  r = \frac{L}{mv} = \frac{n^2h^2\varepsilon_0}{\pi mZe^2} = \dots 
+  = \qty{5.293e-11}{m}\cdot\frac{n^2}{Z}
+\]
+While this model is good, it is ultimately limited. 
+\section{One-electron atom QM model}
+The most modern atomic model, is the Schrödinger's wave equation for a one-electron atom.
+The model is ultimately probabilistic, and is much too complicated for this course. 
+It is interesting, but we will not study it.
+
+\section{Nuclear models}
+Nucleus exists, and that is the most important thing for us right now.
+The density of protons within the nucleus is well described by the formula
+\[
+  \rho = \frac{\rho_0}{1+\exp[(r-R)/a]}
+\]
+Here, $R$ is the distance at which proton density falls to $0.5$ of the central value,
+and $a$ is the "surface thickness" over which the proton density becomes negligible.
+To use this formula, we need to be given \textbf{a lot} of data.
+
+Now, looking at the nucleus as a whole (not just protons), we see neutrons as well!
+The thing that binds all these particles together is the "strong nuclear force".
+To find the energy associated with this "binding" we can use $E = mc^2$:
+\[
+  E_\mt{binding} = [m_\mt{nucleons}-m_\mt{nucleus}]c^2
+\]
+For example, for a helium atom the binding energy is approximately \qty{28.3}{MeV}.
+The average binding energy per nucleon is arguably just as important
+\[
+  E_\mt{binding,\,avg} = E_\mt{binding} / N_\mt{nucleons}
+\]
+This value averages in the range of \qty{1}{MeV} to \qty{9}{MeV}.
+
+The atoms with higher binding energy are more stable, 
+meaning that \textbf{higher nuclear mass is associated with lower stability}, and vice versa.
+That brings us to
+\section{Patterns of stability}
+Emission of alpha particles (Helium nuclei) suggests that neutrons and protons are 
+grouped into sub-units of 2 protons and 2 neutrons. 
+Consequently, even numbers of neutrons and protons happen to be more stable. 
+That is even more true for atoms that consist of multiples of a Helium nuclei.
+
+\section{Mass of a nucleus}
+There is a plug\&chug formula for the mass of a nucleus 
+that may be added to here at some point.
+
+
+There is also a complicated formula for a "most stable isotope" of a given element with atomic number $Z$.
+
+\end{document}

@@ -1,0 +1,138 @@
+\documentclass{note}
+\usepackage{physics}
+
+\title{Lecture Notes}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+
+\begin{document}
+\section{Eigenvectors and Eigenvalues}
+\dots
+\subsection{Summary}
+Given a matrix $A\in M(n,n)$ we want to find $A^n$ or $A^mb$.
+We have found that if there is an eigenbasis for $A$, 
+then we can compute $A^n$ or $A^mb$.
+
+We have also found that $A$ is diagonalizable iff there is an invertible matrix $Q$
+and a diagonal matrix $D$ such that $Q^{-1}AQ = D$.
+\[
+  Q = [\underbrace{e_1,\dotsc,e_n}_{\text{eigenbasis}}], \quad
+  D = \underbrace{\begin{bmatrix}
+      \lambda_1 & \dots & 0 \\
+      \vdots & \ddots & \vdots \\
+      0 & \dots & \lambda_n
+    \end{bmatrix}
+  }_{\text{eigenvalues}}
+\]
+
+\textbf{Example.}
+Finding the eigenvectors, $Q$, and $D$ for the following matrix:
+\[
+  A = \begin{bmatrix}
+    1 & -3 \\
+    1 & 1 \\
+  \end{bmatrix}
+\]
+First, let's find the characteristic polynomial:
+\[
+  p(\lambda) = 
+  \det(
+    \begin{bmatrix}
+      1-\lambda & -3 \\
+      1 & 1-\lambda
+    \end{bmatrix}
+  )
+  = \lambda^2 - 2\lambda + 4
+\]
+Then the eigenvalues are the solutions to said polynomial:
+\[
+  p(\lambda) 
+  = \lambda^2 - 2\lambda + 4
+  = 0
+  \quad\Rightarrow\quad
+  \lambda = 1\pm i\sqrt3
+\]
+Having found the eigenvalues, 
+we can find the eigenvectors from the nullspace of $(A - \lambda I)$.
+\[
+  \begin{aligned}
+    &\lambda_1 = 1+i\sqrt{3}:
+    &&\Null\left(
+      \begin{bmatrix}
+        -i\sqrt3 & -3 \\
+        1 & -i\sqrt3
+      \end{bmatrix}
+    \right)
+    &&\;\Rightarrow\; 
+    \left\{
+      t\begin{bmatrix} i\sqrt3 \\ 1 \end{bmatrix} \Big{\vert}\; t\in\C
+    \right\};
+    &&e_1 = \begin{bmatrix} i\sqrt3 \\ 1 \end{bmatrix}
+    \\
+    &\lambda_2 = 1-i\sqrt{3}:
+    &&\Null\left(
+      \begin{bmatrix}
+        i\sqrt3 & -3 \\
+        1 & i\sqrt3
+      \end{bmatrix}
+    \right)
+    &&\;\Rightarrow\; 
+    \left\{
+      t\begin{bmatrix} -i\sqrt3 \\ 1 \end{bmatrix} \Big{\vert}\; t\in\C
+    \right\};
+    &&e_2 = \begin{bmatrix} -i\sqrt3 \\ 1 \end{bmatrix}
+  \end{aligned}
+\]
+Now, we just have to substitute $e$ and $\lambda$ into $Q$ and $D$.
+\[
+  Q = 
+  [e_1, e_2] 
+  = \begin{bmatrix}
+    i\sqrt{3} & -i\sqrt{3} \\ 
+    1 & 1 \\ 
+  \end{bmatrix}, \quad
+  D^m = \begin{bmatrix}
+    \lambda_1^m & 0 \\
+    0  & \lambda_2^m \\
+  \end{bmatrix}
+  = \begin{bmatrix}
+    (1+i\sqrt{3})^m & 0 \\
+    0  & (1-i\sqrt{3})^m \\
+  \end{bmatrix}
+\]
+
+\textbf{Theorem.} Let $A$ be in $M(n,n;\C)$.
+Suppose $p(\lambda) = (\lambda-a_1)^{n_1} \dots (\lambda-a_k)^{n_k}$.
+Then the following holds:
+\begin{enumerate}
+  \item $\dim_\C\bigl[\Null(A-a_iI)\bigr] \leq m_i$.
+  \item If $\dim_\C\bigl[\Null(A-a_iI)\bigr] = m_i$ then $A$ is diagonalizable.
+\end{enumerate}
+
+\section{Orthogonality}
+How can we generalize the concept of orthogonality to higher dimensions?
+Let's start with the concepts of distance.
+From calculus we know that the distance between two vectors $x$ and $y$ is
+\[
+  \abs{x-y} = \sqrt{(x_1-y_1)^2 + \cdots + (x_n-y_n)^2}
+\]
+Then 
+\[
+  \begin{aligned}
+    \abs{x-y}^2 
+    &= (x_1-y_1)^2 + \dots + (x_n-y_n)^2
+    \\&= [x_1^2+\dots+x_n^2] + [y_1^2+\dots+y_n^2] - 2(x_1y_1+\dots+x_ny_n)
+    \\&= x^2 + y^2 - 2 (x \cdot y)
+    \\&= x^2 + y^2 - 2\abs{x}\abs{y}\cos\theta
+  \end{aligned}
+\]
+The vectors are orthogonal if their dot product is zero (???)
+\end{document}
+

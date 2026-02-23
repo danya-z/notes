@@ -1,0 +1,78 @@
+% Auto-generated: 2025-08-29 | subject=stats | tag=what-is-stats
+
+\documentclass[12pt]{note}
+% \shownavigationpage
+
+\title{STAT, What is statistics?}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Types of statistics}
+Statistics is the study of data and \underline{uncertainty}.
+There are both theoretical and experimental aspects of this science.
+One way we can subdivide it is into
+\begin{description}
+  \item[Data Management] the specifics of collecting, cleaning, and storing data.
+  \item[Exploratory Analysis] using data to describe and explore subjects.
+  \item[Inferential Statistics] using data to elaborate on a current finding.
+  \item[Predictive Analytics] using data to predict future findings.
+\end{description}
+In this course we will develop data management skills, 
+however, it is necessary to understand other disciplines.
+
+At its core, we use statistics to infer information about \underline{populations}
+(a group of subjects we want to study). 
+To do so, we first build simplified \underline{models},
+that inherently carry certain assumptions with them.
+We then take a \underline{sample} of the population,
+and based on that sample make inferences about the population model. 
+
+\section{Data and data visualisation}
+\subsection{What data is even out there?}
+Data is a collection of data points, 
+which can be defined as any relevant identifiable trait. 
+In working with said traits, we often want to keep them properly organized,
+based on their underlying structure.
+Here's some ways that statisticians distinguish data to make their job easier.
+\begin{description}
+  \item[Qualitative] variables can be classified into categories, 
+    and are rarely easily numerically evaluated. 
+    These variables can be further divided into:
+  \begin{description}
+    \item[Ordinal] variables -- have an inherent order to them 
+      (e.g, strongly agree/agree\dots).
+    \item[Nominal] variables -- don't have an inherent order to them 
+      (e.g, football/baseball\dots).
+  \end{description}
+  \item[Quantitative] variables are primarily measured on a numerical scale.
+    These variables can be further divided into:
+  \begin{description}
+    \item[Ratio] variables -- can be reasonably compared as ratios
+      and have an absolute zero
+      (e.g, distance, weight, time).
+    \item[Interval] variables -- can't be compared as ratios
+      and typically don't have an absolute zero
+      (e.g, SAT scores, IQ scores, temperature in Celsius).
+  \end{description}
+\end{description}
+\subsection{How do we even visualize this?}
+There are \textbf{many} ways to visualize data;
+to choose the right one, let's look at what we typically care about in visualisations
+\begin{description}
+  \item[Frequency (Count)]  [for N] this is the number of occurrences of N in the given data set.
+  \item[Relative Frequency] [of N] is the ratio of the occurrences of N to the total number of points in the given data set.
+    This value can also be expressed as a percentage {\scriptsize(wow!!!)}.
+\end{description}
+In addition to these general points of interest, for quantitative data we often care about
+the \textbf{shape} of the data, its peaks, centers, and trends.
+
+Now onto some actual visualisations!!1!
+\begin{description}
+  \item[Pie charts] are nice at showing off relative frequencies.
+  \item[Bar graphs] are nice at showing off absolute frequencies.
+  \item[Histograms] split the data into "classes" or "bins" 
+    to reduce the cognitive load large data would have otherwise.
+\end{description}
+
+\end{document}

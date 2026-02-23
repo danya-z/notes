@@ -1,0 +1,138 @@
+\documentclass{note}
+\usepackage{physics}
+\usepackage{tikz}
+
+\title{PHYS344. Identical Particles}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\section{Collision}
+Consider two classical particles colliding, interacting, and scattering. 
+This configuration is fully specified by $(r_1, p_1)$, and $(r_2, p_2)$.
+In the quantum case the configuration is specified by the joint wavefunction
+$\Psi(A,B)$ where $A$ and $B$ are positions in $\R^3$.
+\begin{equation*}
+  \abs{\Psi(A,B)}^2 
+  = P(A,B)\;
+  \substack{
+    \text{Probability of 1st particle being at $A$} \\
+    \text{\textbf{and} the 2nd particle being at $B$}
+  }
+\end{equation*}
+We cannot measure both particles with certainty, 
+making it impossible to discriminate the two colliding particles from each other.
+
+\subsection{Distinguishability (free space, no interaction)}
+For two distinguishable particles (e.g, proton and electron) 
+there is an inherent asymmetry 
+$\psi(A)\phi(B) \neq \psi(B)\phi(A) \;\Rightarrow\; P(A,B) \neq P(B,A)$.
+For two identical particles, however, are symmetrical
+\begin{equation*}
+  P(A,B) = P(B,A) 
+  \;\Rightarrow\;
+  \Psi(A,B) = \pm\Psi(B,A)
+\end{equation*}
+From here, we have three distinct particle pairs
+\begin{enumerate}
+  \item Distinguishable $\Psi(A,B) = \psi(A)\phi(B)$
+  \item \textbf{Bosons.} Symmetric. Indistinguishable with $\Psi(A,B) = +\Psi(A,B)$:
+    \begin{equation*}
+      \Psi_+(A,B) = \frac{\sqrt{2}}{2} \bigl(\psi(A)\phi(B) + \psi(B)\phi(A)\bigr)
+    \end{equation*}
+  \item \textbf{Fermions.} Antisymmetric. Indistinguishable with $\Psi(A,B) = -\Psi(A,B)$:
+    \begin{equation*}
+      \Psi_-(A,B) = \frac{\sqrt{2}}{2} \bigl(\psi(A)\phi(B) - \psi(B)\phi(A)\bigr)
+    \end{equation*}
+\end{enumerate}
+
+Identical $(\psi = \phi)$ bosons (photon, Higgs) want to be together 
+\begin{equation*}
+  \Psi_+(A,A) 
+  = \frac{\sqrt{2}}{2} \bigl(\psi(A)\phi(A) + \psi(A)\phi(A)\bigr)
+  = \sqrt{2}\Psi(A,A)
+\end{equation*}
+Identical $(\psi = \phi)$ fermions (electrons, protons, neutrons) do not want to be together 
+\begin{equation*}
+  \Psi_-(A,A) 
+  = \frac{\sqrt{2}}{2} \bigl(\psi(A)\phi(A) - \psi(A)\phi(A)\bigr)
+  = 0
+\end{equation*}
+
+Atoms can also exhibit fermion/boson behaviour; This is somewhat related to spins
+\begin{itemize}
+  \item Odd \# of Fermions $(s_{2n+1} = \pm\frac{1}{2} + \dots + \pm\frac{1}{2})$
+    $\rightarrow$ Fermion $(s_{2n+1} = \pm\frac{2m+1}{2})$.
+  \item Even \# of Fermions $(s_{2n} = \pm\frac{1}{2} + \dots + \pm\frac{1}{2})$
+    $\rightarrow$ Fermion $(s_{2n} = \pm m)$.
+\end{itemize}
+
+\subsection{Quantum Statistics}
+Quantum Statistics works with large numbers of particles.
+\textit{When do we care if the particles are bosons or fermions?} 
+The lower bound is related to the inter-particle spacing $s$:
+\begin{equation*}
+  \frac{N}{V} = n \approx \frac{1}{4\pi s^3/3} 
+  \;\Rightarrow\;
+  s = \sqrt[3]{\frac{3}{4\pi n}}
+\end{equation*}
+And the wavelength $\lambda$:
+\begin{equation*}
+  \lambda = \frac{h}{p} 
+  \;\Rightarrow\;
+  E = \frac{p^2}{2m}
+  \;\Rightarrow\;
+  \lambda = \frac{h}{\sqrt{3mk_BT}}
+\end{equation*}
+From which the quantum approximation is valid under
+\[
+  \begin{aligned}
+    s &\ll \lambda \\
+    \sqrt[3]{\frac{3}{4\pi n}} &\ll \frac{h}{\sqrt{3mk_BT}}
+  \end{aligned}
+\]
+From this inequality, it is easy to see that the higher density,
+and lower temperatures are desired for quantum experiments.
+While fermions keep their distance, 
+in boson gases we can observe quantum phenomena at low temperatures macroscopically;
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    % Bosons (left)
+    \begin{scope}
+      % Parabolic well
+      \draw[thick] plot[domain=-1:1, samples=50] (\x, {2*\x*\x});
+      % Energy levels
+      \foreach \y in {0.3, 0.6, 0.9, 1.2, 1.5, 1.8} {
+        \pgfmathsetmacro{\xval}{sqrt(\y/2)}
+        \draw (-\xval, \y) -- (\xval, \y);
+      }
+      \foreach \x in {-0.3, -0.1, 0.1, 0.3} {
+        \fill[black] (\x, 0.3) circle (0.12);
+      }
+      % Label
+      \node at (0, -0.5) {Bosons};
+    \end{scope}
+
+    % Fermions (right)
+    \begin{scope}[xshift=3.5cm]
+      % Parabolic well
+      \draw[thick] plot[domain=-1:1, samples=50] (\x, {2*\x*\x});
+      % Energy levels
+      \foreach \y in {0.3, 0.6, 0.9, 1.2, 1.5, 1.8} {
+        \pgfmathsetmacro{\xval}{sqrt(\y/2)}
+        \draw (-\xval, \y) -- (\xval, \y);
+      }
+      % Particles (one per level, stacked)
+      \foreach \y in {0.3, 0.6, 0.9, 1.2} {
+        \fill[black] (0, \y) circle (0.12);
+      }
+      % Label
+      \node at (0, -0.5) {Fermions};
+    \end{scope}
+  \end{tikzpicture}
+\end{figure}
+
+When bosons bunch up together this way, we call it a Bose-Einstein Condensate.
+\end{document}

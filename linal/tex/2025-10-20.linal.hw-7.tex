@@ -1,0 +1,338 @@
+\documentclass{problemset}
+
+\title{MA351. Homework 7}
+\author{Danya Zh}
+\date{\today}
+
+\DeclareMathOperator{\Null}{Null}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\Rank}{Rank}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Col}{Col}
+\DeclareMathOperator{\Row}{Row}
+
+\newenvironment{amatrix}[1]{%
+  \left(%
+    \begin{array}{@{}*{#1}{c}|c@{}}%
+}{%
+    \end{array}%
+  \right)%
+}
+
+\begin{document}
+\problem*[Ex. 3.39]{}
+Define a transformation $U\colon \R^2 \to \R^2$ by $U(X) = A(AX)$, where
+\begin{equation*}
+  A = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}
+\end{equation*}
+
+\begin{alphabetize}
+\item What is the image of a circle $x^2 + y^2 = 1$ under $U$?\par
+\textbf{Solution.} The points on the circle can be described as 
+$r_\theta = \begin{bmatrix} \cos\theta \\ \sin\theta \end{bmatrix}, \forall \theta \in [0,2\pi)$.
+Transforming said points we obtain 
+\begin{equation*}
+\begin{aligned}
+  U(r) 
+  &= A(Ar) 
+  \\&= 
+  \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}
+  \left(
+    \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix} \cdot
+    \begin{bmatrix} \cos\theta \\ \sin\theta \end{bmatrix}
+  \right)
+  \\&= 
+  \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix} \cdot 
+  \begin{bmatrix} 2\cos\theta \\ 3\sin\theta \end{bmatrix}
+  \\&= 
+  \begin{bmatrix} 4\cos\theta \\ 9\sin\theta \end{bmatrix}
+\end{aligned}
+\end{equation*}
+This set of vectors (the image of $x^2 + y^2 = 1$) 
+describes a "stretched" circle, or an ellipse. 
+
+\item Find a matrix $C$ such that $U(X) = C(X)$ for all $X \in \R^2$.\par
+\textbf{Solution.} We can use \textit{proposition 3.2} $A(BX) = (AB)X$ as follows
+\begin{equation*}
+  U(X) = A(AX) = (AA)X = CX
+\end{equation*}
+Where we can find $C$ as $A^2$ or 
+\begin{equation*}
+  C = A \cdot A = 
+  \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix} \cdot 
+  \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}
+  =
+  \begin{bmatrix} 4 & 0 \\ 0 & 9 \end{bmatrix}
+\end{equation*}
+\end{alphabetize}
+
+\problem*[Ex. 3.48]{}
+Find a $2 \times 2$ nonzero matrix $A$ such that $A^2 = 0$.
+
+\textbf{Solution.}
+In the most general form $A^2$ can be expressed as 
+\begin{equation*}
+  A^2 = 
+  \begin{bmatrix} a & b \\ c & d \end{bmatrix} \cdot 
+  \begin{bmatrix} a & b \\ c & d \end{bmatrix} =
+  \begin{bmatrix}
+    a^2 + bc & ab + bd \\
+    ac + cd  & bc + d^2
+  \end{bmatrix}
+  = 0
+\end{equation*}
+It is easy to see that any matrix of the following forms is a solution to this system
+\begin{equation*}
+  A \in \left\{
+  \begin{bmatrix} 0 & 0 \\ c & 0 \end{bmatrix},
+  \begin{bmatrix} 0 & b \\ 0 & 0 \end{bmatrix}\right\},\quad 
+  b,c \in \R
+\end{equation*}
+
+\problem*[T/F 3.22]{}
+Let $A$ be a $4 \times 3$ matrix and $B$ a $3 \times 4$ matrix. 
+Then $AB$ cannot be invertible.
+
+\textbf{Solution (True).}
+From \textit{Theorem 3.9} the matrix $AB \in M(4,4)$ can be invertible only if 
+$AB$ is nonsingular, that is its rank is 4. 
+From \textit{Theorem 3.3} $\rank(AB) \leq \rank(B)$, and since $\rank(B)$ is at maximum 3,
+the rank of $AB$ is at maximum 3, meaning that it cannot be invertible.
+\qed
+
+\problem*[T/F 3.28]{}
+Suppose that $A$ is invertible and $B$ is row equivalent to $A$. 
+Then $B$ is invertible.
+
+\textbf{Solution (True).}
+To be invertible, $A$ has to be a square $n \times n$ matrix of rank $n$.
+$B$ is row-equivalent to $A$, hence its size is $n \times n$ and its rank is $n$.
+From \textit{Theorem 3.9}, since $B \in (n,n)$ and $\Rank(B) = n$, the matrix $B$
+is nonsingular and therefore invertible.
+\qed
+
+\problem*[Ex. 3.64]{}
+Invert the following matrices, if possible. If not, prove it.
+\begin{alphabetize}
+\skipto{a}
+\item $A=
+  \begin{bmatrix}
+    1 & 0 & 3 \\
+    4 & 4 & 2 \\
+    2 & 5 & -4
+  \end{bmatrix}
+  \;\Rightarrow\;
+  \left[
+    \begin{array}{ccc|c}
+      1 & 0 & 3  & y_1 \\
+      4 & 4 & 2  & y_2 \\
+      2 & 5 & -4 & y_3
+    \end{array}
+  \right]
+  \sim 
+  \left[
+    \begin{array}{ccc|c}
+      1 & 0 & 0  & -2.6y_1 + 1.5y_2 - 1.2y_3 \\
+      0 & 1 & 0 & 2y_1 - y_2 + y_3 \\
+      0 & 0 & 1  & 1.2y_1 - 0.5y_2 + 0.4y_3 \\
+    \end{array}
+  \right]\Rightarrow
+  $\par
+  $\Rightarrow A^{-1} = 
+  \begin{bmatrix}
+    -2.6 & 1.5 & - 1.2 \\
+    2 & -1 & 1 \\
+    1.2 & -0.5 & 0.4 \\
+  \end{bmatrix}$
+
+\skipto{d}
+\item $A = 
+  \begin{bmatrix}
+    2 & 0 & -1 \\
+    1 & 1 & 0 \\
+    1 & 1 & 2
+  \end{bmatrix}
+  \;\Rightarrow\;
+  \left[
+    \begin{array}{ccc|c}
+      2 & 0 & -1 & y_1 \\
+      1 & 1 & 0 & y_2 \\
+      1 & 1 & 2 & y_3
+    \end{array}
+  \right]
+  \sim 
+  \left[
+    \begin{array}{ccc|c}
+      1 & 0 & 0 & \frac{y_1}{2} + \frac{y_3}{4} - \frac{y_2}{4} \\
+      0 & 1 & 0 & \frac{3y_2}{4} - \frac{y_1}{2} + \frac{y_3}{4} \\
+      0 & 0 & 1 & \frac{y_3}{2} - \frac{y_2}{2}
+    \end{array}
+  \right]\Rightarrow
+  $\par
+  $\Rightarrow A^{-1} = 
+  \begin{bmatrix}
+    \frac{1}{2} & -\frac{1}{4} & \frac{1}{4} \\
+    -\frac{1}{2} & \frac{3}{4} & \frac{1}{4} \\
+    0 & -\frac{1}{2} & \frac{1}{2}
+  \end{bmatrix}$
+
+\skipto{e}
+\item $A =
+  \begin{bmatrix}
+    3 & 10 & 3 & 8  \\
+    3 & -2 & 8 & 7  \\
+    2 & 1  & 4 & -5 \\
+    5 & 11 & 7 & 3 
+  \end{bmatrix}$\par
+  If $A_i$ denotes i-th row of $A$, then it is easy to see that $A_4 = A_1+A_3$.
+  Hence, the rows of the matrix are linearly dependent, and its rank is lower than 4,
+  making it non-invertible by \textit{Theorem 3.9}.
+
+\skipto{i}
+\item $A = 
+  \begin{bmatrix}
+    a & 0 & 0 & 0 \\
+    0 & b & 0 & 0 \\
+    0 & 0 & c & 0 \\
+    0 & 0 & 0 & d 
+  \end{bmatrix}
+  \;\Rightarrow\;
+  \left[
+    \begin{array}{cccc|c}
+      a & 0 & 0 & 0 & y_1\\
+      0 & b & 0 & 0 & y_2 \\
+      0 & 0 & c & 0 & y_3 \\
+      0 & 0 & 0 & d & y_4
+    \end{array}
+  \right]
+  \sim 
+  \left[
+    \begin{array}{cccc|c}
+      1 & 0 & 0 & 0 & y_1/a \\
+      0 & 1 & 0 & 0 & y_2/b \\
+      0 & 0 & 1 & 0 & y_3/c \\
+      0 & 0 & 0 & 1 & y_4/d
+    \end{array}
+  \right]\Rightarrow
+  $\par
+  $\Rightarrow A^{-1} = 
+  \begin{bmatrix}
+    1/a & 0 & 0 & 0 \\
+    0 & 1/b & 0 & 0 \\
+    0 & 0 & 1/c & 0 \\
+    0 & 0 & 0 & 1/d \\
+  \end{bmatrix}$
+\end{alphabetize}
+
+\problem*[Ex. 3.72]{}
+Compute the inverse of the matrix $A$:
+\begin{equation*}
+  A = 
+  \begin{bmatrix}
+    1 & a & b \\
+    0 & 1 & c \\
+    0 & 0 & 1 \\
+  \end{bmatrix}
+\end{equation*}
+
+\textbf{Solution.}
+\begin{equation*}
+  A = 
+  \left[
+    \begin{array}{ccc|c}
+      1 & a & b & y_1 \\
+      0 & 1 & c & y_2 \\
+      0 & 0 & 1 & y_3 \\
+    \end{array}
+  \right]
+  \sim
+  \left[
+    \begin{array}{ccc|c}
+      1 & 0 & 0 & y_1 - ay_2 - by_3 \\
+      0 & 1 & 0 & y_2 - cy_3 \\
+      0 & 0 & 1 & y_3 \\
+    \end{array}
+  \right]
+  \;\Rightarrow\;
+  \begin{bmatrix}
+    1 & -a & -b \\
+    0 & 1 & -c \\
+    0 & 0 & 1 \\
+  \end{bmatrix}
+\end{equation*}
+
+\problem*[Ex. 3.80]{}
+Let $A$ and $B$ be invertible $n \times n$ matrices. 
+Prove that $AB$ is invertible and $(AB)^{-1} = B^{-1}A^{-1}$. 
+For your proof recall that $(AB)^{-1}$ is the matrix that expresses 
+$X$ in terms of $Y$ in the equation $ABX = Y$. 
+If you know $A^{-1}$, what would be your first step in solving this equation?
+
+\textbf{Solution.} 
+Given $ABX = Y$ as described in the problem, 
+we can invert this relationship by multiplying both sides 
+by $A^{-1}$ and $B^{-1}$ as demonstrated:
+\begin{equation}
+\begin{aligned}
+  ABX &= Y &\quad 
+    BX &= A^{-1}Y 
+  \\
+  A^{-1}(ABX) &= A^{-1}Y &\quad 
+    B^{-1}BX &= B^{-1}A^{-1}Y 
+  \\
+  (A^{-1}A)BX &= A^{-1}Y &\quad 
+    IX &= B^{-1}A^{-1}Y 
+  \\
+  IBX &= A^{-1}Y &\quad 
+    X &= B^{-1}A^{-1}Y
+  \\
+\end{aligned}
+\label{eq:ab-inverce}
+\end{equation}
+This relationship, applied to the definition of $(AB)^{-1}$ 
+proves the desired equality.
+\begin{gather*}
+  \boxed{(AB)^{-1}Y = X}
+  \;\xLeftrightarrow{\text{Def-n of }(AB)^{-1}}\;
+  \boxed{ABX = Y}
+  \;\xLeftrightarrow{\text{(\ref{eq:ab-inverce})}}\;
+  \boxed{(B^{-1}A^{-1})Y = X}
+  \\
+  (BA)^{-1} = (B^{-1}A^{-1}) 
+\end{gather*}
+
+\problem*[Ex. 3.86]{}
+Let $Q$ and $D$ be $n \times n$ matrices, with $Q$ being invertible.
+\begin{alphabetize}
+\item Prove that $(Q^{-1}DQ)^2 = Q^{-1}D^2Q$.\par
+\textbf{Solution.} 
+We can show the equality to be true by reordering the multiplication as follows:
+\begin{equation*}
+  \begin{aligned}
+    (Q^{-1}DQ)^2 
+    &= (Q^{-1}DQ) \cdot (Q^{-1}DQ) \\
+    &= Q^{-1}D[Q \cdot Q^{-1}]DQ \\
+    &= Q^{-1}D[I]DQ \\
+    &= Q^{-1}DDQ \\
+    &= \boxed{Q^{-1}D^2Q}
+  \end{aligned}
+\end{equation*}
+\qed
+
+\item What is the corresponding formula for $(Q^{-1}DQ)^3$? $(Q^{-1}DQ)^n$?\par
+\textbf{Solution.} 
+We can use the similar trick for higher powers of $n$:
+\begin{equation*}
+  \begin{aligned}
+    (Q^{-1}DQ)^n
+    &= \underbrace{(Q^{-1}DQ) \cdot (Q^{-1}DQ) \dotsm (Q^{-1}DQ)}_{n} \\
+    &= Q^{-1}D[Q \cdot Q^{-1}]D[Q \dotsm Q^{-1}]DQ \\
+    &= Q^{-1}D[I]D[I] \dotsm [I]DQ \\
+    &= Q^{-1}DD \dotsm DQ \\
+    &= \boxed{Q^{-1}D^nQ}
+  \end{aligned}
+\end{equation*}
+\end{alphabetize}
+
+\end{document}

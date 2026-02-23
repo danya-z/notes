@@ -1,0 +1,392 @@
+\documentclass{problemset}
+\usepackage{physics}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+
+\title{PHYS306. Homework 8}
+\author{Danya Zh}
+\date{\today}
+
+\begin{document}
+\problem[6.3.1]{}
+Verify that the derivative of the series for $\ln(1+z)$ gives the series for $1/(1+z)$. 
+Verify that the derivative of the sine is cosine by looking at the series. 
+Make sure $R$ is the same for the function and the derivative.
+
+\textbf{Solution.} First, we need to find the term-wise derivative of the $\ln(1+z)$:
+\begin{equation}
+  \frac{d}{dz}\ln(1+z) 
+  = \frac{d}{dz} \left[
+    \sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}z^n
+  \right]
+  = \sum_{n=1}^\infty (-1)^{n+1}z^{n-1}
+  = \sum_{n=0}^\infty (-z)^{n}
+\end{equation}
+This is a geometric series; its sum can be found as:
+\begin{equation}
+  \frac{d}{dz}\ln(1+z) 
+  = \sum_{n=0}^\infty (-z)^{n}
+  = \lim_{n\to\infty} \frac{1-(-z)^{n+1}}{1+z}
+  = \frac{1}{1+z}
+\end{equation}
+\qed
+
+\newpage
+\problem[6.3.5]{}
+Integrate $z^2-z^3$ from the origin to $1+i$ by first 
+going to $z=1$ along the real axis and then moving vertically up.
+Compare to what you get going at $45^\circ$. 
+Now compare this to the short cut in which you treat $z$ just like $x$.
+
+\textbf{Solution.}
+\begin{alphabetize}
+  \item Method 1. Moving along the real axis and then vertically up:
+  \begin{equation}
+    \begin{aligned}
+      &\int_{0}^{1} \bigl[x^2-x^3\bigr] dx
+      + \int_{0}^{1} \bigl[(1+iy)^2-(1+iy)^3\bigr] idy
+      \\&= 
+      \bigl[1/3-1/4\bigr]
+      + \int_{0}^{1} \bigl[ (1+2iy-y^2) - (1+3iy-3y^2-iy^3) \bigr] idy
+      \\&= 
+      \bigl[1/3-1/4\bigr]
+      + \int_{0}^{1} \bigl[ -iy+2y^2+iy^3 \bigr] idy
+      \\&= 
+      \bigl[1/3-1/4\bigr]
+      + \bigl[ 1/2 + 2i/3 - 1/4 \bigr]
+      \\&= 
+      1/3 + 2i/3
+    \end{aligned}
+  \end{equation}
+  \item Method 2. To move straight at the angle of $45^\circ$
+    we need to parametrize $z(t) = t(1+i) \;\Rightarrow\; dz = (1+i)dt$:
+  \begin{equation}
+    \begin{aligned}
+      \int_{0}^{1+i} z^2-z^3 dz
+      &= \int_{0}^{1} \bigl[(t+it)^2-(t+it)^3\bigr] (1+i)dt
+      \\&= [1/3 - 1/4](1+i)^2 
+      \\&= i/6 
+    \end{aligned}
+  \end{equation}
+  \item Method 3. Treating $z$ just like $x$:
+  \begin{equation}
+    \begin{aligned}
+      \int_{0}^{1+i} \bigl[z^2-z^3\bigr] dz
+      &= 
+      z^3/3-z^4/4 \;\Big|_{z=0}^{z=1+i}
+      \\&= 
+      (1+i)^3/3-(1+i)^4/4
+      \\&= 
+      \frac{1+3i-3-i}{3}-\frac{1+4i-6-4i+1}{4}
+      \\&= 
+      \frac{-2+2i}{3}-\frac{-4}{4}
+      \\&= 
+      1/3+2i/3
+    \end{aligned}
+  \end{equation}
+\end{alphabetize}
+
+\newpage
+\problem[6.4.5]{}
+Evaluate the following by the residue theorem:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Solution.} 
+  The following function needs to be converted to a complex and closed form:
+  \begin{equation}
+    \begin{aligned}
+      \int_0^\infty \frac{x^2dx}{(x^2+25)(x^2+16)}
+      &= \int_0^\infty \frac{z^2dz}{(z^2+25)(z^2+16)} 
+      \quad\leftarrow \left(\substack{z = x \\ \text{over $\R$}}\right)
+      \\&= 
+      \frac{1}{2}\int_0^\infty \frac{z^2dz}{(z^2+25)(z^2+16)} +
+      \frac{1}{2}\int_0^\infty \frac{z^2dz}{(z^2+25)(z^2+16)} 
+      \\&= 
+      \frac{1}{2}\int_0^\infty \frac{z^2dz}{(z^2+25)(z^2+16)} +
+      \frac{1}{2}\int_{-\infty}^0 \frac{z^2dz}{(z^2+25)(z^2+16)} 
+      \\&= 
+      \frac{1}{2}\int_{-\infty}^\infty \frac{z^2dz}{(z^2+25)(z^2+16)}
+    \end{aligned}
+  \end{equation}
+  This integral is not closed yet. 
+  To close it, we can consider a semicircle $S$ with its radius approaching infinity.
+  \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=0.7, >=Stealth]
+      \draw[step=1cm,gray,very thin] (-2.4,-0.4) grid (2.4,2.4);
+      \draw[->, thick] (-2.5,0) -- (2.5,0) node[above] {$\Re z$};
+      \draw[->, thick] (0,-0.5) -- (0,2.5) node[right] {$\Im z$};
+      \draw[thick, red!70!black] (-2,0) -- (2,0);
+      \draw[thick, red!70!black] (2cm,0mm) arc [start angle=0, end angle=180, radius=2cm]
+        node[near end, above left] {$S$};
+      \draw[->, thick, red!70!black] (0,0) -- node[right] {$r$} (60:2cm);
+    \end{tikzpicture}
+  \end{figure}\par
+  Since the value of the function approaches zero at infinity, 
+  the following equation holds:
+  \begin{equation}
+    \begin{aligned}
+      \int_0^\infty \frac{x^2dx}{(x^2+25)(x^2+16)}
+      &= 
+      \frac{1}{2}\int_{-\infty}^\infty \frac{z^2dz}{(z^2+25)(z^2+16)}
+      \\&=
+      \frac{1}{2}\oint_S \frac{z^2dz}{(z^2+25)(z^2+16)}
+    \end{aligned}
+  \end{equation}
+  And applying the residue theorem we obtain:
+  \begin{equation}
+    \begin{aligned}\label{eq:residue-setup}
+      \int_0^\infty \frac{x^2dx}{(x^2+25)(x^2+16)}
+      &= 
+      \frac{1}{2}\oint_S \frac{z^2dz}{(z^2+25)(z^2+16)}
+      \\&=
+      2\pi{i} \sum R(z_i) \quad \text{for all $z_i\in S$}
+      \\&=
+      2\pi{i} [R(4i) + R(5i)] \quad \{-4i, -5i\} \notin S
+    \end{aligned}
+  \end{equation}
+  Now we need to compute the residue. We will use the following formula:
+  \begin{equation}
+    \mt{Res}\left(\frac{g(z)}{h'(z)}, z_0\right) = \frac{g(z_0)}{h'(z_0)}
+  \end{equation}
+  From which residue for $z_0 = 4i$ is 
+  \begin{equation}
+    \mt{Res}\left(\frac{z^2}{(z^2+25)(z^2+16)}, z_0\right)
+    = \frac{z_0^2}{2z_0(z_0^2+25)}
+    = \frac{-16}{8i(25-16)}
+    = \frac{2i}{9}
+  \end{equation}
+  Similarly, the residue for $z_0 = 5i$ is 
+  \begin{equation}
+    \mt{Res}\left(\frac{z^2}{(z^2+25)(z^2+16)}, z_0\right)
+    = \frac{z_0^2}{2z_0(z_0^2+16)}
+    = \frac{-25}{10i(16-25)}
+    = \frac{-5i}{18}
+  \end{equation}
+Now we can substitute this into (\ref{eq:residue-setup}) to finish the integral:
+  \begin{equation}
+    \begin{aligned}
+      \int_0^\infty \frac{x^2dx}{(x^2+25)(x^2+16)}
+      &= 2\pi{i} [R(4i) + R(5i)]
+      \\&= 2\pi{i} \left[ \frac{2i}{9} + \frac{-5i}{18} \right]
+      \\&= \boxed{\frac{\pi}{9}}
+    \end{aligned}
+  \end{equation}
+
+\item \textbf{Solution.} To convert the following function to a complex one, 
+  we will use $\cos(\theta) = \frac{z+z^{-1}}{2}$ and $d\theta = \frac{dz}{iz}$:
+  \begin{equation}
+    \begin{aligned}
+      \int_0^{2\pi} \frac{\cos\theta\,d\theta}{5+4\cos\theta}
+      &= \oint_{\abs{z}=1} \frac{z+z^{-1}}{10+4(z+z^{-1})} \cdot \frac{dz}{iz}
+      \\&= \oint_{\abs{z}=1} \frac{-i(z^2+1)}{z^2\bigl(10+4(z+z^{-1})\bigr)} dz
+      \\&= \oint_{\abs{z}=1} \frac{-i(z^2+1)}{z(4z^2+10z+4)} dz
+      \\&= \oint_{\abs{z}=1} \frac{-i(z^2+1)}{z(4z + 2)(z + 2)} dz
+    \end{aligned}
+  \end{equation}
+  The poles are at the points $z=0$, $z=-0.5$, $z=-2$.
+  The first two points lie in the integration area;
+  therefore by the residue theorem the following holds:
+  \begin{equation}
+    \begin{aligned}\label{eq:residue-setup-2}
+      \int_0^{2\pi} \frac{\cos\theta\,d\theta}{5+4\cos\theta}
+      &= \oint_{\abs{z}=1} \frac{-i(z^2+1)}{z(4z + 2)(z + 2)} dz
+      \\&= 2\pi{i} \bigl[R(0) + R(-0.5)\bigr]
+    \end{aligned}
+  \end{equation}
+  Now we need to compute the residues. We will use the following formula:
+  \begin{equation}
+    \mt{Res}\left(\frac{g(z)}{h'(z)}, z_0\right) = \frac{g(z_0)}{h'(z_0)}
+  \end{equation}
+  From which residue for $z_0 = 0$ is 
+  \begin{equation}
+    \mt{Res}\left(\frac{-i(z^2+1)}{z(4z+2)(z+2)}, z_0\right)
+    = \frac{-i(z_0^2+1)}{(4z_0+2)(z_0+2)}
+    = \frac{-i}{4}
+  \end{equation}
+  Similarly, the residue for $z_0 = -0.5$ is 
+  \begin{equation}
+    \mt{Res}\left(\frac{-i(z^2+1)}{z(4z+2)(z+2)}, z_0\right)
+    = \frac{-i(z_0^2+1)}{4z_0^2(z_0+2)}
+    = \frac{-5i}{12}
+  \end{equation}
+  Substituting the residues into (\ref{eq:residue-setup-2}) we obtain
+  \begin{equation}
+    \int_0^{2\pi} \frac{\cos\theta\,d\theta}{5+4\cos\theta}
+    = 2\pi{i} \left[\frac{-i}{4} + \frac{-5i}{12}\right]
+    = \boxed{\frac{4\pi}{3}}
+  \end{equation}
+\end{enumerate}
+
+\newpage
+\problem[6.4.6]{}
+Show that 
+\begin{equation}
+  \int_0^\infty \frac{x\sin(3x)}{x^2+9}dx = \frac{\pi}{2}e^{-9}
+\end{equation}
+
+\textbf{Solution.}
+The function being integrated is even, therefore we can rewrite the integral as
+\begin{equation}
+  \begin{aligned}
+    \int_0^\infty \frac{x\sin(3x)}{x^2+9}dx
+    &= \frac{1}{2}\int_{-\infty}^\infty \frac{x\sin(3x)}{x^2+9}dx 
+    \\&= \frac{1}{4i}\int_{-\infty}^\infty \frac{xe^{i3x}}{x^2+9}dx 
+    - \frac{1}{4i}\int_{-\infty}^\infty \frac{xe^{-i3x}}{x^2+9}dx 
+  \end{aligned}
+\end{equation}
+Further, since $x=z$ over $\R$, we can rewrite the integral as
+\begin{equation}
+  \begin{aligned}
+    \int_0^\infty \frac{x\sin(3x)}{x^2+9}dx
+    &= \frac{1}{4i}\int_{-\infty}^\infty \frac{xe^{i3x}}{x^2+9}dx 
+      - \frac{1}{4i}\int_{-\infty}^\infty \frac{xe^{-i3x}}{x^2+9}dx 
+    \\&= \frac{1}{4i}\int_{-\infty}^\infty \frac{ze^{i3z}}{z^2+9}dz 
+      - \frac{1}{4i}\int_{-\infty}^\infty \frac{ze^{-i3z}}{z^2+9}dz 
+  \end{aligned}
+\end{equation}
+Now, consider the two following semicircles $S_1$ and $S_2$:
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[ >=Stealth]
+    \draw[step=1cm,gray,very thin] (-2.4,-2.4) grid (2.4,2.4);
+    \draw[->, thick] (-2.5,0) -- (2.5,0) node[above] {$\Re z$};
+    \draw[->, thick] (0,-2.5) -- (0,2.5) node[right] {$\Im z$};
+    % Upper semicircle
+    \draw[thick,red!70!black] (-2,0.01) -- (2,0.01);
+    \draw[thick,red!70!black] (2cm,0mm) 
+      arc [start angle=0, end angle=180, radius=2cm]
+      node[near end, above left] {$S_1$};
+    \draw[->, thick,red!70!black] (0,0) -- node[right] {$r_1$} (60:2cm);
+    % Lower semicircle
+    \draw[thick,blue!70!black] (-1.8,-0.01) -- (1.8,-0.01);
+    \draw[thick,blue!70!black] (1.8cm,0mm) 
+      arc [start angle=0, end angle=-180, radius=1.8cm]
+      node[near end, below left] {$S_2$};
+    \draw[->, thick,blue!70!black] (0,0) -- node[right] {$r_2$} (-60:1.8cm);
+  \end{tikzpicture}
+\end{figure}\par
+\begin{itemize}
+  \item The first term $\int_{-\infty}^\infty \frac{ze^{i3z}}{z^2+9}dz$
+    approaches zero at infinity on $S_1$ (for $r_1 \to \infty$).
+  \item The second term $\int_{-\infty}^\infty \frac{ze^{-i3z}}{z^2+9}dz$
+    approaches zero at infinity on $S_2$ (for $r_2 \to \infty$).
+\end{itemize}
+Therefore, we can rewrite said terms as closed integrals over the semicircles:
+\begin{equation}
+  \begin{aligned}
+    \int_0^\infty \frac{x\sin(3x)}{x^2+9}dx
+    &= \frac{1}{4i}\int_{-\infty}^\infty \frac{ze^{i3z}}{z^2+9}dz 
+      - \frac{1}{4i}\int_{-\infty}^\infty \frac{ze^{-i3z}}{z^2+9}dz 
+    \\&= \frac{1}{4i}\oint_{S_1} \frac{ze^{i3z}}{z^2+9}dz 
+      - \frac{1}{4i}\oint_{S_2} \frac{ze^{-i3z}}{z^2+9}dz 
+  \end{aligned}
+\end{equation}
+By the residue theorem, said integrals can be expressed as
+\begin{equation}
+  \begin{aligned}
+    \int_0^\infty \frac{x\sin(3x)}{x^2+9}dx
+    &= \frac{1}{4i}\oint_{S_1} \frac{ze^{i3z}}{z^2+9}dz 
+      - \frac{1}{4i}\oint_{S_2} \frac{ze^{-i3z}}{z^2+9}dz 
+    \\&= \frac{\pi}{2} R_1(3i) - \frac{\pi}{2} R_2(-3i)
+  \end{aligned}
+\end{equation}
+Both residues can be found as 
+\begin{align}
+  \mt{Res}\left(\frac{ze^{i3z}}{z^2+9}; z_0 = 3i\right) 
+  &= \frac{z_0e^{i3z_0}}{2z_0} 
+  = e^{-9} \\
+  \mt{Res}\left(\frac{ze^{-i3z}}{z^2+9}; z_0 = -3i\right) 
+  &= \frac{z_0e^{-i3z_0}}{2z_0} 
+  = e^{-9}
+\end{align}
+And then we can find the integral as
+\begin{equation}
+  \begin{aligned}
+    \int_0^\infty \frac{x\sin(3x)}{x^2+9}dx
+    &= \frac{\pi}{2} R_1(3i) - \frac{\pi}{2} R_2(-3i)
+    \\&= \frac{\pi}{2} e^{-9} - \frac{\pi}{2} e^{-9}
+    = 0
+  \end{aligned}
+\end{equation}
+This is wrong. I am not sure why.
+
+\problem[6.4.7]{}
+Evaluate the following function on the contour $C\colon \abs{z-3}=2$
+\begin{equation}
+  \oint_C \frac{dz}{(z-2)^2z^3}
+\end{equation}
+
+\textbf{Solution.}
+The contour describes a circle of radius 2 around the point $(3,0)$.
+The poles of the function are at the points $z=2$ and $z=0$;
+only the former lies in the contour. 
+Therefore, by the residue theorem
+\begin{equation}
+  \oint_C \frac{dz}{(z-2)^2z^3}
+  = 2\pi{i} \cdot R(2)
+\end{equation}
+The residue can be found as 
+\begin{equation}
+  \mt{Res}\left(\frac{1}{(z-2)^2z^3}; 2\right) 
+  = \lim_{z\to 2} \frac{d}{dz} \left[ (z-2)^2 \frac{1}{(z-2)^2z^3}\right]
+  = \lim_{z\to 2} \frac{d(z^{-3})}{dz}
+  = \frac{-3}{16}
+\end{equation}
+Then the integral is 
+\begin{equation}
+  \oint_C \frac{dz}{(z-2)^2z^3}
+  = 2\pi{i} \cdot R(2)
+  = \boxed{\frac{-3\pi}{8}i}
+\end{equation}
+
+\problem[6.5.3]{}
+On the real axis we had $e^{ix} = \cos{x} + i\sin{x}$.
+Is this an analytic relationship which will survive the continuation to complex $z$?
+
+\textbf{Solution (True).}
+On the complex plane we express $e^{iz}$ as follows (for $z = x+iy;\;x,y\in\R$)
+\begin{equation}
+  \begin{aligned}
+    e^{iz} 
+    &= e^{i(x+iy)} 
+    \\&= e^{-y}e^{ix} 
+    \\&= e^{-y}\bigl(\cos{x} + i\sin{x}\bigr)
+  \end{aligned}
+\end{equation}
+This is close to $e^{ix} = \cos{x} + i\sin{x}$, 
+but we can additionally transform $e^{-y}$ as follows:
+\begin{equation}
+  \begin{aligned}
+    e^{iz} 
+    &= e^{-y}\bigl(\cos{x} + i\sin{x}\bigr) 
+    \\&= e^{i(iy)}\bigl(\cos{x} + i\sin{x}\bigr)
+    \\&= \bigl(\cos(iy) + i\sin(iy)\bigr)\bigl(\cos{x} + i\sin{x}\bigr)
+    \\&= \bigl(\cos(iy)\cos{x} - \sin(iy)\sin{x}\bigr) 
+    + i\bigl(\cos(iy)\sin{x} + \sin(iy)\cos{x}\bigr) 
+    \\&= \cos(iy + x) + i\sin(iy + x)
+    \\&= \cos(z) + i\sin(z)
+  \end{aligned}
+\end{equation}
+Hence, the relationship holds on the complex plane.
+\qed
+
+\problem[6.5.4]{}
+On the real axis we have $\bigl[e^{ix}\bigr]\bigl[e^{ix}\bigr]^* = 1$.
+Is it true that $\bigl[e^{iz}\bigr]\bigl[e^{iz}\bigr]^* = 1$? 
+Give reasons for your answer and then the supporting calculation.
+
+\textbf{Solution (False).}
+If $\bigl[e^{iz}\bigr]^*$ denotes the complex conjugate of the term in square brackets,
+then we can rewrite the multiplication as
+\begin{equation}
+  \begin{aligned}
+    \bigl[e^{iz}\bigr]\bigl[e^{iz}\bigr]^* 
+    &= \bigl[e^{-y+ix}\bigr]\bigl[e^{-y+ix}\bigr]^*
+    \\&= \bigl[e^{-y}e^{ix}\bigr]\bigl[e^{-y}e^{ix}\bigr]^*
+    \\&= \bigl[e^{-y}e^{ix}\bigr]\bigl[e^{-y}e^{-ix}\bigr] 
+    \\&= e^{-2y}
+    \neq 0
+  \end{aligned}
+\end{equation}
+\qed
+\end{document}
